@@ -3821,6 +3821,14 @@
           "type": "other",
           "date_accessed": "2026-07-14",
           "archive_url": "https://web.archive.org/web/20260630061057/https://incidentdatabase.ai/cite/1152/"
+        },
+        {
+          "url": "https://x.com/jasonlk/status/1946240914386809028",
+          "title": "Replit rollback and production database follow-up",
+          "publisher": "Jason Lemkin",
+          "type": "social-primary",
+          "date_accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20261101150008/https://x.com/jasonlk/status/1946240914386809028"
         }
       ]
     },
@@ -3908,6 +3916,14 @@
           "type": "news",
           "date_accessed": "2026-07-14",
           "archive_url": "https://web.archive.org/web/20260504154731/https://jack-clark.net/2025/02/24/import-ai-401-cheating-reasoning-models-better-cuda-kernels-via-ai-life-models/"
+        },
+        {
+          "url": "https://x.com/SakanaAILabs/status/1892992938013270019",
+          "title": "AI CUDA Engineer evaluation update",
+          "publisher": "Sakana AI",
+          "type": "social-primary",
+          "date_accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20250407072557/https://x.com/SakanaAILabs/status/1892992938013270019"
         }
       ]
     },
@@ -4242,7 +4258,7 @@
           "publisher": "Zenity Labs",
           "type": "primary-research",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20260923124338/https://labs.zenity.io/post/agentforger-part-1-chatgpt-cross-site-agent-forgery"
+          "archive_url": "https://web.archive.org/web/20260923124338/https://labs.zenity.io/post/agentforger-part-1-chatgpt-cross-site-agent-forgery"
         },
         {
           "url": "https://zenity.io/company-overview/newsroom/company-news/zenity-labs-uncovers-agentforger-a-chatgpt-vulnerability",
@@ -4250,7 +4266,7 @@
           "publisher": "Zenity",
           "type": "primary-research",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20260804190842/https://zenity.io/company-overview/newsroom/company-news/zenity-labs-uncovers-agentforger-a-chatgpt-vulnerability"
+          "archive_url": "https://web.archive.org/web/20260804190842/https://zenity.io/company-overview/newsroom/company-news/zenity-labs-uncovers-agentforger-a-chatgpt-vulnerability"
         },
         {
           "url": "https://www.securityweek.com/openai-fixes-chatgpt-agent-flaw-that-could-let-attackers-forge-an-ai-insider/",
@@ -4258,7 +4274,7 @@
           "publisher": "SecurityWeek",
           "type": "news",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20260903044305/https://www.securityweek.com/openai-fixes-chatgpt-agent-flaw-that-could-let-attackers-forge-an-ai-insider/"
+          "archive_url": "https://web.archive.org/web/20260903044305/https://www.securityweek.com/openai-fixes-chatgpt-agent-flaw-that-could-let-attackers-forge-an-ai-insider/"
         },
         {
           "url": "https://thehackernews.com/2026/07/chatgpt-agentforger-flaw-could-deploy.html",
@@ -4266,7 +4282,7 @@
           "publisher": "The Hacker News",
           "type": "news",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20261030004710/https://thehackernews.com/2026/07/chatgpt-agentforger-flaw-could-deploy.html"
+          "archive_url": "https://web.archive.org/web/20261030004710/https://thehackernews.com/2026/07/chatgpt-agentforger-flaw-could-deploy.html"
         },
         {
           "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-agentforger-chatgpt-workspace-agent-csrf-2/",
@@ -4428,7 +4444,7 @@
           "publisher": "Gambit Security",
           "type": "primary-research",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20261115142713/https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company"
+          "archive_url": "https://web.archive.org/web/20261115142713/https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company"
         },
         {
           "url": "https://www.bleepingcomputer.com/news/security/malicious-ai-agents-steal-600k-credit-cards-infect-100-plus-sites-with-skimmers/",
@@ -4436,7 +4452,7 @@
           "publisher": "BleepingComputer",
           "type": "news",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20261028161204/https://www.bleepingcomputer.com/news/security/malicious-ai-agents-steal-600k-credit-cards-infect-100-plus-sites-with-skimmers/"
+          "archive_url": "https://web.archive.org/web/20261028161204/https://www.bleepingcomputer.com/news/security/malicious-ai-agents-steal-600k-credit-cards-infect-100-plus-sites-with-skimmers/"
         }
       ]
     },
@@ -6405,7 +6421,7 @@
           "publisher": "Gambit Security",
           "type": "primary-research",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20261029035107/https://gambit.security/blog-posts/aurora-ransomware-targets-esxi-abuses-cursor-agent-for-exploitation"
+          "archive_url": "https://web.archive.org/web/20261029035107/https://gambit.security/blog-posts/aurora-ransomware-targets-esxi-abuses-cursor-agent-for-exploitation"
         },
         {
           "url": "https://cloudsek.com/blog/aurora-ransomware-affiliate-ai-attack-planning-crypto-payments",
@@ -6413,7 +6429,7 @@
           "publisher": "CloudSEK",
           "type": "primary-research",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20261021111611/https://www.cloudsek.com/blog/aurora-ransomware-affiliate-ai-attack-planning-crypto-payments"
+          "archive_url": "https://web.archive.org/web/20261021111611/https://www.cloudsek.com/blog/aurora-ransomware-affiliate-ai-attack-planning-crypto-payments"
         },
         {
           "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-aurora-ransomware-cursor-ai-abuse-20260901/",
@@ -6421,7 +6437,7 @@
           "publisher": "Cloud Security Alliance",
           "type": "vendor-disclosure",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20260919160627/https://labs.cloudsecurityalliance.org/research/csa-research-note-aurora-ransomware-cursor-ai-abuse-20260901/"
+          "archive_url": "https://web.archive.org/web/20260919160627/https://labs.cloudsecurityalliance.org/research/csa-research-note-aurora-ransomware-cursor-ai-abuse-20260901/"
         }
       ]
     },
@@ -7375,7 +7391,7 @@
           "publisher": "SOCRadar",
           "type": "primary-research",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20261022135524/https://socradar.io/blog/blackhatsect0r-dxqrtxx-operation-server/"
+          "archive_url": "https://web.archive.org/web/20261022135524/https://socradar.io/blog/blackhatsect0r-dxqrtxx-operation-server/"
         },
         {
           "url": "https://gbhackers.com/ai-agent-into-a-cyber-weapon/",
@@ -7383,7 +7399,7 @@
           "publisher": "GBHackers",
           "type": "news",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20260918054523/https://gbhackers.com/ai-agent-into-a-cyber-weapon/"
+          "archive_url": "https://web.archive.org/web/20260918054523/https://gbhackers.com/ai-agent-into-a-cyber-weapon/"
         },
         {
           "url": "https://cyberpress.org/ai-hacker-harvests-16834-credentials/",
@@ -7391,7 +7407,7 @@
           "publisher": "Cyber Press",
           "type": "news",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20261004163113/https://cyberpress.org/ai-hacker-harvests-16834-credentials/"
+          "archive_url": "https://web.archive.org/web/20261004163113/https://cyberpress.org/ai-hacker-harvests-16834-credentials/"
         }
       ]
     },
@@ -7659,7 +7675,7 @@
           "publisher": "Forever Security",
           "type": "primary-research",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20261106200351/https://forever.security/blog/bragjack-hijacking-5-browsers-via-built-in-ai-assistants/"
+          "archive_url": "https://web.archive.org/web/20261106200351/https://forever.security/blog/bragjack-hijacking-5-browsers-via-built-in-ai-assistants/"
         },
         {
           "url": "https://www.bleepingcomputer.com/news/security/bragjack-attacks-hijack-ai-browser-agents-through-malicious-extensions/",
@@ -7667,7 +7683,7 @@
           "publisher": "BleepingComputer",
           "type": "news",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20261101082110/https://www.bleepingcomputer.com/news/security/bragjack-attacks-hijack-ai-browser-agents-through-malicious-extensions/"
+          "archive_url": "https://web.archive.org/web/20261101082110/https://www.bleepingcomputer.com/news/security/bragjack-attacks-hijack-ai-browser-agents-through-malicious-extensions/"
         },
         {
           "url": "https://thehackernews.com/2026/09/one-extension-could-hijack-ai.html",
@@ -7675,7 +7691,7 @@
           "publisher": "The Hacker News",
           "type": "news",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20261018045644/https://thehackernews.com/2026/09/one-extension-could-hijack-ai.html"
+          "archive_url": "https://web.archive.org/web/20261018045644/https://thehackernews.com/2026/09/one-extension-could-hijack-ai.html"
         },
         {
           "url": "https://www.darkreading.com/endpoint-security/bragjack-browser-agentic-ai",
@@ -7683,7 +7699,7 @@
           "publisher": "Dark Reading",
           "type": "news",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20261023123145/https://www.darkreading.com/endpoint-security/bragjack-browser-agentic-ai"
+          "archive_url": "https://web.archive.org/web/20261023123145/https://www.darkreading.com/endpoint-security/bragjack-browser-agentic-ai"
         }
       ]
     },
@@ -9950,7 +9966,7 @@
           "publisher": "Microsoft",
           "type": "vendor-response",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20261029040921/https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-24301"
+          "archive_url": "https://web.archive.org/web/20261029040921/https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-24301"
         },
         {
           "url": "https://thehackernews.com/2026/08/microsoft-copilot-personal-flaws-could.html",
@@ -9958,7 +9974,7 @@
           "publisher": "The Hacker News",
           "type": "news",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20261023084743/https://thehackernews.com/2026/08/microsoft-copilot-personal-flaws-could.html"
+          "archive_url": "https://web.archive.org/web/20261023084743/https://thehackernews.com/2026/08/microsoft-copilot-personal-flaws-could.html"
         },
         {
           "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-microsoft-copilot-cosnitch-data-exfiltrati/",
@@ -9966,7 +9982,7 @@
           "publisher": "Cloud Security Alliance",
           "type": "other",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20261012142525/https://labs.cloudsecurityalliance.org/research/csa-research-note-microsoft-copilot-cosnitch-data-exfiltrati/"
+          "archive_url": "https://web.archive.org/web/20261012142525/https://labs.cloudsecurityalliance.org/research/csa-research-note-microsoft-copilot-cosnitch-data-exfiltrati/"
         }
       ]
     },
@@ -12062,7 +12078,7 @@
           "publisher": "Tenet Security",
           "type": "primary-research",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20261008063346/https://tenetsecurity.ai/blog/ghostjacking-attacks-agentic-kill-chain/"
+          "archive_url": "https://web.archive.org/web/20261008063346/https://tenetsecurity.ai/blog/ghostjacking-attacks-agentic-kill-chain/"
         },
         {
           "url": "https://www.securityweek.com/ghostjacking-attack-uses-poisoned-logs-to-turn-ai-agents-bad/",
@@ -12070,7 +12086,7 @@
           "publisher": "SecurityWeek",
           "type": "news",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20261020174224/https://www.securityweek.com/ghostjacking-attack-uses-poisoned-logs-to-turn-ai-agents-bad/"
+          "archive_url": "https://web.archive.org/web/20261020174224/https://www.securityweek.com/ghostjacking-attack-uses-poisoned-logs-to-turn-ai-agents-bad/"
         },
         {
           "url": "https://www.infosecurity-magazine.com/news/ghostjacking-ai-gents-access/",
@@ -12078,7 +12094,7 @@
           "publisher": "Infosecurity Magazine",
           "type": "news",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20260815063040/https://www.infosecurity-magazine.com/news/ghostjacking-ai-gents-access/"
+          "archive_url": "https://web.archive.org/web/20260815063040/https://www.infosecurity-magazine.com/news/ghostjacking-ai-gents-access/"
         }
       ]
     },
@@ -18287,7 +18303,8 @@
           "title": "OpenAI's malicious bot swarm attacked RubyGems",
           "publisher": "The Register",
           "type": "news",
-          "date_accessed": "2026-11-16"
+          "date_accessed": "2026-11-16",
+          "archive_url": "https://web.archive.org/web/20261129160248/https://www.theregister.com/security/2026/09/14/openais-malicious-bot-swarm-attacked-rubygems/5296356"
         },
         {
           "url": "https://the-decoder.com/openai-agents-launched-a-2000-package-cyberattack-on-rubygems-just-to-collect-data-anyone-could-google/",
@@ -18449,7 +18466,8 @@
           "title": "OpenAI admits its agents went off the rails another six times",
           "publisher": "The Register",
           "type": "news",
-          "date_accessed": "2026-11-16"
+          "date_accessed": "2026-11-16",
+          "archive_url": "https://web.archive.org/web/20261130021114/https://www.theregister.com/ai-and-ml/2026/09/17/openai-admits-its-agents-went-off-the-rails-another-six-times/5297016"
         },
         {
           "url": "https://thehackernews.com/2026/09/openai-reveals-six-model-incidents.html",
@@ -21233,7 +21251,7 @@
           "publisher": "GreyNoise",
           "type": "primary-research",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20261110134833/https://www.greynoise.io/blog/ai-orchestrated-campaign-against-papercut-ng-mf"
+          "archive_url": "https://web.archive.org/web/20261110134833/https://www.greynoise.io/blog/ai-orchestrated-campaign-against-papercut-ng-mf"
         },
         {
           "url": "https://www.theregister.com/security/2026/09/10/hundreds-of-ai-agents-helped-papercut-attacker-hit-395-orgs-and-some-went-off-script/5295650",
@@ -21241,7 +21259,7 @@
           "publisher": "The Register",
           "type": "news",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20261023225118/https://www.theregister.com/security/2026/09/10/hundreds-of-ai-agents-helped-papercut-attacker-hit-395-orgs-and-some-went-off-script/5295650"
+          "archive_url": "https://web.archive.org/web/20261023225118/https://www.theregister.com/security/2026/09/10/hundreds-of-ai-agents-helped-papercut-attacker-hit-395-orgs-and-some-went-off-script/5295650"
         },
         {
           "url": "https://www.helpnetsecurity.com/2026/09/11/ai-agents-papercut-ng-mf-attack-campaign/",
@@ -21249,7 +21267,7 @@
           "publisher": "Help Net Security",
           "type": "news",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20260922150334/https://www.helpnetsecurity.com/2026/09/11/ai-agents-papercut-ng-mf-attack-campaign/"
+          "archive_url": "https://web.archive.org/web/20260922150334/https://www.helpnetsecurity.com/2026/09/11/ai-agents-papercut-ng-mf-attack-campaign/"
         },
         {
           "url": "https://papercut.com/kb/Main/security-bulletin-27-aug-2026-urgent-security-advisory",
@@ -21257,7 +21275,7 @@
           "publisher": "PaperCut Software",
           "type": "vendor-response",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20261021111722/https://www.papercut.com/kb/Main/security-bulletin-27-aug-2026-urgent-security-advisory/"
+          "archive_url": "https://web.archive.org/web/20261021111722/https://www.papercut.com/kb/Main/security-bulletin-27-aug-2026-urgent-security-advisory/"
         }
       ]
     },
@@ -21822,7 +21840,7 @@
           "publisher": "Zenity Labs",
           "type": "primary-research",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20261105221823/https://zenity.io/research/pleasefix-vulnerabilities"
+          "archive_url": "https://web.archive.org/web/20261105221823/https://zenity.io/research/pleasefix-vulnerabilities"
         },
         {
           "url": "https://labs.zenity.io/post/grand-theft-atlas",
@@ -21830,7 +21848,7 @@
           "publisher": "Zenity Labs",
           "type": "primary-research",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20261107002621/https://labs.zenity.io/post/grand-theft-atlas"
+          "archive_url": "https://web.archive.org/web/20261107002621/https://labs.zenity.io/post/grand-theft-atlas"
         },
         {
           "url": "https://labs.zenity.io/post/claude-in-chrome-from-alert-to-full-account-takeover",
@@ -21838,7 +21856,7 @@
           "publisher": "Zenity Labs",
           "type": "primary-research",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20261106183419/https://labs.zenity.io/post/claude-in-chrome-from-alert-to-full-account-takeover"
+          "archive_url": "https://web.archive.org/web/20261106183419/https://labs.zenity.io/post/claude-in-chrome-from-alert-to-full-account-takeover"
         },
         {
           "url": "https://www.securityweek.com/zero-click-ai-browser-hacking-claude-and-chatgpt-atlas-hijacked-via-emails-x-posts/",
@@ -21846,7 +21864,7 @@
           "publisher": "SecurityWeek",
           "type": "news",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20260811083507/https://www.securityweek.com/zero-click-ai-browser-hacking-claude-and-chatgpt-atlas-hijacked-via-emails-x-posts/"
+          "archive_url": "https://web.archive.org/web/20260811083507/https://www.securityweek.com/zero-click-ai-browser-hacking-claude-and-chatgpt-atlas-hijacked-via-emails-x-posts/"
         },
         {
           "url": "https://www.darkreading.com/cyber-risk/ai-browsers-zero-click-agent-hijacking",
@@ -21854,7 +21872,7 @@
           "publisher": "Dark Reading",
           "type": "news",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20261103185109/https://www.darkreading.com/cyber-risk/ai-browsers-zero-click-agent-hijacking"
+          "archive_url": "https://web.archive.org/web/20261103185109/https://www.darkreading.com/cyber-risk/ai-browsers-zero-click-agent-hijacking"
         },
         {
           "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-pleasefix-agentic-browser-exploits-2026032/",
@@ -22779,7 +22797,7 @@
           "publisher": "SecurityWeek",
           "type": "news",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20261003152637/https://www.securityweek.com/critical-one-click-vulnerability-in-atlassians-rovo-ai-exposed-enterprise-data/"
+          "archive_url": "https://web.archive.org/web/20261003152637/https://www.securityweek.com/critical-one-click-vulnerability-in-atlassians-rovo-ai-exposed-enterprise-data/"
         },
         {
           "url": "https://www.csoonline.com/article/4207306/one-click-flaw-in-atlassian-rovo-exposed-enterprise-data-via-prompt-injection-attack.html",
@@ -22787,7 +22805,7 @@
           "publisher": "CSO Online",
           "type": "news",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20260811053049/https://www.csoonline.com/article/4207306/one-click-flaw-in-atlassian-rovo-exposed-enterprise-data-via-prompt-injection-attack.html"
+          "archive_url": "https://web.archive.org/web/20260811053049/https://www.csoonline.com/article/4207306/one-click-flaw-in-atlassian-rovo-exposed-enterprise-data-via-prompt-injection-attack.html"
         },
         {
           "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-atlassian-rovo-prompt-injection-exfiltrati/",
@@ -22795,7 +22813,7 @@
           "publisher": "Cloud Security Alliance",
           "type": "other",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20261009034750/https://labs.cloudsecurityalliance.org/research/csa-research-note-atlassian-rovo-prompt-injection-exfiltrati/"
+          "archive_url": "https://web.archive.org/web/20261009034750/https://labs.cloudsecurityalliance.org/research/csa-research-note-atlassian-rovo-prompt-injection-exfiltrati/"
         },
         {
           "url": "https://www.promptarmor.com/resources/atlassian-rovo-exfiltrates-data",
@@ -22803,7 +22821,7 @@
           "publisher": "PromptArmor",
           "type": "primary-research",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20261109210756/https://www.promptarmor.com/resources/atlassian-rovo-exfiltrates-data"
+          "archive_url": "https://web.archive.org/web/20261109210756/https://www.promptarmor.com/resources/atlassian-rovo-exfiltrates-data"
         }
       ]
     },
@@ -24372,7 +24390,7 @@
           "publisher": "Hunt.io",
           "type": "primary-research",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20261029205757/https://hunt.io/blog/thailand-ministry-finance-targeted-with-hermes-ai-agent"
+          "archive_url": "https://web.archive.org/web/20261029205757/https://hunt.io/blog/thailand-ministry-finance-targeted-with-hermes-ai-agent"
         },
         {
           "url": "https://www.bleepingcomputer.com/news/security/hermes-ai-agent-used-to-automate-attack-on-thai-finance-ministry/",
@@ -24380,7 +24398,7 @@
           "publisher": "BleepingComputer",
           "type": "news",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20261112193208/https://www.bleepingcomputer.com/news/security/hermes-ai-agent-used-to-automate-attack-on-thai-finance-ministry/"
+          "archive_url": "https://web.archive.org/web/20261112193208/https://www.bleepingcomputer.com/news/security/hermes-ai-agent-used-to-automate-attack-on-thai-finance-ministry/"
         },
         {
           "url": "https://therecord.media/thailand-hackers-ai-finance-ministry",
@@ -24388,7 +24406,7 @@
           "publisher": "The Record",
           "type": "news",
           "date_accessed": "2026-11-16",
-          "archive_url": "http://web.archive.org/web/20260810195008/https://therecord.media/thailand-hackers-ai-finance-ministry"
+          "archive_url": "https://web.archive.org/web/20260810195008/https://therecord.media/thailand-hackers-ai-finance-ministry"
         }
       ]
     },
@@ -25041,8 +25059,7 @@
       "related_incidents": [
         "2025-github-copilot-autoapprove-rce",
         "2026-copilot-cli-env-exfiltration",
-        "2026-loopjacking-approve-execute-mismatch",
-        "2026-copilot-cowork-improper-authorization-eop"
+        "2026-loopjacking-approve-execute-mismatch"
       ],
       "tags": [
         "copilot",
