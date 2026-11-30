@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - "incidents/**"
+      - "regression-tests/**"
       - "scripts/build_site.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
