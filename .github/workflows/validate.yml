@@ -2,6 +2,7 @@ name: validate
 
 on:
   pull_request:
+  workflow_dispatch:
   push:
     branches: [main]
 
@@ -38,9 +39,9 @@ jobs:
       - name: Check source links
         env:
           EVENT_NAME: ${{ github.event_name }}
-          BASE_REF: ${{ github.base_ref }}
+          BASE_REF: ${{ github.base_ref || 'main' }}
         run: |
-          if [ "$EVENT_NAME" = "pull_request" ]; then
+          if [ "$EVENT_NAME" = "pull_request" ] || [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             changed=$(git diff --name-only --diff-filter=AM "origin/${BASE_REF}...HEAD" -- 'incidents/*.yaml' | grep -v '/_' || true)
             if [ -n "$changed" ]; then
               echo "scoped to changed records:"; echo "$changed"
@@ -53,9 +54,8 @@ jobs:
           uv run scripts/check_links.py
 
       # G-EXPORT — exports build cleanly and validate against their schemas.
-      # We do NOT require exports to be committed in the PR: export/*.json are
-      # generated artifacts, regenerated and committed on main by publish.yml.
-      # Committing them per-PR causes merge conflicts between branches.
+      # Ordinary incident PRs leave generated exports to the dedicated refresh PR.
+      # publish.yml proposes those regenerated artifacts for maintainer review.
       - name: Build and validate exports
         run: uv run scripts/build_exports.py
 
@@ -105,7 +105,7 @@ jobs:
           GITLEAKS_VERSION: "8.30.1"
           GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
           EVENT_NAME: ${{ github.event_name }}
-          BASE_REF: ${{ github.base_ref }}
+          BASE_REF: ${{ github.base_ref || 'main' }}
           BEFORE: ${{ github.event.before }}
         run: |
           tarball="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
@@ -113,7 +113,7 @@ jobs:
             "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${tarball}"
           echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/$tarball" | sha256sum -c -
           tar -xzf "$RUNNER_TEMP/$tarball" -C "$RUNNER_TEMP" gitleaks
-          if [ "$EVENT_NAME" = "pull_request" ]; then
+          if [ "$EVENT_NAME" = "pull_request" ] || [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             range="origin/${BASE_REF}..HEAD"
           elif [ -n "$BEFORE" ] && git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
             range="${BEFORE}..HEAD"
