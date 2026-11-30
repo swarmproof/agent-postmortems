@@ -54,9 +54,8 @@ jobs:
           uv run scripts/check_links.py
 
       # G-EXPORT — exports build cleanly and validate against their schemas.
-      # We do NOT require exports to be committed in the PR: export/*.json are
-      # generated artifacts, regenerated and committed on main by publish.yml.
-      # Committing them per-PR causes merge conflicts between branches.
+      # Ordinary incident PRs leave generated exports to the dedicated refresh PR.
+      # publish.yml proposes those regenerated artifacts for maintainer review.
       - name: Build and validate exports
         run: uv run scripts/build_exports.py
 
