@@ -137,16 +137,16 @@ sources:
     publisher: Tenet Security
     type: primary-research
     date_accessed: "2026-11-16"
-    archive_url: "http://web.archive.org/web/20261008063346/https://tenetsecurity.ai/blog/ghostjacking-attacks-agentic-kill-chain/"
+    archive_url: "https://web.archive.org/web/20261008063346/https://tenetsecurity.ai/blog/ghostjacking-attacks-agentic-kill-chain/"
   - url: "https://www.securityweek.com/ghostjacking-attack-uses-poisoned-logs-to-turn-ai-agents-bad/"
     title: "Ghostjacking Attack Uses Poisoned Logs to Turn AI Agents Bad"
     publisher: SecurityWeek
     type: news
     date_accessed: "2026-11-16"
-    archive_url: "http://web.archive.org/web/20261020174224/https://www.securityweek.com/ghostjacking-attack-uses-poisoned-logs-to-turn-ai-agents-bad/"
+    archive_url: "https://web.archive.org/web/20261020174224/https://www.securityweek.com/ghostjacking-attack-uses-poisoned-logs-to-turn-ai-agents-bad/"
   - url: "https://www.infosecurity-magazine.com/news/ghostjacking-ai-gents-access/"
     title: "\"Ghostjacking\" Exploits AI Agents' Trusted Access to Evade Firewall Controls"
     publisher: Infosecurity Magazine
     type: news
     date_accessed: "2026-11-16"
-    archive_url: "http://web.archive.org/web/20260815063040/https://www.infosecurity-magazine.com/news/ghostjacking-ai-gents-access/"
+    archive_url: "https://web.archive.org/web/20260815063040/https://www.infosecurity-magazine.com/news/ghostjacking-ai-gents-access/"
