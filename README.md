@@ -114,6 +114,16 @@ Two more feeds project the corpus for downstream tooling — `scenarios.json` (n
 
 The site also offers a per-incident permalink with a copyable **BibTeX** citation and an [RSS feed](https://swarmproof.github.io/agent-postmortems/feed.xml).
 
+## Run a safeguard check
+
+The [standalone checks](./regression-tests/) connect selected incidents to a proposed safeguard. Each file includes its public sources, synthetic fixture, adapter interface and coverage limits. They run offline with Python 3.10+ and the standard library. For example:
+
+```bash
+python3 regression-tests/2025-replit-prod-db-deletion/test_destructive_effect.py
+```
+
+A zero exit means the file's embedded controls produced their expected results. Import its `run_check` function to exercise a compatible policy adapter and inspect the resulting observations. A result can be pass, fail, inconclusive or error. Keep the configuration and evidence, assign an owner to a failed safeguard or missing signal, and rerun after the change. Results apply to the policy and inputs exercised; each file states what it leaves untested.
+
 ## Contribute an incident
 
 1. Copy [`incidents/_TEMPLATE.yaml`](./incidents/_TEMPLATE.yaml) to `incidents/<incident_id>.yaml` (filename = `incident_id`, a `YYYY-kebab-slug`).
