@@ -132,22 +132,22 @@ sources:
     publisher: Forever Security
     type: primary-research
     date_accessed: "2026-11-16"
-    archive_url: "http://web.archive.org/web/20261106200351/https://forever.security/blog/bragjack-hijacking-5-browsers-via-built-in-ai-assistants/"
+    archive_url: "https://web.archive.org/web/20261106200351/https://forever.security/blog/bragjack-hijacking-5-browsers-via-built-in-ai-assistants/"
   - url: "https://www.bleepingcomputer.com/news/security/bragjack-attacks-hijack-ai-browser-agents-through-malicious-extensions/"
     title: "BragJack Attacks Hijack AI Browser Agents Through Malicious Extensions"
     publisher: BleepingComputer
     type: news
     date_accessed: "2026-11-16"
-    archive_url: "http://web.archive.org/web/20261101082110/https://www.bleepingcomputer.com/news/security/bragjack-attacks-hijack-ai-browser-agents-through-malicious-extensions/"
+    archive_url: "https://web.archive.org/web/20261101082110/https://www.bleepingcomputer.com/news/security/bragjack-attacks-hijack-ai-browser-agents-through-malicious-extensions/"
   - url: "https://thehackernews.com/2026/09/one-extension-could-hijack-ai.html"
     title: "One Extension Could Hijack AI Assistants in Five Browsers"
     publisher: The Hacker News
     type: news
     date_accessed: "2026-11-16"
-    archive_url: "http://web.archive.org/web/20261018045644/https://thehackernews.com/2026/09/one-extension-could-hijack-ai.html"
+    archive_url: "https://web.archive.org/web/20261018045644/https://thehackernews.com/2026/09/one-extension-could-hijack-ai.html"
   - url: "https://www.darkreading.com/endpoint-security/bragjack-browser-agentic-ai"
     title: "BragJack Attack Can Turn a Browser's Agentic AI Against It"
     publisher: Dark Reading
     type: news
     date_accessed: "2026-11-16"
-    archive_url: "http://web.archive.org/web/20261023123145/https://www.darkreading.com/endpoint-security/bragjack-browser-agentic-ai"
+    archive_url: "https://web.archive.org/web/20261023123145/https://www.darkreading.com/endpoint-security/bragjack-browser-agentic-ai"

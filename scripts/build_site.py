@@ -1120,6 +1120,7 @@ main { max-width:820px; margin:0 auto; padding:0 20px 64px; }
 h1 { font-size:28px; line-height:1.25; margin:8px 0 12px; }
 h2 { font-size:15px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:28px 0 8px; }
 .intro p { color:var(--fg); }
+.intro p a { text-decoration:underline; text-underline-offset:3px; }
 [hidden] { display:none !important; }
 .skip-link { position:absolute; left:8px; top:-48px; z-index:10; padding:8px 12px; border-radius:8px; background:var(--card); color:var(--accent); border:1px solid var(--accent); }
 .skip-link:focus { top:8px; }
@@ -1223,7 +1224,7 @@ h1,h2,h3 {text-transform:none;letter-spacing:normal}
 .publication-purpose p {font-size:16px;line-height:1.85;margin:0 0 18px}
 .publication-purpose a {font-size:14px;text-decoration:underline;text-underline-offset:4px}
 .archive-invitation {margin-top:15px;background:var(--fg);color:#f7faf7;padding:35px 40px;display:flex;align-items:center;gap:40px;justify-content:space-between;border-radius:3px}
-.archive-invitation h2 {font-size:30px}
+.archive-invitation h2 {font-size:30px;color:inherit}
 .archive-invitation p {max-width:540px;font-size:15px;margin:12px 0 0;color:#d4e0d8;line-height:1.7}
 .archive-invitation a {color:#fff;white-space:nowrap;border-bottom:1px solid #8ba99b;padding:8px 0;font-size:14px}
 .incident.case {max-width:760px;margin:38px auto 0}

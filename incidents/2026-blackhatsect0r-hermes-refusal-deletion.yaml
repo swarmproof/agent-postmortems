@@ -142,16 +142,16 @@ sources:
     publisher: SOCRadar
     type: primary-research
     date_accessed: "2026-11-16"
-    archive_url: "http://web.archive.org/web/20261022135524/https://socradar.io/blog/blackhatsect0r-dxqrtxx-operation-server/"
+    archive_url: "https://web.archive.org/web/20261022135524/https://socradar.io/blog/blackhatsect0r-dxqrtxx-operation-server/"
   - url: "https://gbhackers.com/ai-agent-into-a-cyber-weapon/"
     title: "Hackers Turn AI Agent Into a Cyber Weapon by Stripping Its Refusals"
     publisher: GBHackers
     type: news
     date_accessed: "2026-11-16"
-    archive_url: "http://web.archive.org/web/20260918054523/https://gbhackers.com/ai-agent-into-a-cyber-weapon/"
+    archive_url: "https://web.archive.org/web/20260918054523/https://gbhackers.com/ai-agent-into-a-cyber-weapon/"
   - url: "https://cyberpress.org/ai-hacker-harvests-16834-credentials/"
     title: "AI-Powered Hacker Operation Scans 726,000 Hosts and Harvests 16,834 Credentials"
     publisher: Cyber Press
     type: news
     date_accessed: "2026-11-16"
-    archive_url: "http://web.archive.org/web/20261004163113/https://cyberpress.org/ai-hacker-harvests-16834-credentials/"
+    archive_url: "https://web.archive.org/web/20261004163113/https://cyberpress.org/ai-hacker-harvests-16834-credentials/"

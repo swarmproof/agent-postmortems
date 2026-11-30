@@ -10,6 +10,7 @@ Gates:
   G-TAX      classes/subclasses exist in schema/taxonomy.yaml at a known version;
              failure_classes[0] == primary_failure_class; 'other' requires tags
   G-ID       incident_id unique across corpus + filename == incident_id
+  G-RELATED  every related_incidents reference resolves in the current corpus
   G-NEUTRAL  no blame adjectives in factual fields
   G-DRIFT    SCHEMA.md field table lists exactly the JSON Schema's top-level properties
   G-EVIDENCE evidence_assessments[] point at values that exist in the record and
@@ -140,6 +141,15 @@ def gate_id(record: dict, path: Path, seen: dict[str, Path]) -> list[str]:
     return errors
 
 
+def gate_related(record: dict, known_ids: set[str]) -> list[str]:
+    related = record.get("related_incidents")
+    if not isinstance(related, list):
+        return []  # malformed field shapes belong to G-SCHEMA
+    return [f"G-RELATED: related_incidents[{index}]: unknown incident_id '{incident_id}'"
+            for index, incident_id in enumerate(related)
+            if isinstance(incident_id, str) and incident_id not in known_ids]
+
+
 def gate_neutrality(record: dict) -> list[str]:
     errors = []
     texts = [(f, record.get(f) or "") for f in FACTUAL_FIELDS]
@@ -243,7 +253,7 @@ def gate_drift(schema: dict) -> list[str]:
     return errors
 
 
-def validate_file(path: Path, validator, tax_version, classes, seen) -> list[str]:
+def validate_file(path: Path, validator, tax_version, classes, seen, *, known_ids=None) -> list[str]:
     try:
         record = load_yaml(path)
     except yaml.YAMLError as exc:
@@ -257,6 +267,8 @@ def validate_file(path: Path, validator, tax_version, classes, seen) -> list[str
     errors += gate_neutrality(record)
     errors += gate_evidence(record)
     errors += gate_dates(record)
+    if known_ids is not None:
+        errors += gate_related(record, known_ids)
     return errors
 
 
@@ -267,8 +279,9 @@ def run_corpus() -> int:
     seen: dict[str, Path] = {}
     failures = 0
     files = sorted(p for p in INCIDENTS_DIR.glob("*.yaml") if not p.name.startswith("_"))
+    known_ids = {path.stem for path in files}
     for path in files:
-        errors = validate_file(path, validator, tax_version, classes, seen)
+        errors = validate_file(path, validator, tax_version, classes, seen, known_ids=known_ids)
         if errors:
             failures += 1
             print(f"FAIL {path.relative_to(REPO)}")

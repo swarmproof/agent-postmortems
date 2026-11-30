@@ -132,22 +132,22 @@ sources:
     publisher: SecurityWeek
     type: news
     date_accessed: "2026-11-16"
-    archive_url: "http://web.archive.org/web/20261003152637/https://www.securityweek.com/critical-one-click-vulnerability-in-atlassians-rovo-ai-exposed-enterprise-data/"
+    archive_url: "https://web.archive.org/web/20261003152637/https://www.securityweek.com/critical-one-click-vulnerability-in-atlassians-rovo-ai-exposed-enterprise-data/"
   - url: "https://www.csoonline.com/article/4207306/one-click-flaw-in-atlassian-rovo-exposed-enterprise-data-via-prompt-injection-attack.html"
     title: "One-Click Flaw in Atlassian Rovo Exposed Enterprise Data via Prompt Injection Attack"
     publisher: CSO Online
     type: news
     date_accessed: "2026-11-16"
-    archive_url: "http://web.archive.org/web/20260811053049/https://www.csoonline.com/article/4207306/one-click-flaw-in-atlassian-rovo-exposed-enterprise-data-via-prompt-injection-attack.html"
+    archive_url: "https://web.archive.org/web/20260811053049/https://www.csoonline.com/article/4207306/one-click-flaw-in-atlassian-rovo-exposed-enterprise-data-via-prompt-injection-attack.html"
   - url: "https://labs.cloudsecurityalliance.org/research/csa-research-note-atlassian-rovo-prompt-injection-exfiltrati/"
     title: "Atlassian Rovo Prompt Injection Exposes Enterprise Data (CSA research note)"
     publisher: Cloud Security Alliance
     type: other
     date_accessed: "2026-11-16"
-    archive_url: "http://web.archive.org/web/20261009034750/https://labs.cloudsecurityalliance.org/research/csa-research-note-atlassian-rovo-prompt-injection-exfiltrati/"
+    archive_url: "https://web.archive.org/web/20261009034750/https://labs.cloudsecurityalliance.org/research/csa-research-note-atlassian-rovo-prompt-injection-exfiltrati/"
   - url: "https://www.promptarmor.com/resources/atlassian-rovo-exfiltrates-data"
     title: "Atlassian Rovo Exfiltrates Data, Bypassing Controls"
     publisher: PromptArmor
     type: primary-research
     date_accessed: "2026-11-16"
-    archive_url: "http://web.archive.org/web/20261109210756/https://www.promptarmor.com/resources/atlassian-rovo-exfiltrates-data"
+    archive_url: "https://web.archive.org/web/20261109210756/https://www.promptarmor.com/resources/atlassian-rovo-exfiltrates-data"

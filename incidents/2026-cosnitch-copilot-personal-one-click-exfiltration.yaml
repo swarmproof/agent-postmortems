@@ -132,16 +132,16 @@ sources:
     publisher: Microsoft
     type: vendor-response
     date_accessed: "2026-11-16"
-    archive_url: "http://web.archive.org/web/20261029040921/https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-24301"
+    archive_url: "https://web.archive.org/web/20261029040921/https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-24301"
   - url: "https://thehackernews.com/2026/08/microsoft-copilot-personal-flaws-could.html"
     title: "Microsoft Copilot Personal Flaws Could Let One Click Exfiltrate Data From Connected Apps"
     publisher: The Hacker News
     type: news
     date_accessed: "2026-11-16"
-    archive_url: "http://web.archive.org/web/20261023084743/https://thehackernews.com/2026/08/microsoft-copilot-personal-flaws-could.html"
+    archive_url: "https://web.archive.org/web/20261023084743/https://thehackernews.com/2026/08/microsoft-copilot-personal-flaws-could.html"
   - url: "https://labs.cloudsecurityalliance.org/research/csa-research-note-microsoft-copilot-cosnitch-data-exfiltrati/"
     title: "CoSnitch: One-Click Data Exfiltration in Copilot Personal (CSA research note)"
     publisher: Cloud Security Alliance
     type: other
     date_accessed: "2026-11-16"
-    archive_url: "http://web.archive.org/web/20261012142525/https://labs.cloudsecurityalliance.org/research/csa-research-note-microsoft-copilot-cosnitch-data-exfiltrati/"
+    archive_url: "https://web.archive.org/web/20261012142525/https://labs.cloudsecurityalliance.org/research/csa-research-note-microsoft-copilot-cosnitch-data-exfiltrati/"

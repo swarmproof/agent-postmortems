@@ -134,25 +134,25 @@ sources:
     publisher: Zenity Labs
     type: primary-research
     date_accessed: "2026-11-16"
-    archive_url: "http://web.archive.org/web/20260923124338/https://labs.zenity.io/post/agentforger-part-1-chatgpt-cross-site-agent-forgery"
+    archive_url: "https://web.archive.org/web/20260923124338/https://labs.zenity.io/post/agentforger-part-1-chatgpt-cross-site-agent-forgery"
   - url: "https://zenity.io/company-overview/newsroom/company-news/zenity-labs-uncovers-agentforger-a-chatgpt-vulnerability"
     title: "One Click, One Attacker-Controlled Agentic Insider: Zenity Labs Uncovers 'AgentForger'"
     publisher: Zenity
     type: primary-research
     date_accessed: "2026-11-16"
-    archive_url: "http://web.archive.org/web/20260804190842/https://zenity.io/company-overview/newsroom/company-news/zenity-labs-uncovers-agentforger-a-chatgpt-vulnerability"
+    archive_url: "https://web.archive.org/web/20260804190842/https://zenity.io/company-overview/newsroom/company-news/zenity-labs-uncovers-agentforger-a-chatgpt-vulnerability"
   - url: "https://www.securityweek.com/openai-fixes-chatgpt-agent-flaw-that-could-let-attackers-forge-an-ai-insider/"
     title: "OpenAI Fixes ChatGPT Agent Flaw That Could Let Attackers Forge an AI Insider"
     publisher: SecurityWeek
     type: news
     date_accessed: "2026-11-16"
-    archive_url: "http://web.archive.org/web/20260903044305/https://www.securityweek.com/openai-fixes-chatgpt-agent-flaw-that-could-let-attackers-forge-an-ai-insider/"
+    archive_url: "https://web.archive.org/web/20260903044305/https://www.securityweek.com/openai-fixes-chatgpt-agent-flaw-that-could-let-attackers-forge-an-ai-insider/"
   - url: "https://thehackernews.com/2026/07/chatgpt-agentforger-flaw-could-deploy.html"
     title: "ChatGPT AgentForger Flaw Could Deploy Rogue Workspace Agents via a Phishing Link"
     publisher: The Hacker News
     type: news
     date_accessed: "2026-11-16"
-    archive_url: "http://web.archive.org/web/20261030004710/https://thehackernews.com/2026/07/chatgpt-agentforger-flaw-could-deploy.html"
+    archive_url: "https://web.archive.org/web/20261030004710/https://thehackernews.com/2026/07/chatgpt-agentforger-flaw-could-deploy.html"
   - url: "https://labs.cloudsecurityalliance.org/research/csa-research-note-agentforger-chatgpt-workspace-agent-csrf-2/"
     title: "AgentForger: A Single Link That Forged a Rogue ChatGPT Agent (CSA research note)"
     publisher: Cloud Security Alliance
