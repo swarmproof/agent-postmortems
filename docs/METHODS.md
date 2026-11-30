@@ -39,10 +39,14 @@ are described in [`docs/CURATION-PIPELINE.md`](./CURATION-PIPELINE.md).
 **Every record passes human review before it is merged.** Automation finds, de-duplicates,
 drafts and validates; it never merges. A maintainer reads the cited sources, checks the
 classification and the neutral wording, and approves the pull request. Continuous
-integration then enforces the schema, the taxonomy, unique ids, a neutrality lint and
+integration then enforces the schema, the taxonomy, unique ids, related-record references, a neutrality lint and
 source-link liveness on every change. A passing check is not editorial review, and the
 review is not skipped because checks pass. How maintainers handle issue-form reports is
 in [`docs/TRIAGE.md`](./TRIAGE.md).
+
+Related incident IDs must resolve to records in the current corpus. The validator
+checks the whole corpus, including references in unchanged records, so deleting or
+renaming a target cannot silently leave a broken link. Published IDs remain stable.
 
 The admission rule is the same for every route: **at least one public, linkable source**.
 No rumours, no private accounts, no speculation about intent. A candidate that cannot be
@@ -75,6 +79,16 @@ judgements, not measurements.
 | `corroborated` | Multiple independent sources. |
 | `confirmed` | Confirmed first-party: by the vendor or operator, or by a court or regulator. |
 | `disputed` | The facts are contested, and both accounts are carried in the record. |
+
+A `confirmed` record may cite an identifiable first-party statement quoted or
+reproduced in a news report. The source keeps its `news` type because that field
+describes the publication carrying it. Prefer a direct primary-source link when
+available. Confirmation applies to the facts that the named party or authority
+actually establishes; proposed causes, autonomy and safeguards can remain inferred
+or unknown. Use the claim-level evidence assessments to identify those limits.
+A report that merely repeats an anonymous allegation cannot establish first-party
+confirmation. Curators review the cited contents, rather than deriving confidence
+from source types alone.
 
 `confidence` is optional in the schema, so a record may not carry it.
 

@@ -99,7 +99,6 @@ related_incidents:
   - "2025-github-copilot-autoapprove-rce"
   - "2026-copilot-cli-env-exfiltration"
   - "2026-loopjacking-approve-execute-mismatch"
-  - "2026-copilot-cowork-improper-authorization-eop"
 tags: ["copilot", "vscode", "agent-mode", "command-injection", "approval-bypass", "indirect-prompt-injection"]
 machine_export:
   replayable: true
