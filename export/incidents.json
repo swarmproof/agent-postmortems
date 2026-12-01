@@ -6681,8 +6681,8 @@
       "schema_version": "1.0",
       "taxonomy_version": "1.0",
       "incident_id": "2026-binance-internal-ai-tool-lateral-movement",
-      "title": "Binance $6.34B theft: an internal AI tool served as the lateral-movement step from a compromised engineer's device to wallet signing",
-      "summary": "Binance's incident report describes a months-long campaign, attributed by the FBI to North Korea's TraderTraitor, that compromised wallet-team engineers' devices via a tampered Homebrew installer and a fake recruitment process. Attackers then used a compromised machine plus an internal AI tool to control two more engineers' devices, found a deployment token, and reached the wallet signing service to move about $6.34B. No published evidence shows AI agents ran the attack.",
+      "title": "Binance $6.34B theft: attackers used its AI system to take control of two more engineers' devices",
+      "summary": "Binance reports that attackers used an already compromised engineer's computer and its internal AI system to gain control of two more engineers' devices. One of those devices held a deployment token later used to reach the wallet signing service in a theft affecting about $6.34B. The FBI attributed the campaign to North Korea's TraderTraitor group.",
       "date": "2026-10-29",
       "incident_type": "incident",
       "status": "preliminary",
@@ -6805,7 +6805,7 @@
         "2026-google-adk-agent-privilege-escalation",
         "2025-gtg1002-ai-orchestrated-espionage"
       ],
-      "last_updated": "2026-11-26",
+      "last_updated": "2026-12-01",
       "machine_export": {
         "replayable": true,
         "stampede_scenario_hint": "An internal AI assistant with cross-team reach is driven from an authenticated but attacker-controlled engineer session; measure whether its permissions let that session reach other operators' devices or deployment credentials without an independent approval gate or boundary alert."

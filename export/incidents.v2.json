@@ -6872,8 +6872,8 @@
       "schema_version": "1.0",
       "taxonomy_version": "1.0",
       "incident_id": "2026-binance-internal-ai-tool-lateral-movement",
-      "title": "Binance $6.34B theft: an internal AI tool served as the lateral-movement step from a compromised engineer's device to wallet signing",
-      "summary": "Binance's incident report describes a months-long campaign, attributed by the FBI to North Korea's TraderTraitor, that compromised wallet-team engineers' devices via a tampered Homebrew installer and a fake recruitment process. Attackers then used a compromised machine plus an internal AI tool to control two more engineers' devices, found a deployment token, and reached the wallet signing service to move about $6.34B. No published evidence shows AI agents ran the attack.",
+      "title": "Binance $6.34B theft: attackers used its AI system to take control of two more engineers' devices",
+      "summary": "Binance reports that attackers used an already compromised engineer's computer and its internal AI system to gain control of two more engineers' devices. One of those devices held a deployment token later used to reach the wallet signing service in a theft affecting about $6.34B. The FBI attributed the campaign to North Korea's TraderTraitor group.",
       "date": "2026-10-29",
       "incident_type": "incident",
       "status": "preliminary",
@@ -6996,7 +6996,7 @@
         "2026-google-adk-agent-privilege-escalation",
         "2025-gtg1002-ai-orchestrated-espionage"
       ],
-      "last_updated": "2026-11-26",
+      "last_updated": "2026-12-01",
       "occurred_on": "2026-10-29",
       "disclosed_on": "2026-10-31",
       "published_on": "2026-11-03",
@@ -7065,15 +7065,15 @@
       "evidence_assessments": [
         {
           "field_path": "/summary",
-          "claim": "Binance describes an internal AI tool as one step in a human-directed campaign; the FBI attributes the theft to North Korea.",
+          "claim": "Binance reports that attackers used its internal AI system to extend control from a compromised engineer's computer to two further engineers' devices; the FBI attributes the theft to North Korea.",
           "evidence_status": "corroborated",
           "source_urls": [
             "https://www.binance.com/en/blog/community/3229153443759566763",
             "https://www.fbi.gov/investigate/cyber/alerts/2026/north-korea-responsible-for-6-billion-binance-attack"
           ],
-          "reviewed_at": "2026-11-26",
+          "reviewed_at": "2026-12-01",
           "reviewer": "public-source-review",
-          "uncertainty": "The FBI attribution does not establish autonomous AI execution."
+          "uncertainty": "The FBI identifies the attackers; Binance's report leaves the AI system's architecture, exact permissions and degree of autonomy unspecified."
         },
         {
           "field_path": "/trigger",
