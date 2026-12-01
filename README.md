@@ -18,7 +18,7 @@ Agents now take real actions in production — they call tools, spend money, wri
 ## Featured investigations
 
 - [The AI test that reached Epoch AI’s live website](https://swarmproof.github.io/agent-postmortems/2026-trajectory-epoch-evaluation-live-site/) follows three events with different notice and consent conditions from the recipient’s and evaluator’s accounts.
-- [The internal AI tool in the Binance theft](https://swarmproof.github.io/agent-postmortems/2026-binance-internal-ai-tool-lateral-movement/) identifies the documented tool use in a human-directed attack and what its public account leaves unknown.
+- [Hackers used Binance’s AI system to take over two more engineers’ computers](https://swarmproof.github.io/agent-postmortems/2026-binance-internal-ai-tool-lateral-movement/) traces how attackers extended their control through the AI system during the $6.34 billion theft.
 
 The website makes the cases understandable. This repository preserves the sourced records, reporting schema and stable references for reuse.
 
