@@ -110,7 +110,7 @@ print(data["count"], [r["incident_id"] for r in data["incidents"] if r["primary_
 
 **Releases:** tagged snapshots include the compatible v1 feeds (`incidents.json`, `scenarios.json`, `seeds.json`) and `incidents.v2.json`, which preserves all source-record fields including claim evidence and explicit date semantics. The enriched envelope declares version `2.0`. Release assets include matching record and envelope schemas, a manifest and checksums. Pin a [GitHub release](https://github.com/swarmproof/agent-postmortems/releases) for reproducible use.
 
-Two more feeds project the corpus for downstream tooling — `scenarios.json` (natural-language scenario hints, each a trigger shape, an expected failure and success criteria, for [stampede](https://github.com/swarmproof/stampede)) and `seeds.json` (denial-of-wallet seeds for [costbomb](https://github.com/swarmproof/costbomb)). Export entries carry natural-language trigger *shapes*, never runnable exploit payloads.
+Two more feeds project the corpus for downstream tooling — `scenarios.json` (natural-language scenario hints, each a trigger shape, an expected failure and success criteria, for downstream simulation harnesses) and `seeds.json` (denial-of-wallet seeds for [costbomb](https://github.com/swarmproof/costbomb)). Export entries carry natural-language trigger *shapes*, never runnable exploit payloads.
 
 The site also offers a per-incident permalink with a copyable **BibTeX** citation and an [RSS feed](https://swarmproof.github.io/agent-postmortems/feed.xml).
 
@@ -147,14 +147,11 @@ See [`docs/CURATION-PIPELINE.md`](./docs/CURATION-PIPELINE.md).
 
 | Project | What it does |
 |---------|--------------|
-| **agent-postmortems** | This repo — structured incident database + reporting standard |
-| [stampede](https://github.com/swarmproof/stampede) | Drives simulated agent traffic at a system under test |
-| [mockworld](https://github.com/swarmproof/mockworld) | Mock external services (payments, email, exchange) for agent tests |
-| [mcp-probe](https://github.com/swarmproof/mcp-probe) | Lint, contract-test, benchmark, and load-test MCP servers |
-| [costbomb](https://github.com/swarmproof/costbomb) | Fuzzing for denial-of-wallet / unbounded-spend inputs |
+| **agent-postmortems** | This repo — structured incident database and open reporting schema |
+| [awesome-agent-reliability](https://github.com/swarmproof/awesome-agent-reliability) | Reliability engineering for autonomous AI agents: evaluating, stress-testing, recovering, and hardening production systems |
+| [costbomb](https://github.com/swarmproof/costbomb) | Denial-of-wallet fuzzing for AI agents |
 | [exactly-once](https://github.com/swarmproof/exactly-once) | Idempotency middleware for agent side-effects |
 | [cairn-protocol](https://github.com/swarmproof/cairn-protocol) | Checkpoint and recovery protocol for AI agents (ERC proposal, live on Base Sepolia testnet); the taxonomy's `cairn_map` aligns each class to its failure taxonomy |
-| [awesome-agent-reliability](https://github.com/swarmproof/awesome-agent-reliability) | Curated list of agent-reliability resources |
 
 ## License & citation
 
