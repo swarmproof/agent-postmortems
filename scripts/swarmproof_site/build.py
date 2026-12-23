@@ -56,7 +56,7 @@ def page(title, body, css_href, description="", **kwargs):
     </header>'''
     footer = f'''<footer class="site-foot">
       <div class="footer-statement">One team’s incident.<br>Something the next team can learn from.</div>
-      <div class="footer-bottom"><p>Agent Postmortems<br><a href="/">An open project by SwarmProof</a></p>
+      <div class="footer-bottom"><p>Agent Postmortems<br><a href="/">An open project by SwarmProof</a><br>Project author: <a href="https://maroua-boudoukha.com/">Maroua Boudoukha</a></p>
       <nav aria-label="Project">
         <a href="{prefix}corrections/">Corrections &amp; disputes</a>
         <a href="{prefix}report/">Report an incident</a>
