@@ -122,6 +122,8 @@ mappings:
   owasp_llm: [LLM01, LLM02, LLM06]
   owasp_agentic: [T3]
   mitre_atlas: [AML.T0024, AML.T0054, AML.T0116, AML.T0117]
+mappings_versioned:
+  owasp_llm_2026: [LLM01, LLM02, LLM03]
 related_incidents:
   - "2026-aurora-ransomware-cursor-agent-esxi"
   - "2026-cairn-cl-sta-1238-autonomous-intrusions"

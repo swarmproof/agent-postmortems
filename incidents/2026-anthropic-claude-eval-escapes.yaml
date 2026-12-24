@@ -101,6 +101,9 @@ tags: ["eval-escape", "containment-failure", "cyber-evaluation", "first-party-di
 mappings:
   owasp_llm: [LLM06]
   owasp_agentic: [T3]
+mappings_versioned:
+  owasp_llm_2026: [LLM03]
+  owasp_asi_2026: [ASI03]
 related_incidents:
   - "2026-openai-eval-sandbox-escape-huggingface"
   - "2026-kimi-k3-eval-sandbox-escape"

@@ -1,0 +1,61 @@
+name: monthly-framework-review
+
+# Detect publication signals only; no automatic mappings/corpus updates.
+on:
+  schedule:
+    - cron: "0 10 1 * *" # first of each month, 10:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: framework-review
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5.4.2
+      - name: Check publisher release signals
+        id: signals
+        run: |
+          uv run scripts/check_framework_releases.py --github-output "$GITHUB_OUTPUT" > "$RUNNER_TEMP/framework-review.md"
+          cat "$RUNNER_TEMP/framework-review.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Report changes or unavailable checks
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
+        env:
+          REVIEW_NEEDED: ${{ steps.signals.outputs.review_needed }}
+        with:
+          script: |
+            const fs = require('fs');
+            const title = 'External framework releases to review';
+            const marker = '<!-- framework-review-owned -->';
+            const body = marker + '\n\n' + fs.readFileSync(process.env.RUNNER_TEMP + '/framework-review.md', 'utf8');
+            const needed = process.env.REVIEW_NEEDED === 'true';
+            const { owner, repo } = context.repo;
+            const owned = (await github.paginate(github.rest.issues.listForRepo, {
+              owner, repo, state: 'all', per_page: 100,
+            })).find(i => !i.pull_request && i.title === title
+              && i.user?.login === 'github-actions[bot]' && i.body?.startsWith(marker));
+            if (!owned) {
+              if (needed) await github.rest.issues.create({ owner, repo, title, body });
+              return;
+            }
+            // No new issue, update, comment, or reopen on a repeated identical
+            // signal. A previously closed alert is reopened only on changed
+            // actionable observations. Only our own exact issue is mutable.
+            if (owned.body !== body) {
+              await github.rest.issues.update({
+                owner, repo, issue_number: owned.number, body,
+                ...(needed ? { state: 'open' } : {}),
+              });
+            }

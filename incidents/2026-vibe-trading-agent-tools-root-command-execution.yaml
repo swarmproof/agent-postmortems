@@ -137,6 +137,9 @@ mappings:
   owasp_llm: [LLM01, LLM02, LLM06]
   owasp_agentic: [T3]
   mitre_atlas: [AML.T0024, AML.T0051]
+mappings_versioned:
+  owasp_llm_2026: [LLM01, LLM02, LLM03]
+  owasp_asi_2026: [ASI01, ASI03]
 tags: ["vibe-trading", "trading-agent", "shell-tool", "root-container", "unauthenticated-api", "path-traversal", "ssrf", "indirect-prompt-injection", "cve"]
 related_incidents:
   - "2026-paperclip-import-authz-bypass-unauthenticated-rce"

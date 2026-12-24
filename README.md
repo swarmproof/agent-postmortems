@@ -64,14 +64,17 @@ blast_radius:
   data: {records: 1200, classification: confidential, description: "Production DB deleted…"}
   reversibility: partially-reversible
 prevention: "Enforce dev/prod separation; require approval for destructive actions…"
-mappings:                        # cross-references to external security frameworks
-  owasp_llm: [LLM06, LLM09]      # Excessive Agency · Misinformation
-  owasp_agentic: [T3, T5]        # Privilege Compromise · Cascading Hallucination
+mappings:                        # legacy mappings, retained for v1 consumers
+  owasp_llm: [LLM06, LLM09]      # 2025: Excessive Agency · Misinformation
+  owasp_agentic: [T3, T5]        # T-series: Privilege Compromise · Cascading Hallucination
+mappings_versioned:              # edition-specific mappings (enriched records)
+  owasp_llm_2026: [LLM03, LLM07] # 2026: Excessive Agency · Misinformation
+  owasp_asi_2026: [ASI03]        # 2026: Identity and Privilege Abuse
 sources:
   - {url: "https://…", type: news, publisher: Fortune}
 ```
 
-Required core + a large optional body (`causation`, `attack_vector`, `timeline`, `cve`/`cwe`, `related_incidents`, …). Records are cross-referenced to **OWASP Top 10 for LLM Applications**, **OWASP Agentic AI Threats**, and **MITRE ATLAS** wherever the crosswalk in [`schema/framework-mappings.yaml`](./schema/framework-mappings.yaml) defines an equivalent for their failure classes; classes with no counterpart in those frameworks (`double-side-effect`, `task-failure` and `other`) add nothing, so a record carries no `mappings` block only when every class in its chain is one of these. Mappings are derived from the crosswalk, never hand-written. Full field reference: **[SCHEMA.md](./SCHEMA.md)** · taxonomy: **[TAXONOMY.md](./TAXONOMY.md)**.
+Required core + a large optional body (`causation`, `attack_vector`, `timeline`, `cve`/`cwe`, `related_incidents`, …). Records are cross-referenced to **OWASP LLM Top 10 (2025 and 2026)**, **OWASP Agentic Top 10 (2026)**, the legacy **OWASP Agentic AI Threats and Mitigations** (T-series), and **MITRE ATLAS** wherever the [crosswalk](./schema/framework-mappings.yaml) defines a correspondence for a failure class or subclass. Mappings are partial by design; they are not proof that an external security control failed or that a particular attack technique occurred. Both mapping fields are derived, never hand-written. See [framework maintenance and editions](./docs/FRAMEWORK-MAPPINGS.md). Full field reference: **[SCHEMA.md](./SCHEMA.md)** · taxonomy: **[TAXONOMY.md](./TAXONOMY.md)**.
 
 **Standard stability:** `schema_version` and `taxonomy_version` are both `1.0`; additive optional fields and new classes do not bump the major version, while renaming or removing a field, class, or subclass does — and any taxonomy change bumps `taxonomy_version` and requires an ADR, per the governance note in [TAXONOMY.md](./TAXONOMY.md).
 
@@ -95,8 +98,14 @@ curl -s $BASE/incidents.json | jq -r '.incidents[] | select(.primary_failure_cla
 # Everything CVE-backed
 curl -s $BASE/incidents.json | jq -r '.incidents[] | select(.cve).incident_id'
 
-# Incidents mapped to OWASP LLM06 (Excessive Agency)
+# Incidents mapped to OWASP LLM06:2025 (Excessive Agency, legacy)
 curl -s $BASE/incidents.json | jq -r '.incidents[] | select((.mappings.owasp_llm // []) | index("LLM06")).incident_id'
+
+# Same risk in the OWASP 2026 edition — LLM03, enriched export
+curl -s $BASE/incidents.v2.json | jq -r '.incidents[] | select((.mappings_versioned.owasp_llm_2026 // []) | index("LLM03")).incident_id'
+
+# Agentic Applications 2026: Tool Misuse and Exploitation
+curl -s $BASE/incidents.v2.json | jq -r '.incidents[] | select((.mappings_versioned.owasp_asi_2026 // []) | index("ASI02")).incident_id'
 ```
 
 The same from Python, standard library only:
@@ -108,11 +117,15 @@ data = json.load(urllib.request.urlopen(URL))
 print(data["count"], [r["incident_id"] for r in data["incidents"] if r["primary_failure_class"] == "prompt-injection"][:3])
 ```
 
-**Releases:** tagged snapshots include the compatible v1 feeds (`incidents.json`, `scenarios.json`, `seeds.json`) and `incidents.v2.json`, which preserves all source-record fields including claim evidence and explicit date semantics. The enriched envelope declares version `2.0`. Release assets include matching record and envelope schemas, a manifest and checksums. Pin a [GitHub release](https://github.com/swarmproof/agent-postmortems/releases) for reproducible use.
+**Releases:** tagged snapshots include the compatible v1 feeds (`incidents.json`, `scenarios.json`, `seeds.json`) and `incidents.v2.json`, which preserves all source-record fields including claim evidence, explicit date semantics and the new `mappings_versioned` field. The enriched envelope declares version `2.0`. The compatible v1 feed retains the exact meaning of the original `mappings`: `LLM06` means excessive agency (2025), not unbounded consumption (2026). New release assets include matching record and envelope schemas, the editioned crosswalk, a manifest and checksums. Pin a [GitHub release](https://github.com/swarmproof/agent-postmortems/releases) for reproducible use.
 
 Two more feeds project the corpus for downstream tooling — `scenarios.json` (natural-language scenario hints, each a trigger shape, an expected failure and success criteria, for downstream simulation harnesses) and `seeds.json` (denial-of-wallet seeds for [costbomb](https://github.com/swarmproof/costbomb)). Export entries carry natural-language trigger *shapes*, never runnable exploit payloads.
 
-The site also offers a per-incident permalink with a copyable **BibTeX** citation and an [RSS feed](https://swarmproof.github.io/agent-postmortems/feed.xml).
+The site also offers a per-incident permalink with a copyable **BibTeX** citation, edition-qualified search (e.g. `LLM06:2025`, `LLM06:2026`, or `ASI02:2026`), and an [RSS feed](https://swarmproof.github.io/agent-postmortems/feed.xml).
+
+### External dataset integrations
+
+- [GenAI Incidents](https://github.com/emmanuelgjr/genai_incidents) integrated release [2026.11.3](https://github.com/swarmproof/agent-postmortems/releases/tag/2026.11.3) as an upstream source through [merged PR #168](https://github.com/emmanuelgjr/genai_incidents/pull/168). Its integration added 77 entries and enriched 105 existing entries using structured facts and links, not our incident-analysis prose or framework mappings. See [their licensing and source record](https://github.com/emmanuelgjr/genai_incidents/blob/main/docs/SOURCE_LICENSES.md). This is a downstream integration, not an endorsement or ongoing synchronization commitment.
 
 ## Run a safeguard check
 
@@ -140,6 +153,7 @@ Weekly workflows find new and not-yet-documented agent incidents and file them f
 - **Discovery** harvests candidates from security-research feeds, first-party lab/vendor disclosures, arXiv, Google News, and the **NVD CVE / GitHub advisory** databases, de-dupes against the corpus, and posts a ranked candidates issue.
 - **Completeness critic** diffs the corpus against curated external agent-incident lists and files a coverage-gaps issue — the "what did we miss?" review, automated.
 - **Auto-draft** (opt-in) has Claude research candidates and open review-ready PRs.
+- **Framework review** checks publisher release signals monthly and flags edition changes or unavailable checks for human review, without changing the corpus.
 
 See [`docs/CURATION-PIPELINE.md`](./docs/CURATION-PIPELINE.md).
 
@@ -157,4 +171,4 @@ Agent Postmortems is an open project by [SwarmProof](https://swarm-proof.com/). 
 
 ## License & citation
 
-Dual-licensed to separate tooling from data: **code** (schema, validators, scripts, site) under [Apache-2.0](./LICENSE); **incident data** (`incidents/`, `export/`) under [CC-BY-4.0](./LICENSE-DATA) — reuse freely with attribution. Cite via [`CITATION.cff`](./CITATION.cff), or use the per-incident BibTeX box on the [site](https://swarmproof.github.io/agent-postmortems/).
+Dual-licensed to separate tooling from data: **code** (schema, validators, scripts, site) under [Apache-2.0](./LICENSE); **incident data** (`incidents/`, `export/`) under [CC-BY-4.0](./LICENSE-DATA) — reuse freely with attribution. Cite via [`CITATION.cff`](./CITATION.cff), or use the per-incident BibTeX box on the [site](https://swarmproof.github.io/agent-postmortems/). Suggested dataset attribution: **Maroua Boudoukha and Agent Postmortems contributors — Agent Postmortems (Swarm Proof), release [tag], CC BY 4.0.** Include the [repository](https://github.com/swarmproof/agent-postmortems), actual release link, [license](https://creativecommons.org/licenses/by/4.0/) and an indication of modifications, where applicable.

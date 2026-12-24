@@ -28,6 +28,16 @@ Governance: adding or renaming a class/subclass bumps `taxonomy_version` and req
 | `autonomous-misuse` | Agent capabilities weaponized for abuse at scale | `cyber-ops` · `fraud-automation` | autonomous-misuse |
 | `other` | Escape hatch pending classification (must add `tags`) | — | other |
 
+## External security frameworks
+
+The ordered agent failure chain is the primary classification. External framework mappings are
+additional, partial cross-references, not replacement classifications. They are derived by
+[`scripts/apply_mappings.py`](./scripts/apply_mappings.py) from
+[`schema/framework-mappings.yaml`](./schema/framework-mappings.yaml). The legacy OWASP LLM 2025
+codes retain their meaning; 2026 LLM and Agentic Top 10 codes use separate editioned namespaces
+in enriched records. See [framework coverage and governance](./docs/FRAMEWORK-MAPPINGS.md). A
+framework-only update does not bump the native taxonomy version or reclassify incidents.
+
 ## Examples in the wild
 
 One example per class, regenerated from the corpus by `scripts/gen_readme_stats.py` on every merge: the count of records whose `primary_failure_class` is that class, and the earliest such record (by `date`, then `incident_id`) linked to its site permalink.

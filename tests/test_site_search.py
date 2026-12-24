@@ -46,6 +46,7 @@ def raw_text(rec: dict) -> str:
              sysm.get("vendor"), sysm.get("framework"), *(sysm.get("models") or []), *(sysm.get("tools") or []),
              *(rec.get("tags") or []), *(rec.get("cve") or []), *(rec.get("cwe") or []),
              *[i for ids in (rec.get("mappings") or {}).values() for i in ids or []],
+             *[i for ids in (rec.get("mappings_versioned") or {}).values() for i in ids or []],
              *[fc.get("class") for fc in rec.get("failure_classes", [])],
              *[fc.get("subclass") for fc in rec.get("failure_classes", [])],
              rec.get("summary"), rec.get("trigger"), rec.get("root_cause"), *(rec.get("contributing_factors") or []),
@@ -109,12 +110,40 @@ def test_index_includes_prevention_text_and_system_fields():
 
 
 def test_index_is_text_only_and_compact():
-    allowed = {"id", "t", "k", "b", "d", "sev", "type", "year", "conf", "auto", "vendor", "classes", "tools"}
+    allowed = {"id", "t", "k", "m", "b", "d", "sev", "type", "year", "conf", "auto", "vendor", "classes", "tools"}
     for r in INDEX["records"]:
         assert set(r) == allowed  # no source objects or other full-record payloads
     payload = bs.search_index_json(RECS)
     urls = {s["url"] for r in RECS for s in r.get("sources", [])}
     assert urls and not [u for u in urls if json.dumps(u)[1:-1] in payload]
+
+
+def test_edition_qualified_queries_match_only_the_structured_mapping():
+    records = [
+        {"incident_id": "legacy-only", "title": "Fixture A", "mappings": {"owasp_llm": ["LLM06"]},
+         "summary": "Prose mentions LLM06:2026 but does not map to it."},
+        {"incident_id": "current-only", "title": "Fixture B",
+         "mappings_versioned": {"owasp_llm_2026": ["LLM06"], "owasp_asi_2026": ["ASI02"]}},
+        {"incident_id": "both", "title": "Fixture C", "mappings": {"owasp_llm": ["LLM06"]},
+         "mappings_versioned": {"owasp_llm_2026": ["LLM06", "LLM03"]}},
+    ]
+    got = js_search([(q, {}) for q in ("LLM06:2025", "llm06:2026", "ASI02:2026", "LLM06", "LLM06:2027")],
+                    index=bs.build_search_index(records))
+    assert [set(ids) for ids in got] == [
+        {"legacy-only", "both"}, {"current-only", "both"}, {"current-only"},
+        {"legacy-only", "current-only", "both"}, set(),
+    ]
+
+
+def test_site_displays_each_edition_and_qualified_code():
+    rec = {"mappings": {"owasp_llm": ["LLM06"]},
+           "mappings_versioned": {"owasp_llm_2026": ["LLM06"], "owasp_asi_2026": ["ASI02"]}}
+    rendered = bs.render_references(rec, set())
+    assert "OWASP LLM Top 10 (2025)" in rendered and "OWASP LLM Top 10 (2026)" in rendered
+    assert "OWASP Agentic Applications Top 10 (2026)" in rendered
+    assert 'title="Excessive Agency">LLM06:2025' in rendered
+    assert 'title="Unbounded Consumption">LLM06:2026' in rendered
+    assert ">ASI02:2026</span>" in rendered
 
 
 # --------------------------------------------------------------------------- known queries

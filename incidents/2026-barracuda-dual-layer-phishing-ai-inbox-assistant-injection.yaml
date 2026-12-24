@@ -115,6 +115,9 @@ mappings:
   owasp_llm: [LLM01]
   owasp_agentic: [T6]
   mitre_atlas: [AML.T0051]
+mappings_versioned:
+  owasp_llm_2026: [LLM01]
+  owasp_asi_2026: [ASI01]
 related_incidents:
   - "2026-copilot-word-prompt-injection-worm"
   - "2026-manus-encoded-email-injection-sandbox-credentials"

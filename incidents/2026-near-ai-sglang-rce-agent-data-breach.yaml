@@ -120,6 +120,8 @@ tags: ["sglang", "rce", "inference-server", "confidential-computing", "tee", "le
 mappings:
   owasp_llm: [LLM02, LLM05]
   mitre_atlas: [AML.T0024]
+mappings_versioned:
+  owasp_llm_2026: [LLM02, LLM10]
 related_incidents:
   - "2026-nemoclaw-ollama-template-poisoning"
   - "2026-opencode-console-api-key-breach"

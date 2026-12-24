@@ -398,7 +398,7 @@ def shell_updated(page: str) -> str:
     return re.sub(r'<header class="site-head">.*?</header>', "", page, flags=re.S)
 
 
-def test_legacy_pages_differ_from_the_baseline_only_by_the_date_note(tmp_path):
+def test_legacy_pages_differ_from_the_baseline_only_by_date_note_and_framework_rows(tmp_path):
     ref = os.environ.get("SITE_BASELINE_REF", "registry/integration")
     if subprocess.run(["git", "rev-parse", "--verify", "--quiet", ref + "^{commit}"], cwd=REPO,
                       capture_output=True).returncode != 0:
@@ -409,8 +409,13 @@ def test_legacy_pages_differ_from_the_baseline_only_by_the_date_note(tmp_path):
     for r in legacy:
         now, before = shell_updated(bs.render_incident(r, IDS)), shell_updated(base.render_incident(r, IDS))
         note = bs.legacy_date_note(r)
-        # beyond the shared page-shell updates, the only change is the date note after the id/date line
-        assert now.count(note) == 1 and now.replace(note, "", 1) == before, r["incident_id"]
+        # External classifications now have edition-qualified rows, tested in the
+        # framework/search suite. Isolate only these exact rows; all narrative,
+        # non-framework references, and other page content must remain identical.
+        def without_framework_rows(page):
+            return re.sub(r'<div class="kv"><dt><a href="[^"<>]+">(?:OWASP LLM[^<]*|OWASP Agentic[^<]*|MITRE ATLAS)</a></dt><dd>.*?</dd></div>', "", page, flags=re.S)
+        assert now.count(note) == 1
+        assert without_framework_rows(now.replace(note, "", 1)) == without_framework_rows(before), r["incident_id"]
 
 
 def test_json_export_only_for_flagship_pages(tmp_path, monkeypatch):

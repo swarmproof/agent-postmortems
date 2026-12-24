@@ -106,6 +106,15 @@ corpus every Friday. Links rot on their own schedule, and the on-merge backfill 
 Bot-blocked responses (403, 429 and the like) are warnings, not rot, and do not appear in
 the issue. This layer needs no secrets — it uses the default `GITHUB_TOKEN`.
 
+### External framework review (monthly)
+
+[`framework-review.yml`](../.github/workflows/framework-review.yml) checks published
+release signals for OWASP LLM, OWASP Agentic Applications and MITRE ATLAS. It records
+a run summary and opens or updates a single bot-owned issue when a changed or unavailable
+signal needs review. No source records, crosswalk or exports are changed by this job.
+The maintainer checks release notes and approves any mapping change through a normal
+PR; see [FRAMEWORK-MAPPINGS.md](./FRAMEWORK-MAPPINGS.md).
+
 ## Tuning the pipeline
 
 Edit `scripts/discovery_sources.yaml` — no code change needed:

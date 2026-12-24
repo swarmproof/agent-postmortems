@@ -10,6 +10,7 @@ Writes into --out (default dist/release/):
   incidents.v2.json                             full enriched records, envelope version 2.0
   incident.schema.json                          frozen v1 reader schema
   incident.enriched.schema.json                 current source-record schema
+  framework-mappings.yaml                       exact crosswalk and edition definitions
   *.export.schema.json                          matching envelope schemas
   CITATION.cff                                  verbatim
   manifest.json                                 counts, versions, git commit, per-file sha256
@@ -113,6 +114,7 @@ def build(out: Path, *, epoch: int, tag: str | None = None, check_drift: bool = 
     files: dict[str, bytes] = {f"{n}.json": rendered[n].encode("utf-8") for n in EXPORT_NAMES}
     files["incident.schema.json"] = (REPO / "schema" / "incident.v1.schema.json").read_bytes()
     files["incident.enriched.schema.json"] = (REPO / "schema" / "incident.schema.json").read_bytes()
+    files["framework-mappings.yaml"] = (REPO / "schema" / "framework-mappings.yaml").read_bytes()
     for name in EXPORT_NAMES:
         files[f"{name}.export.schema.json"] = (REPO / "schema" / "export" / f"{name}.schema.json").read_bytes()
     files["CITATION.cff"] = (REPO / "CITATION.cff").read_bytes()

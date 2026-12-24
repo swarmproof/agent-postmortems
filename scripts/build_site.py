@@ -46,7 +46,20 @@ RAW_BASE = "https://raw.githubusercontent.com/swarmproof/agent-postmortems/main"
 
 SEVERITY_ORDER = {"critical": 0, "high": 1, "moderate": 2, "low": 3, "informational": 4}
 FRAMEWORKS = yaml.safe_load((REPO / "schema" / "framework-mappings.yaml").read_text())["frameworks"]
-FRAMEWORK_LABELS = {"owasp_llm": "OWASP LLM", "owasp_agentic": "OWASP Agentic", "mitre_atlas": "MITRE ATLAS"}
+# Keep the two OWASP LLM editions separate even where they reuse the same ID.
+# Display order also prioritizes current OWASP editions over legacy references.
+FRAMEWORK_LABELS = {
+    "owasp_llm_2026": "OWASP LLM Top 10 (2026)",
+    "owasp_asi_2026": "OWASP Agentic Applications Top 10 (2026)",
+    "owasp_llm": "OWASP LLM Top 10 (2025)",
+    "owasp_agentic": "OWASP Agentic AI Threats and Mitigations (T-series)",
+    "mitre_atlas": "MITRE ATLAS",
+}
+FRAMEWORK_YEARS = {"owasp_llm": "2025", "owasp_llm_2026": "2026", "owasp_asi_2026": "2026"}
+
+
+def record_mappings(rec: dict) -> dict:
+    return {**(rec.get("mappings") or {}), **(rec.get("mappings_versioned") or {})}
 
 
 def esc(x) -> str:
@@ -269,7 +282,13 @@ def search_record(rec: dict) -> dict:
     """One compact index entry: three ranked text tiers plus exact facet values."""
     sysm = rec.get("system") or {}
     fcs = rec.get("failure_classes") or []
-    mappings = [i for ids in (rec.get("mappings") or {}).values() for i in (ids or [])]
+    framework_ids = record_mappings(rec)
+    mappings = [i for ids in framework_ids.values() for i in (ids or [])]
+    # Edition-qualified search uses exact structured membership rather than a
+    # substring in a record's prose or independently matching a year and code.
+    edition_codes = sorted({f"{i}:{year}".lower()
+                            for key, year in FRAMEWORK_YEARS.items()
+                            for i in framework_ids.get(key, [])})
     keys = [
         rec["incident_id"], rec.get("primary_failure_class"), rec.get("attack_vector"),
         *[fc.get("class") for fc in fcs], *[fc.get("subclass") for fc in fcs],
@@ -281,6 +300,7 @@ def search_record(rec: dict) -> dict:
         "id": rec["incident_id"],
         "t": norm_text(rec.get("title", "")),
         "k": norm_text(_spaced_variants(keys)),
+        "m": edition_codes,
         "b": body_tokens(norm_text(*(rec.get(f) for f in SEARCH_BODY_FIELDS))),
         "sev": rec.get("severity") or "",
         "type": rec.get("incident_type") or "",
@@ -359,7 +379,7 @@ def render_filters(recs: list[dict]) -> str:
     return f"""<form class="filters" id="filters" role="search" aria-label="Search and filter incidents" hidden>
   <div class="f f-q"><label for="q">Search</label>
     <input type="search" id="q" name="q" autocomplete="off" spellcheck="false" aria-describedby="q-hint"
-      placeholder="Title, cause, prevention, vendor, tool, CVE, tag…"></div>
+      placeholder="Title, cause, vendor, tool, CVE, framework ID…"></div>
   <div class="f f-sort"><label for="sort">Sort</label>
     <select id="sort" name="sort" aria-describedby="sort-hint">{sorts}</select></div>
   <details class="facets" id="facets">
@@ -369,7 +389,8 @@ def render_filters(recs: list[dict]) -> str:
       <div class="f f-actions"><button type="button" class="clear">Clear search and filters</button></div>
     </div>
     <p id="q-hint" class="hint">Every word must match. Title matches rank first, then tags, IDs and system names,
-    then body text. Filters combine with each other and with the search. Press <kbd>/</kbd> to search.</p>
+    then body text. Use <code>LLM06:2025</code> or <code>LLM06:2026</code> to match only
+    that framework edition; unqualified IDs search both. Filters combine with each other and with the search. Press <kbd>/</kbd> to search.</p>
     <p id="sort-hint" class="hint">Dates are when an incident occurred or was first publicly disclosed.</p>
   </details>
 </form>
@@ -877,12 +898,15 @@ def render_flagship(rec: dict, all_ids: set[str]) -> str:
 
 def render_references(rec: dict, all_ids: set[str]) -> str:
     mapping_rows = ""
+    framework_ids = record_mappings(rec)
     for key, label in FRAMEWORK_LABELS.items():
-        ids = (rec.get("mappings") or {}).get(key)
+        ids = framework_ids.get(key)
         if not ids:
             continue
         names = FRAMEWORKS[key]["ids"]
-        chips = " ".join(f'<span class="tag" title="{esc(names.get(i, ""))}">{esc(i)}</span>' for i in ids)
+        year = FRAMEWORK_YEARS.get(key)
+        chips = " ".join(f'<span class="tag" title="{esc(names.get(i, ""))}">{esc(f"{i}:{year}" if year else i)}</span>'
+                         for i in ids)
         lbl = f'<a href="{esc(FRAMEWORKS[key]["url"])}">{esc(label)}</a>'
         mapping_rows += f'<div class="kv"><dt>{lbl}</dt><dd>{chips}</dd></div>'
     return "".join([
@@ -1294,7 +1318,11 @@ function score(rec, ts) {
   var s = 0;
   for (var i = 0; i < ts.length; i++) {
     var t = ts[i];
-    if (rec.t.indexOf(t) >= 0) s += 100;
+    if (/^(llm|asi)(0[1-9]|10):[0-9]{4}$/.test(t)) {
+      if ((rec.m || []).indexOf(t) < 0) return -1;
+      s += 10;
+    }
+    else if (rec.t.indexOf(t) >= 0) s += 100;
     else if (rec.k.indexOf(t) >= 0) s += 10;
     else if (rec.b.indexOf(t) >= 0) s += 1;
     else return -1;

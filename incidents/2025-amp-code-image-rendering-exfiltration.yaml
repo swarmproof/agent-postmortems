@@ -97,6 +97,9 @@ cwe: ["CWE-200"]
 mappings:
   owasp_llm: [LLM01, LLM02]
   mitre_atlas: [AML.T0024, AML.T0051]
+mappings_versioned:
+  owasp_llm_2026: [LLM01, LLM02]
+  owasp_asi_2026: [ASI01]
 tags: ["prompt-injection", "data-exfiltration", "markdown-image", "amp", "sourcegraph", "zero-click", "coding-agent", "no-cve"]
 related_incidents:
   - "2025-amp-code-config-modification-rce"

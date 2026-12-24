@@ -126,6 +126,9 @@ cve: ["CVE-2026-86063"]
 mappings:
   owasp_llm: [LLM03, LLM06]
   owasp_agentic: [T3]
+mappings_versioned:
+  owasp_llm_2026: [LLM03, LLM04]
+  owasp_asi_2026: [ASI03, ASI04]
 related_incidents:
   - "2026-gitspawn-git-config-coding-agent-rce"
   - "2026-claude-code-mods-unsandboxed-default"

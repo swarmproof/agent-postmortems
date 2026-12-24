@@ -92,6 +92,9 @@ mappings:
   owasp_llm: [LLM01, LLM02, LLM04]
   owasp_agentic: [T1]
   mitre_atlas: [AML.T0024, AML.T0051]
+mappings_versioned:
+  owasp_llm_2026: [LLM01, LLM02, LLM05]
+  owasp_asi_2026: [ASI01, ASI06]
 tags: ["zero-click", "rag", "copilot"]
 machine_export:
   replayable: true
