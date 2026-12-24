@@ -14,6 +14,7 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
 import checks
+import company_pages
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -231,6 +232,14 @@ def validate(production):
                   "agent-postmortems/checks/index.html", "agent-postmortems/report/index.html",
                   "agent-postmortems/corrections/index.html", "agent-postmortems/feed.xml"]:
         assert (OUTPUT / route).is_file(), route
+    for slug in ["services", "projects", *[f"projects/{name}" for name in company_pages.PROJECTS]]:
+        assert (OUTPUT / slug / "index.html").is_file(), slug
+    home = (OUTPUT / "index.html").read_text()
+    directory = (OUTPUT / "projects" / "index.html").read_text()
+    for route in ["/services/", "/projects/"]:
+        assert f'href="{route}"' in home, route
+    for slug in company_pages.PROJECTS:
+        assert f'href="/projects/{slug}/"' in directory, slug
     for key in checks.CHECKS:
         assert (OUTPUT / "agent-postmortems" / "checks" / key / f"{key}-check-kit.zip").is_file()
     print(f"Validated {len(pages)} pages; production={production}")
@@ -273,6 +282,7 @@ def main():
             (assets / name).write_text(data)
     (OUTPUT / "index.html").write_text((HERE / "company.html").read_text())
     (OUTPUT / "style.css").write_text(bundle["publication_css"] + bundle["company_css_additions"])
+    company_pages.write_pages(OUTPUT)
     urls = sorted(canonical_url(p) for p in OUTPUT.rglob("index.html"))
     robots = f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n"
     config = {"framework": None, "buildCommand": "", "installCommand": "",
