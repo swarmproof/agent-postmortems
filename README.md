@@ -145,6 +145,8 @@ See [`docs/CURATION-PIPELINE.md`](./docs/CURATION-PIPELINE.md).
 
 ## Part of the Swarm Proof toolkit
 
+Agent Postmortems is an open project by [SwarmProof](https://swarm-proof.com/). Explore the project and its free failure checks on the [SwarmProof website](https://swarm-proof.com/agent-postmortems/).
+
 | Project | What it does |
 |---------|--------------|
 | **agent-postmortems** | This repo — structured incident database and open reporting schema |
