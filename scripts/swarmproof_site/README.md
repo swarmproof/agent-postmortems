@@ -1,6 +1,6 @@
 # SwarmProof domain build
 
-The custom domain site is a separate, static build target from the repository's existing Agent Postmortems GitHub Pages build. It preserves the SwarmProof service homepage, the publication at /agent-postmortems/, its incident permalinks, archive, RSS, and public downloadable checks. Records and test files are loaded from the tracked public corpus and regression tests. Do not edit generated output; rebuild from the reviewed commit.
+The custom domain site is a separate, static build target from the repository's existing Agent Postmortems GitHub Pages build. It preserves the SwarmProof service homepage, the publication at /agent-postmortems/, its incident permalinks, archive, RSS, and public downloadable checks. The dedicated /services/ and /projects/ routes describe the current service and source-linked open projects; their canonical URLs and sitemap entries use the same validation. Records and test files are loaded from the tracked public corpus and regression tests. Do not edit generated output; rebuild from the reviewed commit.
 
 The legacy Astro repository and its Vercel project are separate and should not be modified as part of this release.
 
