@@ -117,6 +117,9 @@ cve: ["CVE-2026-46331"]
 mappings:
   owasp_llm: [LLM06]
   owasp_agentic: [T3]
+mappings_versioned:
+  owasp_llm_2026: [LLM03]
+  owasp_asi_2026: [ASI03]
 related_incidents:
   - "2026-deepseek-harness-sandbox-self-disable"
   - "2026-claude-code-mods-unsandboxed-default"

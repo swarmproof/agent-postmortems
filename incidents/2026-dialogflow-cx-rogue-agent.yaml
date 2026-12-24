@@ -90,6 +90,9 @@ mappings:
   owasp_llm: [LLM02, LLM06]
   owasp_agentic: [T3, T13]
   mitre_atlas: [AML.T0024]
+mappings_versioned:
+  owasp_llm_2026: [LLM02, LLM03]
+  owasp_asi_2026: [ASI08]
 related_incidents:
   - "2026-google-adk-agent-privilege-escalation"
   - "2026-mind-viruses-multi-agent-propagation"

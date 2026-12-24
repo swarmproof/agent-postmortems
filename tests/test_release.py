@@ -37,7 +37,7 @@ def test_same_epoch_gives_identical_bytes(tmp_path):
     names = sorted(p.name for p in a.iterdir())
     assert names == sorted(p.name for p in b.iterdir())
     assert {"incidents.json", "scenarios.json", "seeds.json", "incident.schema.json",
-            "CITATION.cff", "manifest.json", "SHA256SUMS"} <= set(names)
+            "framework-mappings.yaml", "CITATION.cff", "manifest.json", "SHA256SUMS"} <= set(names)
     for n in names:
         assert (a / n).read_bytes() == (b / n).read_bytes(), f"{n} differs between builds"
 
@@ -56,6 +56,7 @@ def test_sha256sums_match_files(tmp_path):
     manifest = json.loads((out / "manifest.json").read_text())
     for name, meta in manifest["files"].items():
         assert listed[name] == meta["sha256"]
+    assert (out / "framework-mappings.yaml").read_bytes() == (REPO / "schema" / "framework-mappings.yaml").read_bytes()
 
 
 def test_manifest_counts_equal_records(tmp_path):
@@ -133,6 +134,18 @@ def test_enriched_download_preserves_all_record_fields(tmp_path):
                    for key, value in record.items())
     assert any("evidence_assessments" in r for r in doc["incidents"])
     assert all("evidence_assessments" not in r for r in core["incidents"])
+    assert any("mappings_versioned" in r for r in doc["incidents"])
+    assert all("mappings_versioned" not in r for r in core["incidents"])
+
+
+def test_current_framework_mappings_do_not_change_legacy_feed_bytes():
+    records = be.load_incidents()
+    legacy = [{key: val for key, val in r.items() if key != "mappings_versioned"} for r in records]
+    old_projection = be.build_incidents(legacy, "1.0", "test")
+    current_projection = be.build_incidents(records, "1.0", "test")
+    assert be.render(old_projection).encode() == be.render(current_projection).encode()
+    for r1, r2 in zip(legacy, current_projection["incidents"]):
+        assert r1.get("mappings") == r2.get("mappings")
 
 
 def test_all_attached_export_schemas_validate_their_download(tmp_path):

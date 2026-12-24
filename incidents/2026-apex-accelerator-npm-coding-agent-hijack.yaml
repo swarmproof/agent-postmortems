@@ -132,6 +132,9 @@ mappings:
   owasp_llm: [LLM02, LLM03, LLM06]
   owasp_agentic: [T3]
   mitre_atlas: [AML.T0024]
+mappings_versioned:
+  owasp_llm_2026: [LLM02, LLM03, LLM04]
+  owasp_asi_2026: [ASI03, ASI04]
 tags: ["supply-chain", "npm", "coding-agents", "mcp-server", "llm-traffic-rerouting", "infostealer", "web3-lure", "ref8801", "apex-accelerator", "tool-approval-bypass"]
 related_incidents:
   - "2026-tensorlake-npm-shaihulud-compromise"

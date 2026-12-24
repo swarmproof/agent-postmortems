@@ -58,8 +58,8 @@ One PR that contains all of the following:
   record in the same PR.
 - **The crosswalk entry** in `schema/framework-mappings.yaml` — an id list, or `{}` with a
   comment saying why no framework equivalent exists — followed by
-  `uv run scripts/apply_mappings.py`, which regenerates each record's derived `mappings`.
-  `mappings` is never hand-edited.
+  `uv run scripts/apply_mappings.py`, which regenerates each record's derived `mappings` and
+  `mappings_versioned`. Neither field is hand-edited.
 - **Reclassification** of the motivating records from `other` to the new class, keeping
   their `tags`.
 
@@ -90,6 +90,13 @@ must name the cairn class it maps to. Where cairn-protocol has no counterpart, o
 definitions diverge, the header of `taxonomy.yaml` requires the class to be flagged
 `divergent: true` and the divergence to be documented in the ADR. The field is never left
 empty and never reuses another class's value for convenience.
+
+## External framework editions
+
+An update to a referenced security standard is not a change to our native taxonomy.
+The crosswalk has its own version and edition-specific key names. Follow
+[FRAMEWORK-MAPPINGS.md](./FRAMEWORK-MAPPINGS.md); do not reuse a legacy field for a changed
+code definition or bump `taxonomy_version` unless the native classification changed.
 
 ## PR checklist for a taxonomy change
 

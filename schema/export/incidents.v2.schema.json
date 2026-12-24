@@ -29,7 +29,7 @@
     },
     "incidents": {
       "type": "array",
-      "description": "Full records validated against schema/incident.schema.json, including optional evidence and date semantics.",
+      "description": "Full records validated against schema/incident.schema.json, including optional evidence, date semantics, and versioned security-framework mappings.",
       "items": {
         "type": "object",
         "required": [

@@ -106,6 +106,8 @@ tags: ["autonomous-attack", "initial-access-broker", "claude-code", "cyber-ops",
 mappings:
   owasp_llm: [LLM01, LLM02]
   mitre_atlas: [AML.T0024, AML.T0054, AML.T0116, AML.T0117]
+mappings_versioned:
+  owasp_llm_2026: [LLM01, LLM02]
 related_incidents:
   - "2025-gtg1002-ai-orchestrated-espionage"
   - "2026-deepseek-hermes-autonomous-campaign"

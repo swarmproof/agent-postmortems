@@ -138,6 +138,9 @@ mappings:
   owasp_llm: [LLM06, LLM10]
   owasp_agentic: [T2, T3, T4]
   mitre_atlas: [AML.T0053]
+mappings_versioned:
+  owasp_llm_2026: [LLM03, LLM06]
+  owasp_asi_2026: [ASI02, ASI03]
 tags: ["botnet", "cryptomining", "litellm", "ollama", "mcp", "exploited-in-the-wild", "cisa-kev", "ai-gateway", "exposed-services", "poellm"]
 related_incidents:
   - "2026-langflow-mcp-stdio-rce-honeypot-exploitation"

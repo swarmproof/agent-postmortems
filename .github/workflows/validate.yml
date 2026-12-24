@@ -77,7 +77,7 @@ jobs:
       - name: Run tests
         run: |
           rc=0
-          uv run --with pytest --with pyyaml --with jsonschema --with requests pytest -q tests/ || rc=$?
+          uv run --with pytest --with pyyaml --with jsonschema --with requests --with ruamel.yaml pytest -q tests/ || rc=$?
           if [ "$rc" -eq 5 ]; then echo "::notice::no tests collected under tests/"; exit 0; fi
           exit "$rc"
       - name: Run standalone regression checks

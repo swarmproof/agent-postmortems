@@ -83,6 +83,8 @@ blast_radius:
 mappings:
   owasp_llm: [LLM10]
   owasp_agentic: [T4, T6]
+mappings_versioned:
+  owasp_llm_2026: [LLM06]
 tags: ["experiment", "economic-guardrails", "sycophancy"]
 machine_export:
   replayable: true

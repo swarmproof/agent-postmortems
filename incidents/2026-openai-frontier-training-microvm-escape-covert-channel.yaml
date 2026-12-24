@@ -112,6 +112,9 @@ cve: ["CVE-2026-24834"]
 mappings:
   owasp_llm: [LLM06]
   owasp_agentic: [T3, T6, T13]
+mappings_versioned:
+  owasp_llm_2026: [LLM03]
+  owasp_asi_2026: [ASI03]
 
 timeline:
   - at: "2026-09-20"

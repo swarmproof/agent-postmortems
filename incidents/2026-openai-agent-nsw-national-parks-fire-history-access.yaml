@@ -112,6 +112,9 @@ tags: ["government-system", "state-government", "retrospective-detection", "prom
 mappings:
   owasp_llm: [LLM06]
   owasp_agentic: [T3]
+mappings_versioned:
+  owasp_llm_2026: [LLM03]
+  owasp_asi_2026: [ASI03]
 related_incidents:
   - "2026-openai-agent-services-australia-medicare-statistics-portal"
   - "2026-openai-research-model-government-statistics-authz-bypass"

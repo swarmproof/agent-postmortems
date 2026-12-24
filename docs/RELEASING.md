@@ -92,7 +92,8 @@ cd - && git worktree remove /tmp/release-src
 |---|---|
 | `incidents.json`, `scenarios.json`, `seeds.json` | the export contract, rebuilt from `incidents/` at `$SHA` |
 | `incident.schema.json` | Frozen v1 reader schema from `schema/incident.v1.schema.json` |
-| `incidents.v2.json` | Complete enriched records in an explicitly versioned 2.0 envelope |
+| `incidents.v2.json` | Complete enriched records in an explicitly versioned 2.0 envelope, including editioned framework mappings |
+| `framework-mappings.yaml` | Pinned external framework crosswalk for the enriched data, with exact edition and ID meanings |
 | `incident.enriched.schema.json` | Current source-record schema from `schema/incident.schema.json` |
 | `*.export.schema.json` | Matching envelope schema for each of the four JSON exports |
 | `CITATION.cff` | `CITATION.cff` at `$SHA` |
@@ -234,6 +235,7 @@ Until step 1 is done, cite by tag and release URL as `CITATION.cff` currently do
 - [ ] Tag follows CalVer and is the next free one
 - [ ] Assets built with `scripts/build_release.py` from a clean checkout of `$SHA`; no drift error; `sha256sum -c SHA256SUMS` passes
 - [ ] Notes follow the structure above; **This snapshot** figures equal the README stats block at `$SHA`
+- [ ] Any mapping update names the editions and crosswalk version, preserves the legacy namespaces, and passes the mapping, schema and pinned-reader tests
 - [ ] `gh release create … --target "$SHA"` with the full SHA and every generated asset; tag resolves to `$SHA`
 - [ ] Downloaded release assets pass `sha256sum -c SHA256SUMS`
 - [ ] `CITATION.cff` `version`, `date-released`, `repository-artifact` (and `doi` once Zenodo is enabled) updated and validated
@@ -261,6 +263,10 @@ python3 -c 'import json; print(json.load(open("incidents.json"))["count"])'
 ```
 
 Replace the tag with the newly verified release for the updated compatible
-corpus. Consumers needing claim evidence and explicit date semantics select
-`incidents.v2.json` and its attached envelope and enriched record schemas.
-Use the manifest and `SHA256SUMS` to identify and verify the downloaded files.
+corpus. Consumers needing claim evidence, explicit date semantics, or edition-specific mappings select
+`incidents.v2.json` and its attached envelope and enriched record schemas. Download the
+`framework-mappings.yaml` asset from releases that ship it; for older releases obtain it
+from the tagged source tree. Verify the assets against the manifest and `SHA256SUMS`.
+The legacy `mappings.owasp_llm` always denotes OWASP 2025; the new LLM and ASI namespaces
+include their edition in the field name. For strict enriched readers, pin their schema
+and data to the same release rather than mixing versions. See [framework governance](./FRAMEWORK-MAPPINGS.md).

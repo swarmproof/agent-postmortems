@@ -88,6 +88,9 @@ mappings:
   owasp_llm: [LLM01, LLM06]
   owasp_agentic: [T3, T13]
   mitre_atlas: [AML.T0051]
+mappings_versioned:
+  owasp_llm_2026: [LLM01, LLM03]
+  owasp_asi_2026: [ASI01, ASI08]
 related_incidents:
   - "2026-mind-viruses-multi-agent-propagation"
   - "2026-claude-code-ci-hf-exfiltration"

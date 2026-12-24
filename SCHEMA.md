@@ -49,7 +49,8 @@ Required-core fields are **bold**; everything else is optional but encouraged.
 | `external_ids` | Cross-references: `aiid`, `oecd_aim`, `aiaaic` (de-dup, not clone) |
 | `cve` | Related CVE identifiers |
 | `cwe` | Related CWE identifiers |
-| `mappings` | External security-framework cross-references (`owasp_llm`, `owasp_agentic`, `mitre_atlas`), derived from `failure_classes` via [`schema/framework-mappings.yaml`](./schema/framework-mappings.yaml) |
+| `mappings` | Legacy external cross-references: OWASP LLM **2025** (`owasp_llm`), OWASP Agentic Threats & Mitigations T-series (`owasp_agentic`), MITRE ATLAS (`mitre_atlas`). Derived from the crosswalk; legacy meaning is retained. |
+| `mappings_versioned` | Optional, enriched-only external cross-references: `owasp_llm_2026` (LLM Top 10, 2026) and `owasp_asi_2026` (Agentic Applications Top 10, 2026). Derived from class/subclass chains via [`schema/framework-mappings.yaml`](./schema/framework-mappings.yaml). |
 | `related_incidents` | Other `incident_id`s in this corpus |
 | `tags` | Free-form tags; **required in practice when `primary_failure_class: other`** |
 | `submitted_by` | Contributor handle (optional) |
@@ -105,7 +106,7 @@ The validator (G-EVIDENCE) rejects an unresolvable `field_path` and any `source_
 The source YAML and enriched export support these optional fields. The compatible
 `export/incidents.json` download projects records onto the schema published at
 `2026.11.2`, preserved as `schema/incident.v1.schema.json`. Its records omit the
-five extension fields. The exporter retains every source field in
+optional extension fields, including `mappings_versioned`. The exporter retains every source field in
 `export/incidents.v2.json`, whose envelope declares `export_schema_version: "2.0"`.
 This file includes `corpus_as_of` and uses the current `schema/incident.schema.json`
 for its records. The inner record version retains its existing meaning; the
@@ -117,6 +118,25 @@ entry fields. All three v1 envelopes omit `corpus_as_of`; their deterministic
 manifest and enriched export expose that same value as `corpus_as_of`.
 [ADR-0012](./adr/0012-compatible-v1-downloads-and-enriched-export.md) specifies
 this producer-side compatibility boundary and supersedes ADR-0011’s export policy.
+
+## External framework mappings
+
+The native chain and its taxonomy are the authority for each record. The mapping fields are derived
+from that chain using the [crosswalk](./schema/framework-mappings.yaml), following the partial,
+conservative rules described in [FRAMEWORK-MAPPINGS.md](./docs/FRAMEWORK-MAPPINGS.md).
+
+| Namespace | Edition | Example |
+|---|---|---|
+| `mappings.owasp_llm` | 2025 | `LLM06`: Excessive Agency |
+| `mappings.owasp_agentic` | Legacy T-series | `T2`: Tool Misuse |
+| `mappings.mitre_atlas` | ATLAS technique IDs, partial | `AML.T0051`: LLM Prompt Injection |
+| `mappings_versioned.owasp_llm_2026` | 2026 | `LLM06`: Unbounded Consumption |
+| `mappings_versioned.owasp_asi_2026` | 2026 | `ASI02`: Tool Misuse and Exploitation |
+
+Never compare unqualified LLM codes across editions. An absent namespace or field means that the
+crosswalk supplies no corresponding ID, not that a risk is proven absent. Historical release assets and
+the legacy projection retain their original meaning. Strict readers should use the frozen v1 export
+or pin the enriched release and its matching schema together as documented in [RELEASING.md](./docs/RELEASING.md).
 
 ## What changed vs. v0
 

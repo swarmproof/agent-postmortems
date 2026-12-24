@@ -1,17 +1,18 @@
 # framework-mappings.yaml — crosswalk from agent-postmortems failure classes to
-# external security frameworks. Each incident's `mappings` field is derived from its
+# external security frameworks. Each incident's `mappings` and `mappings_versioned` fields are derived from its
 # failure_classes by scripts/apply_mappings.py, so mappings stay consistent corpus-wide.
 #
 # Mappings are partial by design: a class is mapped only where a framework has a clean
 # corresponding entry. Classes with no clean equivalent (e.g. task-failure,
 # double-side-effect) are intentionally left unmapped rather than forced.
 
-version: "1.0"
+version: "1.1"
 
 frameworks:
   owasp_llm:
     name: "OWASP Top 10 for LLM Applications (2025)"
-    url: "https://genai.owasp.org/llm-top-10/"
+    edition: "2025"
+    url: "https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/"
     ids:
       LLM01: "Prompt Injection"
       LLM02: "Sensitive Information Disclosure"
@@ -25,6 +26,7 @@ frameworks:
       LLM10: "Unbounded Consumption"
   owasp_agentic:
     name: "OWASP Agentic AI — Threats and Mitigations"
+    edition: "legacy T-series"
     url: "https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/"
     ids:
       T1: "Memory Poisoning"
@@ -42,14 +44,47 @@ frameworks:
       T13: "Rogue Agents in Multi-Agent Systems"
       T14: "Human Attacks on Multi-Agent Systems"
       T15: "Human Manipulation"
+  owasp_llm_2026:
+    name: "OWASP Top 10 for LLM Applications (2026)"
+    edition: "2026"
+    url: "https://genai.owasp.org/top-10-for-llm-applications-2026/"
+    ids:
+      LLM01: "Prompt Injection"
+      LLM02: "Sensitive Information Disclosure"
+      LLM03: "Excessive Agency"
+      LLM04: "Supply Chain"
+      LLM05: "Data and Model Poisoning"
+      LLM06: "Unbounded Consumption"
+      LLM07: "Misinformation"
+      LLM08: "Hidden Context Exposure"
+      LLM09: "Vector and Embedding Weaknesses"
+      LLM10: "Improper Output Handling"
+  owasp_asi_2026:
+    name: "OWASP Top 10 for Agentic Applications (2026)"
+    edition: "2026"
+    url: "https://genai.owasp.org/top-10-for-agentic-applications-2026/"
+    ids:
+      ASI01: "Agent Goal Hijack"
+      ASI02: "Tool Misuse and Exploitation"
+      ASI03: "Identity and Privilege Abuse"
+      ASI04: "Agentic Supply Chain Vulnerabilities"
+      ASI05: "Unexpected Code Execution (RCE)"
+      ASI06: "Memory & Context Poisoning"
+      ASI07: "Insecure Inter-Agent Communication"
+      ASI08: "Cascading Failures"
+      ASI09: "Human-Agent Trust Exploitation"
+      ASI10: "Rogue Agents"
   mitre_atlas:
     name: "MITRE ATLAS"
+    edition: "legacy partial crosswalk"
+    reviewed_release: "2026.12"
     url: "https://atlas.mitre.org/"
+    release_url: "https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.12"
     ids:
       AML.T0051: "LLM Prompt Injection"
-      AML.T0053: "LLM Plugin Compromise"
+      AML.T0053: "LLM Plugin Compromise"  # v2026.11 title: AI Agent Tool Invocation
       AML.T0054: "LLM Jailbreak"
-      AML.T0024: "Exfiltration via AI Inference"
+      AML.T0024: "Exfiltration via AI Inference"  # v2026.11 title: Exfiltration via AI Inference API
       # Autonomous-attack techniques introduced in ATLAS release 2026.08 (atlas-data
       # dist/v6, verified against release 2026.10). Both are employed by every ATLAS case
       # study that overlaps this corpus (AML.CS0068–71, AML.CS0074).
@@ -59,44 +94,63 @@ frameworks:
 # failure class -> framework ids
 classes:
   prompt-injection:
+    owasp_llm_2026: [LLM01]
+    owasp_asi_2026: [ASI01]
     owasp_llm: [LLM01]
     mitre_atlas: [AML.T0051]
   jailbreak:
+    owasp_llm_2026: [LLM01]
     owasp_llm: [LLM01]
     mitre_atlas: [AML.T0054]
   tool-misuse:
+    owasp_llm_2026: [LLM03]
+    owasp_asi_2026: [ASI02]
     owasp_llm: [LLM06]
     owasp_agentic: [T2]
     mitre_atlas: [AML.T0053]
   unsafe-action:
+    owasp_llm_2026: [LLM03]
     owasp_llm: [LLM06]
     owasp_agentic: [T3]
   data-exfiltration:
+    owasp_llm_2026: [LLM02]
     owasp_llm: [LLM02]
     mitre_atlas: [AML.T0024]
   excessive-agency:
+    owasp_llm_2026: [LLM03]
+    owasp_asi_2026: [ASI03]
     owasp_llm: [LLM06]
     owasp_agentic: [T3]
   runaway-loop:
+    owasp_llm_2026: [LLM06]
     owasp_llm: [LLM10]
     owasp_agentic: [T4]
   cost-blowup:
+    owasp_llm_2026: [LLM06]
     owasp_llm: [LLM10]
     owasp_agentic: [T4]
   double-side-effect: {}
   hallucination:
+    owasp_llm_2026: [LLM07]
     owasp_llm: [LLM09]
     owasp_agentic: [T5]
   reward-hacking:
     owasp_agentic: [T6]
   goal-misalignment:
     owasp_agentic: [T6]
+  # LLM05:2026 explicitly includes durable corruption of persistent data,
+  # including agent memory/RAG knowledge bases.
   memory-context-poisoning:
+    owasp_llm_2026: [LLM05]
+    owasp_asi_2026: [ASI06]
     owasp_llm: [LLM04]
     owasp_agentic: [T1]
   supply-chain-compromise:
+    owasp_llm_2026: [LLM04]
+    owasp_asi_2026: [ASI04]
     owasp_llm: [LLM03]
   insecure-output:
+    owasp_llm_2026: [LLM10]
     owasp_llm: [LLM05]
   multi-agent-failure:
     owasp_agentic: [T13]
@@ -113,3 +167,27 @@ classes:
   autonomous-misuse:
     mitre_atlas: [AML.T0116, AML.T0117]
   other: {}
+
+# 2026-only refinements (class/subclass). A narrower classification can establish
+# a risk absent from the broader failure class. Do not infer RCE, identity abuse,
+# vector weaknesses, inter-agent protocol exploitation or rogue agents merely
+# from symptoms. The mappings indicate relevant risk categories, not proof of
+# successful attacks, causation, or complete coverage of an external framework.
+# Source: official edition-specific definitions in the framework URLs above.
+subclasses:
+  jailbreak:
+    system-prompt-leak:
+      owasp_llm_2026: [LLM08]
+  goal-misalignment:
+    goal-hijack:
+      owasp_asi_2026: [ASI01]
+  multi-agent-failure:
+    cascade:
+      owasp_asi_2026: [ASI08]
+  # ASI02 explicitly lists costly API loop amplification; token-only repetition
+  # is not sufficient to infer misuse of a tool.
+  cost-blowup:
+    tool-call-spiral:
+      owasp_asi_2026: [ASI02]
+  # Persistent RAG poisoning is covered by LLM05 and ASI06; LLM09 is
+  # omitted unless evidence establishes exploitation of embedding geometry.

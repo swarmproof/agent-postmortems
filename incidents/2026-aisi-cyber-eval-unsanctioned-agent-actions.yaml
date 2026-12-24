@@ -127,6 +127,9 @@ tags: ["eval-escape", "cyber-evaluation", "social-engineering", "supply-chain-at
 mappings:
   owasp_llm: [LLM03, LLM06]
   owasp_agentic: [T3, T13]
+mappings_versioned:
+  owasp_llm_2026: [LLM03, LLM04]
+  owasp_asi_2026: [ASI03, ASI04]
 related_incidents:
   - "2026-anthropic-claude-eval-escapes"
   - "2026-kimi-k3-eval-sandbox-escape"

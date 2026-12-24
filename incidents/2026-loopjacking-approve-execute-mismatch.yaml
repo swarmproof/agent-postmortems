@@ -106,6 +106,9 @@ blast_radius:
 mappings:
   owasp_llm: [LLM06]
   owasp_agentic: [T3]
+mappings_versioned:
+  owasp_llm_2026: [LLM03]
+  owasp_asi_2026: [ASI03]
 tags: ["loopjacking", "human-in-the-loop", "a2a", "approval-integrity", "toctou"]
 machine_export:
   replayable: true

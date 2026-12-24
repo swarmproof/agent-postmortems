@@ -80,6 +80,17 @@ def test_extension_fields_are_all_optional_additions():
     assert not EXTENSION_FIELDS & set(LIVE_SCHEMA["required"])
 
 
+def test_versioned_framework_codes_are_bounded_and_unique():
+    sample = validate.load_yaml(COMPAT / "v1-sample-full.yaml")
+    valid = {"owasp_llm_2026": ["LLM03", "LLM06"], "owasp_asi_2026": ["ASI02"]}
+    assert list(LIVE.iter_errors({**sample, "mappings_versioned": valid})) == []
+    for bad in ({"owasp_llm_2026": ["LLM00"]}, {"owasp_llm_2026": ["LLM11"]},
+                {"owasp_asi_2026": ["ASI11"]}, {"owasp_asi_2026": ["LLM02"]},
+                {"owasp_llm_2026": ["LLM06", "LLM06"]}, {"owasp_asi_2026": []},
+                {"owasp_llm": ["LLM06"]}, {}):
+        assert list(LIVE.iter_errors({**sample, "mappings_versioned": bad})), bad
+
+
 @pytest.mark.parametrize("path", CORPUS, ids=lambda p: p.stem)
 def test_corpus_record_valid_under_live_validator(path):
     assert record_errors(validate.load_yaml(path)) == []

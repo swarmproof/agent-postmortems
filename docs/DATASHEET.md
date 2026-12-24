@@ -95,7 +95,7 @@ Other coded attributes:
 | `system.autonomy_level` | supervised-autonomous 95 · fully-autonomous 48 · unknown 21 · human-in-the-loop 15 · suggest 1 |
 | `blast_radius.reversibility` | reversible 65 · irreversible 57 · partially-reversible 47 · unknown 11 |
 | `cve` present | 40 records (22.2%); `cwe` present on 46 |
-| `mappings` present | 170 records carry derived OWASP LLM Top 10, OWASP Agentic and MITRE ATLAS cross-references |
+| `mappings` present | 170 records carry derived legacy OWASP LLM 2025, Agentic T-series and MITRE ATLAS cross-references in this historical snapshot |
 | `machine_export.stampede_scenario_hint` | 174 records; 135 project into `export/scenarios.json` and 13 into `export/seeds.json` |
 | `related_incidents` | 157 records link to at least one other record |
 | `external_ids` | 8 records cross-reference the AI Incident Database, 2 the OECD AIM |
@@ -218,9 +218,10 @@ run on every pull request and on `main`:
   class/subclass, `incident_id` uniqueness and filename equality, the neutrality lint, and
   a drift check that the `SCHEMA.md` field table matches the JSON Schema's top-level
   properties; `--fixtures` runs the same gates against known-good and known-bad fixtures.
-- `scripts/apply_mappings.py --check`: the `mappings` block (OWASP LLM, OWASP Agentic,
-  MITRE ATLAS) is derived from `failure_classes` via `schema/framework-mappings.yaml` and
-  may not be hand-edited.
+- `scripts/apply_mappings.py --check`: both `mappings` (legacy OWASP LLM 2025 and
+  Agentic T-series, MITRE ATLAS) and `mappings_versioned` (OWASP LLM and Agentic
+  Applications 2026) derive from `failure_classes` via `schema/framework-mappings.yaml` and
+  may not be hand-edited. Mappings are partial cross-references, not case-specific technique findings.
 - `scripts/check_links.py`: every `sources[].url` must be reachable; a pull request checks
   only the records it changes. On `main` the daily publish workflow also backfills
   `archive_url` with Wayback snapshots.
@@ -231,7 +232,7 @@ run on every pull request and on `main`:
 
 The v1 download `incidents.json` contains all records projected onto the frozen
 `2026.11.2` record schema, preserving compatibility with pinned consumers. Its
-records omit the five optional provenance and date extensions. The enriched
+records omit the optional provenance, date and editioned mapping extensions. The enriched
 `incidents.v2.json` contains every source-record field, including those extensions,
 and declares envelope version `2.0`. Both contain the same stable incident IDs.
 `scenarios.json` keeps records with a `stampede_scenario_hint`; `seeds.json` keeps
@@ -251,7 +252,11 @@ for the consumer boundary and [SCHEMA.md](../SCHEMA.md) for field semantics.
 consumed by sibling tools: `scenarios.json` by
 [stampede](https://github.com/swarmproof/stampede) as natural-language chaos-scenario hints and
 `seeds.json` by [costbomb](https://github.com/swarmproof/costbomb) for denial-of-wallet
-fuzzing (ADR-0006).
+fuzzing (ADR-0006). In an external dataset integration,
+[GenAI Incidents #168](https://github.com/emmanuelgjr/genai_incidents/pull/168) used release
+2026.11.3 as an upstream source, adding 77 entries and enriching 105 existing entries
+with structured facts and source links. It excluded narrative analysis and external framework
+mappings ([source licensing notes](https://github.com/emmanuelgjr/genai_incidents/blob/main/docs/SOURCE_LICENSES.md)).
 
 **What could it be used for?** Studying agent failure modes and their causal chains;
 designing evaluations and guardrail tests from observed triggers; mapping incidents to
@@ -292,7 +297,8 @@ deliberately non-executable, and records are descriptions of failures, not explo
   regenerated on every merge to `main` and daily.
 - **Versioned snapshots:** GitHub Releases under CalVer tags (`2026.10`, `2026.11`,
   `2026.11.1`, `2026.11.2`), with their original export assets. New snapshots also
-  include the enriched `incidents.v2.json` and matching reader schemas; procedure in
+  include the enriched `incidents.v2.json`, matching reader schemas and the editioned crosswalk
+  in new release assets; procedure in
   [`docs/RELEASING.md`](./RELEASING.md).
 - **Site:** https://swarmproof.github.io/agent-postmortems/ with RSS and per-record
   BibTeX.
@@ -313,6 +319,8 @@ deliberately non-executable, and records are descriptions of failures, not explo
   discovery job (Mondays), the weekly completeness critic (Wednesdays) and contributors.
   Exports, README statistics and archive snapshots refresh daily at 07:00 UTC and on every
   qualifying push to `main`. Versioned snapshots are released on a CalVer cadence.
+  External security framework release signals are reviewed monthly and when notified;
+  [editioned mappings](./FRAMEWORK-MAPPINGS.md) change only after maintainer review.
 - **Corrections and disputes.** A sourced record is never deleted (ADR-0008). If a vendor
   or other party contests the facts, their public reply is added as a `vendor-response`
   source; an error the source establishes is corrected, and where the sources genuinely

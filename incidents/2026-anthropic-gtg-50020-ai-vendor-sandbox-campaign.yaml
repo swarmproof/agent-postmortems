@@ -114,6 +114,9 @@ tags: ["agentic-attack", "cyber-ops", "prompt-injection", "evaluation-sandbox", 
 mappings:
   owasp_llm: [LLM01, LLM02]
   mitre_atlas: [AML.T0024, AML.T0051, AML.T0116, AML.T0117]
+mappings_versioned:
+  owasp_llm_2026: [LLM01, LLM02]
+  owasp_asi_2026: [ASI01]
 related_incidents:
   - "2026-workos-artex-agent-sandbox-escape-breach"
   - "2026-anthropic-gtg-50014-shinyhunters-agentic-extortion"

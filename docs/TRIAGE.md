@@ -83,7 +83,7 @@ The filename must equal `incident_id`. Map the form fields as follows:
 | (none) | `primary_failure_class`, `failure_classes[]` | Classify the causal chain against [`TAXONOMY.md`](../TAXONOMY.md); the first entry equals `primary_failure_class`. |
 | (none) | `confidence`, `status` | `confidence` from the sources: one source `reported`, independent sources `corroborated`, first-party or court `confirmed`. |
 
-Leave `mappings` out: it is derived from `failure_classes` by `scripts/apply_mappings.py`.
+Leave `mappings` and `mappings_versioned` out: both are derived from `failure_classes` by `scripts/apply_mappings.py`.
 
 ## 5. Validate and open the pull request (1 minute)
 
