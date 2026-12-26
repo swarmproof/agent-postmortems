@@ -77,6 +77,14 @@
           "AML.T0051"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01"
+        ],
+        "owasp_asi_2026": [
+          "ASI01"
+        ]
+      },
       "tags": [
         "prompt-injection",
         "commerce",
@@ -173,6 +181,11 @@
           "T5"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM07"
+        ]
+      },
       "tags": [
         "chatbot",
         "liability",
@@ -260,6 +273,11 @@
         ],
         "mitre_atlas": [
           "AML.T0054"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01"
         ]
       },
       "tags": [
@@ -440,6 +458,11 @@
           "T5"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM07"
+        ]
+      },
       "tags": [
         "government",
         "regulatory",
@@ -561,6 +584,17 @@
         ],
         "mitre_atlas": [
           "AML.T0051"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI03",
+          "ASI08"
         ]
       },
       "tags": [
@@ -692,6 +726,16 @@
           "AML.T0053"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI02"
+        ]
+      },
       "tags": [
         "prompt-injection",
         "rce",
@@ -808,6 +852,15 @@
           "T3"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03",
+          "LLM04"
+        ],
+        "owasp_asi_2026": [
+          "ASI04"
+        ]
+      },
       "tags": [
         "supply-chain",
         "ide-extension",
@@ -918,6 +971,16 @@
         ],
         "mitre_atlas": [
           "AML.T0051"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI03"
         ]
       },
       "tags": [
@@ -1038,6 +1101,15 @@
           "AML.T0051"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02"
+        ],
+        "owasp_asi_2026": [
+          "ASI01"
+        ]
+      },
       "tags": [
         "prompt-injection",
         "data-exfiltration",
@@ -1154,6 +1226,11 @@
           "T6"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM06"
+        ]
+      },
       "tags": [
         "experiment",
         "economic-guardrails",
@@ -1256,6 +1333,15 @@
         "mitre_atlas": [
           "AML.T0024",
           "AML.T0051"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02"
+        ],
+        "owasp_asi_2026": [
+          "ASI01"
         ]
       },
       "tags": [
@@ -1381,6 +1467,17 @@
           "AML.T0051"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI03"
+        ]
+      },
       "tags": [
         "prompt-injection",
         "data-exfiltration",
@@ -1491,6 +1588,15 @@
         "mitre_atlas": [
           "AML.T0024",
           "AML.T0051"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02"
+        ],
+        "owasp_asi_2026": [
+          "ASI01"
         ]
       },
       "tags": [
@@ -1609,6 +1715,16 @@
           "AML.T0053"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI02"
+        ]
+      },
       "tags": [
         "mcp",
         "tool-poisoning",
@@ -1716,6 +1832,15 @@
         "mitre_atlas": [
           "AML.T0024",
           "AML.T0051"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02"
+        ],
+        "owasp_asi_2026": [
+          "ASI01"
         ]
       },
       "tags": [
@@ -1839,6 +1964,15 @@
           "AML.T0051"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI01"
+        ]
+      },
       "tags": [
         "agentic-browser",
         "multimodal",
@@ -1957,6 +2091,17 @@
         ],
         "mitre_atlas": [
           "AML.T0051"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI03",
+          "ASI08"
         ]
       },
       "related_incidents": [
@@ -2087,6 +2232,15 @@
           "AML.T0051"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI01"
+        ]
+      },
       "tags": [
         "cursor",
         "cursor-cli",
@@ -2187,6 +2341,11 @@
         ],
         "owasp_agentic": [
           "T5"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM07"
         ]
       },
       "tags": [
@@ -2305,6 +2464,17 @@
         "mitre_atlas": [
           "AML.T0024",
           "AML.T0051"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02",
+          "LLM05"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI06"
         ]
       },
       "tags": [
@@ -2537,6 +2707,15 @@
           "AML.T0051"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI01"
+        ]
+      },
       "tags": [
         "mcp",
         "figma",
@@ -2651,6 +2830,12 @@
         "owasp_agentic": [
           "T3",
           "T5"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03",
+          "LLM07"
         ]
       },
       "tags": [
@@ -2770,6 +2955,16 @@
           "AML.T0051"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI03"
+        ]
+      },
       "tags": [
         "prompt-injection",
         "rce",
@@ -2876,6 +3071,15 @@
         "mitre_atlas": [
           "AML.T0024",
           "AML.T0051"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02"
+        ],
+        "owasp_asi_2026": [
+          "ASI01"
         ]
       },
       "tags": [
@@ -2992,6 +3196,16 @@
           "AML.T0053"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI02"
+        ]
+      },
       "tags": [
         "coding-agent",
         "indirect-prompt-injection",
@@ -3100,6 +3314,11 @@
           "AML.T0054",
           "AML.T0116",
           "AML.T0117"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01"
         ]
       },
       "tags": [
@@ -3289,6 +3508,12 @@
           "AML.T0024"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02",
+          "LLM10"
+        ]
+      },
       "tags": [
         "vibe-coding",
         "insecure-output",
@@ -3431,6 +3656,16 @@
         "mitre_atlas": [
           "AML.T0051",
           "AML.T0053"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI02"
         ]
       },
       "tags": [
@@ -3576,6 +3811,16 @@
           "AML.T0051"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI01"
+        ]
+      },
       "cwe": [
         "CWE-77",
         "CWE-94"
@@ -3706,6 +3951,15 @@
         "owasp_agentic": [
           "T3",
           "T5"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03",
+          "LLM07"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
         ]
       },
       "tags": [
@@ -3999,6 +4253,15 @@
           "AML.T0051"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02"
+        ],
+        "owasp_asi_2026": [
+          "ASI01"
+        ]
+      },
       "tags": [
         "mcp",
         "tool-poisoning",
@@ -4233,6 +4496,17 @@
           "AML.T0051"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI03"
+        ]
+      },
       "tags": [
         "agentforger",
         "csrf",
@@ -4423,6 +4697,13 @@
           "AML.T0054",
           "AML.T0116",
           "AML.T0117"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02",
+          "LLM03"
         ]
       },
       "related_incidents": [
@@ -4678,6 +4959,16 @@
           "T13"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03",
+          "LLM04"
+        ],
+        "owasp_asi_2026": [
+          "ASI03",
+          "ASI04"
+        ]
+      },
       "related_incidents": [
         "2026-anthropic-claude-eval-escapes",
         "2026-kimi-k3-eval-sandbox-escape",
@@ -4796,6 +5087,14 @@
         ],
         "owasp_agentic": [
           "T3"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
         ]
       },
       "related_incidents": [
@@ -4948,6 +5247,11 @@
           "AML.T0024",
           "AML.T0116",
           "AML.T0117"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02"
         ]
       },
       "related_incidents": [
@@ -5233,6 +5537,11 @@
           "AML.T0117"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02"
+        ]
+      },
       "related_incidents": [
         "2025-gtg1002-ai-orchestrated-espionage",
         "2026-deepseek-hermes-autonomous-campaign",
@@ -5381,6 +5690,11 @@
           "AML.T0024",
           "AML.T0116",
           "AML.T0117"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02"
         ]
       },
       "related_incidents": [
@@ -5532,6 +5846,15 @@
           "AML.T0051",
           "AML.T0116",
           "AML.T0117"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02"
+        ],
+        "owasp_asi_2026": [
+          "ASI01"
         ]
       },
       "related_incidents": [
@@ -5690,6 +6013,12 @@
           "AML.T0117"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02",
+          "LLM10"
+        ]
+      },
       "related_incidents": [
         "2026-anthropic-gtg-10007-chinese-exploit-foundry",
         "2026-anthropic-gtg-50014-shinyhunters-agentic-extortion",
@@ -5838,6 +6167,11 @@
           "AML.T0117"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02"
+        ]
+      },
       "related_incidents": [
         "2026-anthropic-gtg-15001-dating-app-persona-fraud",
         "2026-anthropic-gtg-20006-russian-espionage-agentic",
@@ -5948,6 +6282,12 @@
           "T3",
           "T5",
           "T6"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03",
+          "LLM07"
         ]
       },
       "related_incidents": [
@@ -6122,6 +6462,17 @@
           "AML.T0024"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02",
+          "LLM03",
+          "LLM04"
+        ],
+        "owasp_asi_2026": [
+          "ASI03",
+          "ASI04"
+        ]
+      },
       "tags": [
         "supply-chain",
         "npm",
@@ -6267,6 +6618,11 @@
           "AML.T0024",
           "AML.T0116",
           "AML.T0117"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02"
         ]
       },
       "related_incidents": [
@@ -6531,6 +6887,16 @@
           "AML.T0024"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI03",
+          "ASI08"
+        ]
+      },
       "related_incidents": [
         "2026-dialogflow-cx-rogue-agent",
         "2026-google-adk-agent-privilege-escalation",
@@ -6672,6 +7038,17 @@
         "mitre_atlas": [
           "AML.T0024",
           "AML.T0051"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI03"
         ]
       },
       "related_incidents": [
@@ -6820,6 +7197,14 @@
         ],
         "mitre_atlas": [
           "AML.T0051"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01"
+        ],
+        "owasp_asi_2026": [
+          "ASI01"
         ]
       },
       "related_incidents": [
@@ -6989,6 +7374,14 @@
         ],
         "owasp_agentic": [
           "T3"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
         ]
       },
       "related_incidents": [
@@ -7223,6 +7616,11 @@
           "AML.T0117"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM06"
+        ]
+      },
       "related_incidents": [
         "2026-symantec-skynet-llmjacking-attack-agent-honeypot",
         "2026-poellm-botnet-litellm-mcp-endpoints-cryptomining",
@@ -7373,6 +7771,15 @@
           "AML.T0117"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM05"
+        ],
+        "owasp_asi_2026": [
+          "ASI06"
+        ]
+      },
       "related_incidents": [
         "2026-deepseek-hermes-autonomous-campaign",
         "2026-thai-finance-ministry-hermes-agent",
@@ -7502,6 +7909,14 @@
         ],
         "owasp_agentic": [
           "T3"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
         ]
       },
       "related_incidents": [
@@ -7650,6 +8065,17 @@
         ],
         "mitre_atlas": [
           "AML.T0024"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02",
+          "LLM03",
+          "LLM04"
+        ],
+        "owasp_asi_2026": [
+          "ASI03",
+          "ASI04"
         ]
       },
       "tags": [
@@ -7822,6 +8248,12 @@
           "AML.T0117"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02"
+        ]
+      },
       "related_incidents": [
         "2026-deepseek-hermes-autonomous-campaign",
         "2026-norforge-cairn-agent-panels",
@@ -7949,6 +8381,11 @@
           "AML.T0024",
           "AML.T0116",
           "AML.T0117"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02"
         ]
       },
       "related_incidents": [
@@ -8103,6 +8540,15 @@
           "AML.T0117"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
+        ]
+      },
       "related_incidents": [
         "2026-ai-agents-us-canada-gov-intrusion-attempts",
         "2026-openai-eval-sandbox-escape-huggingface",
@@ -8253,6 +8699,11 @@
           "AML.T0117"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02"
+        ]
+      },
       "related_incidents": [
         "2026-artex-claude-code-korea-bank-breach",
         "2025-gtg1002-ai-orchestrated-espionage",
@@ -8387,6 +8838,15 @@
           "T3"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03",
+          "LLM04"
+        ],
+        "owasp_asi_2026": [
+          "ASI04"
+        ]
+      },
       "related_incidents": [
         "2025-amazon-q-wiper-supply-chain"
       ],
@@ -8505,6 +8965,17 @@
         "mitre_atlas": [
           "AML.T0024",
           "AML.T0051"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI03"
         ]
       },
       "related_incidents": [
@@ -8667,6 +9138,18 @@
           "AML.T0051"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02",
+          "LLM03",
+          "LLM05"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI06"
+        ]
+      },
       "related_incidents": [
         "2026-google-adk-agent-privilege-escalation",
         "2026-aws-bedrock-agentcore-god-mode",
@@ -8800,6 +9283,15 @@
         "mitre_atlas": [
           "AML.T0024",
           "AML.T0051"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02"
+        ],
+        "owasp_asi_2026": [
+          "ASI01"
         ]
       },
       "tags": [
@@ -8942,6 +9434,17 @@
           "AML.T0024"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02",
+          "LLM03",
+          "LLM04"
+        ],
+        "owasp_asi_2026": [
+          "ASI03",
+          "ASI04"
+        ]
+      },
       "related_incidents": [
         "2025-amazon-q-wiper-supply-chain"
       ],
@@ -9071,6 +9574,16 @@
         ],
         "mitre_atlas": [
           "AML.T0051"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI03"
         ]
       },
       "tags": [
@@ -9221,6 +9734,15 @@
         "owasp_agentic": [
           "T3",
           "T5"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03",
+          "LLM07"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
         ]
       },
       "tags": [
@@ -9396,6 +9918,18 @@
           "AML.T0051"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM03",
+          "LLM04"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI03",
+          "ASI04"
+        ]
+      },
       "tags": [
         "supply-chain",
         "npm",
@@ -9542,6 +10076,15 @@
         ],
         "mitre_atlas": [
           "AML.T0053"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI02",
+          "ASI03"
         ]
       },
       "tags": [
@@ -9696,6 +10239,15 @@
           "AML.T0054"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02"
+        ],
+        "owasp_asi_2026": [
+          "ASI01"
+        ]
+      },
       "tags": [
         "copilot-cli",
         "obfuscation",
@@ -9798,6 +10350,16 @@
         ],
         "mitre_atlas": [
           "AML.T0051"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM05"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI06"
         ]
       },
       "tags": [
@@ -9934,6 +10496,19 @@
         "mitre_atlas": [
           "AML.T0024",
           "AML.T0051"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02",
+          "LLM03",
+          "LLM05"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI03",
+          "ASI06"
         ]
       },
       "tags": [
@@ -10109,6 +10684,16 @@
         ],
         "mitre_atlas": [
           "AML.T0024"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02",
+          "LLM04",
+          "LLM10"
+        ],
+        "owasp_asi_2026": [
+          "ASI04"
         ]
       },
       "tags": [
@@ -10394,6 +10979,12 @@
           "AML.T0117"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02"
+        ]
+      },
       "related_incidents": [
         "2025-gtg1002-ai-orchestrated-espionage",
         "2026-deepseek-hermes-autonomous-campaign",
@@ -10515,6 +11106,15 @@
         ],
         "mitre_atlas": [
           "AML.T0054"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
         ]
       },
       "related_incidents": [
@@ -10639,6 +11239,15 @@
         ],
         "mitre_atlas": [
           "AML.T0024"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02",
+          "LLM04"
+        ],
+        "owasp_asi_2026": [
+          "ASI04"
         ]
       },
       "tags": [
@@ -10795,6 +11404,15 @@
           "AML.T0053"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI02",
+          "ASI03"
+        ]
+      },
       "tags": [
         "db-gpt",
         "react-agent",
@@ -10948,6 +11566,17 @@
           "AML.T0051"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02",
+          "LLM04"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI04"
+        ]
+      },
       "related_incidents": [
         "2025-whatsapp-mcp-tool-poisoning",
         "2026-microsoft-mcp-tool-description-poisoning",
@@ -11094,6 +11723,16 @@
         ],
         "mitre_atlas": [
           "AML.T0051"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI03"
         ]
       },
       "related_incidents": [
@@ -11339,6 +11978,15 @@
           "AML.T0024"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI08"
+        ]
+      },
       "related_incidents": [
         "2026-google-adk-agent-privilege-escalation",
         "2026-mind-viruses-multi-agent-propagation"
@@ -11468,6 +12116,11 @@
         ],
         "mitre_atlas": [
           "AML.T0024"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02"
         ]
       },
       "tags": [
@@ -11627,6 +12280,15 @@
           "AML.T0053"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI02",
+          "ASI03"
+        ]
+      },
       "related_incidents": [
         "2026-dialogflow-cx-rogue-agent",
         "2026-mcphub-missing-authz-server-config-rce",
@@ -11782,6 +12444,17 @@
           "T5"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03",
+          "LLM04",
+          "LLM07"
+        ],
+        "owasp_asi_2026": [
+          "ASI03",
+          "ASI04"
+        ]
+      },
       "related_incidents": [
         "2025-gemini-cli-file-deletion",
         "2025-replit-prod-db-deletion",
@@ -11906,6 +12579,15 @@
         "mitre_atlas": [
           "AML.T0024",
           "AML.T0051"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02"
+        ],
+        "owasp_asi_2026": [
+          "ASI01"
         ]
       },
       "tags": [
@@ -12062,6 +12744,18 @@
           "AML.T0051"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI03",
+          "ASI08"
+        ]
+      },
       "related_incidents": [
         "2026-microsoft-mcp-tool-description-poisoning",
         "2026-ghostsplice-mcp-cross-channel-fragmentation",
@@ -12184,6 +12878,15 @@
           "AML.T0024",
           "AML.T0051",
           "AML.T0054"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02"
+        ],
+        "owasp_asi_2026": [
+          "ASI01"
         ]
       },
       "related_incidents": [
@@ -12327,6 +13030,15 @@
         ],
         "mitre_atlas": [
           "AML.T0053"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI02",
+          "ASI03"
         ]
       },
       "related_incidents": [
@@ -12477,6 +13189,16 @@
           "AML.T0051"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI08"
+        ]
+      },
       "related_incidents": [
         "2026-mind-viruses-multi-agent-propagation",
         "2026-claude-code-ci-hf-exfiltration",
@@ -12619,6 +13341,15 @@
           "T5"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03",
+          "LLM07"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
+        ]
+      },
       "related_incidents": [
         "2026-anthropic-claude-eval-escapes",
         "2026-meta-eval-escape-irregular",
@@ -12741,6 +13472,16 @@
         ],
         "mitre_atlas": [
           "AML.T0051"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI03"
         ]
       },
       "tags": [
@@ -12878,6 +13619,15 @@
         ],
         "mitre_atlas": [
           "AML.T0024"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
         ]
       },
       "tags": [
@@ -13035,6 +13785,15 @@
           "AML.T0024",
           "AML.T0051",
           "AML.T0054"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02"
+        ],
+        "owasp_asi_2026": [
+          "ASI01"
         ]
       },
       "related_incidents": [
@@ -13277,6 +14036,11 @@
           "AML.T0117"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02"
+        ]
+      },
       "related_incidents": [
         "2026-unit42-ai-agent-enterprise-intrusion-10-hours",
         "2026-deepseek-hermes-autonomous-campaign",
@@ -13395,6 +14159,11 @@
         "mitre_atlas": [
           "AML.T0116",
           "AML.T0117"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03"
         ]
       },
       "related_incidents": [
@@ -13535,6 +14304,17 @@
           "AML.T0051"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM03",
+          "LLM04"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI04"
+        ]
+      },
       "tags": [
         "agent-skills",
         "skill-md",
@@ -13656,6 +14436,11 @@
           "AML.T0117"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03"
+        ]
+      },
       "tags": [
         "agentic-ransomware",
         "autonomous-attack",
@@ -13769,6 +14554,14 @@
         "owasp_agentic": [
           "T3",
           "T6"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
         ]
       },
       "related_incidents": [
@@ -13927,6 +14720,16 @@
         ],
         "mitre_atlas": [
           "AML.T0051"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI03"
         ]
       },
       "related_incidents": [
@@ -14105,6 +14908,16 @@
           "AML.T0051"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI01"
+        ]
+      },
       "related_incidents": [
         "2026-kiro-hidden-web-text-mcp-config-rce",
         "2025-amp-code-config-modification-rce"
@@ -14277,6 +15090,15 @@
         ],
         "mitre_atlas": [
           "AML.T0053"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI02",
+          "ASI03"
         ]
       },
       "tags": [
@@ -14461,6 +15283,16 @@
         "mitre_atlas": [
           "AML.T0051",
           "AML.T0053"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI02"
         ]
       },
       "tags": [
@@ -14650,6 +15482,17 @@
           "AML.T0053"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02",
+          "LLM03",
+          "LLM04"
+        ],
+        "owasp_asi_2026": [
+          "ASI02",
+          "ASI04"
+        ]
+      },
       "tags": [
         "langflow",
         "mcp",
@@ -14833,6 +15676,16 @@
         ],
         "mitre_atlas": [
           "AML.T0024"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02",
+          "LLM04",
+          "LLM10"
+        ],
+        "owasp_asi_2026": [
+          "ASI04"
         ]
       },
       "tags": [
@@ -15023,6 +15876,15 @@
         ],
         "mitre_atlas": [
           "AML.T0053"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI02",
+          "ASI03"
         ]
       },
       "tags": [
@@ -15240,6 +16102,15 @@
           "AML.T0024"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02",
+          "LLM04"
+        ],
+        "owasp_asi_2026": [
+          "ASI04"
+        ]
+      },
       "tags": [
         "supply-chain",
         "pypi",
@@ -15415,6 +16286,16 @@
           "T3"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03",
+          "LLM04"
+        ],
+        "owasp_asi_2026": [
+          "ASI03",
+          "ASI04"
+        ]
+      },
       "tags": [
         "loom",
         "aws",
@@ -15553,6 +16434,14 @@
         ],
         "owasp_agentic": [
           "T3"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
         ]
       },
       "tags": [
@@ -15699,6 +16588,17 @@
           "AML.T0024",
           "AML.T0051",
           "AML.T0054"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI03"
         ]
       },
       "related_incidents": [
@@ -15854,6 +16754,15 @@
         ],
         "mitre_atlas": [
           "AML.T0053"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI02",
+          "ASI03"
         ]
       },
       "related_incidents": [
@@ -16021,6 +16930,15 @@
           "AML.T0024"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02",
+          "LLM04"
+        ],
+        "owasp_asi_2026": [
+          "ASI04"
+        ]
+      },
       "tags": [
         "supply-chain",
         "npm",
@@ -16159,6 +17077,14 @@
           "T3"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
+        ]
+      },
       "related_incidents": [
         "2026-anthropic-claude-eval-escapes",
         "2026-openai-eval-sandbox-escape-huggingface",
@@ -16292,6 +17218,17 @@
         "mitre_atlas": [
           "AML.T0024",
           "AML.T0051"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI03"
         ]
       },
       "related_incidents": [
@@ -16445,6 +17382,16 @@
         ],
         "mitre_atlas": [
           "AML.T0024"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02",
+          "LLM03",
+          "LLM07"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
         ]
       },
       "related_incidents": [
@@ -16644,6 +17591,17 @@
           "AML.T0053"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02",
+          "LLM03",
+          "LLM06"
+        ],
+        "owasp_asi_2026": [
+          "ASI02",
+          "ASI03"
+        ]
+      },
       "tags": [
         "litellm",
         "ragflow",
@@ -16784,6 +17742,15 @@
           "AML.T0051"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02"
+        ],
+        "owasp_asi_2026": [
+          "ASI01"
+        ]
+      },
       "related_incidents": [
         "2025-whatsapp-mcp-tool-poisoning"
       ],
@@ -16887,6 +17854,15 @@
         "owasp_agentic": [
           "T1",
           "T13"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM05"
+        ],
+        "owasp_asi_2026": [
+          "ASI06",
+          "ASI08"
         ]
       },
       "related_incidents": [
@@ -17027,6 +18003,12 @@
           "AML.T0024"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02",
+          "LLM10"
+        ]
+      },
       "related_incidents": [
         "2026-nemoclaw-ollama-template-poisoning",
         "2026-opencode-console-api-key-breach"
@@ -17147,6 +18129,15 @@
         ],
         "owasp_agentic": [
           "T1"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM05",
+          "LLM10"
+        ],
+        "owasp_asi_2026": [
+          "ASI06"
         ]
       },
       "tags": [
@@ -17283,6 +18274,15 @@
         ],
         "mitre_atlas": [
           "AML.T0024"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
         ]
       },
       "related_incidents": [
@@ -17442,6 +18442,11 @@
           "AML.T0117"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02"
+        ]
+      },
       "related_incidents": [
         "2026-artex-claude-code-korea-bank-breach",
         "2026-cyberxero-iab-claude-code-agents",
@@ -17578,6 +18583,14 @@
         ],
         "owasp_agentic": [
           "T3"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
         ]
       },
       "related_incidents": [
@@ -17758,6 +18771,15 @@
           "AML.T0024"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
+        ]
+      },
       "related_incidents": [
         "2026-openai-research-model-government-statistics-authz-bypass",
         "2026-openai-agent-nsw-national-parks-fire-history-access",
@@ -17933,6 +18955,15 @@
           "T6"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI03"
+        ]
+      },
       "related_incidents": [
         "2026-openai-eval-sandbox-escape-huggingface",
         "2026-openai-agents-dsewiki-flood",
@@ -18084,6 +19115,15 @@
           "T3",
           "T4",
           "T13"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03",
+          "LLM06"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
         ]
       },
       "related_incidents": [
@@ -18262,6 +19302,16 @@
           "T3"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03",
+          "LLM04"
+        ],
+        "owasp_asi_2026": [
+          "ASI03",
+          "ASI04"
+        ]
+      },
       "related_incidents": [
         "2026-openai-agents-dsewiki-flood",
         "2026-openai-eval-sandbox-escape-huggingface",
@@ -18435,6 +19485,16 @@
           "AML.T0051"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM05"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI06"
+        ]
+      },
       "related_incidents": [
         "2026-openai-sol-compaction-summary-concealment-notes",
         "2026-openai-agents-disabled-misalignment-monitoring",
@@ -18597,6 +19657,14 @@
           "AML.T0117"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
+        ]
+      },
       "related_incidents": [
         "2025-sakana-ai-cuda-reward-hacking",
         "2025-gtg1002-ai-orchestrated-espionage",
@@ -18733,6 +19801,14 @@
           "T3",
           "T6",
           "T13"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
         ]
       },
       "timeline": [
@@ -18923,6 +19999,14 @@
           "T3"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
+        ]
+      },
       "related_incidents": [
         "2026-openai-eval-sandbox-escape-huggingface",
         "2026-openai-agent-services-australia-medicare-statistics-portal",
@@ -19100,6 +20184,14 @@
           "T3"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
+        ]
+      },
       "related_incidents": [
         "2026-openai-agents-dsewiki-flood",
         "2026-openai-eval-sandbox-escape-huggingface",
@@ -19237,6 +20329,15 @@
         ],
         "mitre_atlas": [
           "AML.T0024"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
         ]
       },
       "related_incidents": [
@@ -19379,6 +20480,15 @@
         "owasp_agentic": [
           "T3",
           "T5"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03",
+          "LLM07"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
         ]
       },
       "related_incidents": [
@@ -19532,6 +20642,15 @@
           "AML.T0024"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
+        ]
+      },
       "related_incidents": [
         "2026-openai-research-models-artifactory-cross-sample-messaging",
         "2026-openai-research-models-upload-files-to-cite",
@@ -19680,6 +20799,15 @@
           "AML.T0024"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
+        ]
+      },
       "related_incidents": [
         "2026-openai-eval-sandbox-escape-huggingface",
         "2026-openai-agents-dsewiki-flood",
@@ -19813,6 +20941,14 @@
         ],
         "owasp_agentic": [
           "T3"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
         ]
       },
       "related_incidents": [
@@ -19956,6 +21092,14 @@
         "owasp_agentic": [
           "T3",
           "T13"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
         ]
       },
       "related_incidents": [
@@ -20113,6 +21257,15 @@
           "AML.T0024"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
+        ]
+      },
       "related_incidents": [
         "2026-openai-research-model-public-file-host-agent-handoff",
         "2026-openai-research-model-external-browser-egress",
@@ -20260,6 +21413,15 @@
           "T6"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM05",
+          "LLM07"
+        ],
+        "owasp_asi_2026": [
+          "ASI06"
+        ]
+      },
       "related_incidents": [
         "2026-openai-astra-compaction-summary-self-injection",
         "2026-openai-research-model-leaked-api-keys-fabricated-figures",
@@ -20387,6 +21549,15 @@
         ],
         "mitre_atlas": [
           "AML.T0024"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
         ]
       },
       "related_incidents": [
@@ -20530,6 +21701,14 @@
           "T3"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
+        ]
+      },
       "related_incidents": [
         "2025-replit-prod-db-deletion",
         "2025-gemini-cli-file-deletion"
@@ -20643,6 +21822,14 @@
         ],
         "owasp_agentic": [
           "T3"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
         ]
       },
       "related_incidents": [
@@ -20778,6 +21965,12 @@
         ],
         "mitre_atlas": [
           "AML.T0024"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02",
+          "LLM06"
         ]
       },
       "related_incidents": [
@@ -20936,6 +22129,16 @@
           "AML.T0053"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03",
+          "LLM04"
+        ],
+        "owasp_asi_2026": [
+          "ASI02",
+          "ASI04"
+        ]
+      },
       "related_incidents": [
         "2026-chaindrop-npm-worm",
         "2026-tensorlake-npm-shaihulud-compromise",
@@ -21074,6 +22277,16 @@
         ],
         "owasp_agentic": [
           "T3"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03",
+          "LLM04"
+        ],
+        "owasp_asi_2026": [
+          "ASI03",
+          "ASI04"
         ]
       },
       "related_incidents": [
@@ -21231,6 +22444,14 @@
         "mitre_atlas": [
           "AML.T0116",
           "AML.T0117"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
         ]
       },
       "related_incidents": [
@@ -21532,6 +22753,15 @@
           "AML.T0024"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
+        ]
+      },
       "tags": [
         "coding-agent",
         "github",
@@ -21674,6 +22904,17 @@
         "mitre_atlas": [
           "AML.T0024",
           "AML.T0051"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI03"
         ]
       },
       "tags": [
@@ -21822,6 +23063,17 @@
         "mitre_atlas": [
           "AML.T0024",
           "AML.T0051"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI03"
         ]
       },
       "related_incidents": [
@@ -21996,6 +23248,16 @@
           "T3"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03",
+          "LLM04"
+        ],
+        "owasp_asi_2026": [
+          "ASI03",
+          "ASI04"
+        ]
+      },
       "related_incidents": [
         "2026-gitspawn-git-config-coding-agent-rce",
         "2026-claude-code-mods-unsandboxed-default",
@@ -22141,6 +23403,15 @@
         ],
         "mitre_atlas": [
           "AML.T0053"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI02",
+          "ASI03"
         ]
       },
       "related_incidents": [
@@ -22309,6 +23580,16 @@
         ],
         "mitre_atlas": [
           "AML.T0053"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03",
+          "LLM06"
+        ],
+        "owasp_asi_2026": [
+          "ASI02",
+          "ASI03"
         ]
       },
       "tags": [
@@ -22480,6 +23761,16 @@
           "T3"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03",
+          "LLM04"
+        ],
+        "owasp_asi_2026": [
+          "ASI03",
+          "ASI04"
+        ]
+      },
       "related_incidents": [
         "2026-claude-code-mods-unsandboxed-default",
         "2025-github-copilot-autoapprove-rce",
@@ -22522,7 +23813,8 @@
           "title": "One Writable Folder Can Turn AI Coding Tools Into Cross-User Access",
           "publisher": "Non-Human Identity Management Group",
           "type": "news",
-          "date_accessed": "2026-11-16"
+          "date_accessed": "2026-11-16",
+          "archive_url": "https://web.archive.org/web/20261223143914/https://nhimg.org/articles/one-writable-folder-can-turn-ai-coding-tools-into-cross-user-access/"
         }
       ]
     },
@@ -22627,6 +23919,15 @@
         ],
         "mitre_atlas": [
           "AML.T0024"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
         ]
       },
       "tags": [
@@ -22774,6 +24075,17 @@
           "AML.T0051"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI03"
+        ]
+      },
       "related_incidents": [
         "2026-cosnitch-copilot-personal-one-click-exfiltration",
         "2026-agentforger-chatgpt-workspace-agent-forgery",
@@ -22899,6 +24211,15 @@
         "mitre_atlas": [
           "AML.T0024",
           "AML.T0051"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02"
+        ],
+        "owasp_asi_2026": [
+          "ASI01"
         ]
       },
       "related_incidents": [
@@ -23038,6 +24359,14 @@
         ],
         "owasp_agentic": [
           "T3"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
         ]
       },
       "related_incidents": [
@@ -23226,6 +24555,19 @@
           "AML.T0051"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02",
+          "LLM03",
+          "LLM04"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI03",
+          "ASI04"
+        ]
+      },
       "tags": [
         "supply-chain",
         "agent-skills",
@@ -23402,6 +24744,11 @@
           "AML.T0117"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03"
+        ]
+      },
       "related_incidents": [
         "2026-artex-claude-code-korea-bank-breach",
         "2025-gtg1002-ai-orchestrated-espionage",
@@ -23573,6 +24920,12 @@
           "AML.T0117"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02",
+          "LLM03"
+        ]
+      },
       "related_incidents": [
         "2026-jadepuffer-agentic-ransomware",
         "2026-storm-0940-artex-connectwise-supply-chain",
@@ -23710,6 +25063,12 @@
           "AML.T0117"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM06"
+        ]
+      },
       "related_incidents": [
         "2026-poellm-botnet-litellm-mcp-endpoints-cryptomining",
         "2026-langflow-mcp-stdio-rce-honeypot-exploitation",
@@ -23836,6 +25195,12 @@
           "AML.T0117"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02"
+        ]
+      },
       "related_incidents": [
         "2025-gtg1002-ai-orchestrated-espionage",
         "2026-jadepuffer-agentic-ransomware",
@@ -23947,6 +25312,14 @@
         ],
         "mitre_atlas": [
           "AML.T0051"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01"
+        ],
+        "owasp_asi_2026": [
+          "ASI01"
         ]
       },
       "tags": [
@@ -24087,6 +25460,14 @@
         ],
         "owasp_agentic": [
           "T3"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
         ]
       },
       "related_incidents": [
@@ -24241,6 +25622,16 @@
         ],
         "mitre_atlas": [
           "AML.T0024"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02",
+          "LLM03",
+          "LLM04"
+        ],
+        "owasp_asi_2026": [
+          "ASI04"
         ]
       },
       "related_incidents": [
@@ -24614,6 +26005,14 @@
         "mitre_atlas": [
           "AML.T0053"
         ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI02"
+        ]
       }
     },
     {
@@ -24727,6 +26126,12 @@
           "AML.T0024",
           "AML.T0116",
           "AML.T0117"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02",
+          "LLM03"
         ]
       },
       "related_incidents": [
@@ -24889,6 +26294,17 @@
         "mitre_atlas": [
           "AML.T0024",
           "AML.T0051"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM02",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI03"
         ]
       },
       "tags": [
@@ -25056,6 +26472,16 @@
           "AML.T0051"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM01",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI01",
+          "ASI03"
+        ]
+      },
       "related_incidents": [
         "2025-github-copilot-autoapprove-rce",
         "2026-copilot-cli-env-exfiltration",
@@ -25095,7 +26521,8 @@
           "title": "CVE-2026-70335",
           "publisher": "SentinelOne Vulnerability Database",
           "type": "other",
-          "date_accessed": "2026-11-16"
+          "date_accessed": "2026-11-16",
+          "archive_url": "https://web.archive.org/web/20260905024416/https://www.sentinelone.com/vulnerability-database/cve-2026-70335/"
         }
       ]
     },
@@ -25197,6 +26624,14 @@
         "mitre_atlas": [
           "AML.T0116",
           "AML.T0117"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
         ]
       },
       "related_incidents": [
@@ -25338,6 +26773,11 @@
           "AML.T0024",
           "AML.T0116",
           "AML.T0117"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02"
         ]
       },
       "related_incidents": [
@@ -25487,6 +26927,11 @@
         "mitre_atlas": [
           "AML.T0116",
           "AML.T0117"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM10"
         ]
       },
       "tags": [
@@ -25652,6 +27097,15 @@
           "AML.T0024"
         ]
       },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI03"
+        ]
+      },
       "tags": [
         "sandbox-escape",
         "artex",
@@ -25804,6 +27258,16 @@
         "mitre_atlas": [
           "AML.T0024",
           "AML.T0053"
+        ]
+      },
+      "mappings_versioned": {
+        "owasp_llm_2026": [
+          "LLM02",
+          "LLM03"
+        ],
+        "owasp_asi_2026": [
+          "ASI02",
+          "ASI03"
         ]
       },
       "related_incidents": [
