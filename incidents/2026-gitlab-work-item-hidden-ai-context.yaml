@@ -80,10 +80,9 @@ machine_export:
     new authority.
 sources:
 - url: https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/
-  title: GitLab Quietly Added Hidden Instructions That Could Influence AI Coding
-    Agents
-  publisher: Cyber Security News
-  type: news
+  title: GitLab Pushes a Prompt Injection to Every Instance
+  publisher: Mubelotix (DeraPage)
+  type: primary-research
   date_accessed: '2026-12-29'
 - url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280416
   title: Updated AI context to recommend instead of require
