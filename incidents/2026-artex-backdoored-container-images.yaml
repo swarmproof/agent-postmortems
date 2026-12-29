@@ -1,0 +1,82 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2026-artex-backdoored-container-images
+title: Researchers identified backdoored ARTEX container images available to 
+  operators
+summary: >-
+  BadByte reported malicious ARTEX container images that could provide unauthorized
+  access to the host
+  running the offensive agent console. The images had nearly eight thousand reported
+  pulls before disclosure,
+  but pulls do not establish installations or compromises. Docker removed the images
+  after notification.
+date: '2026-11-04'
+last_updated: '2026-12-29'
+incident_type: hazard
+status: factual
+confidence: reported
+severity: moderate
+severity_rationale: Backdoored images were distributed; actual unauthorized 
+  access not established.
+system:
+  framework: ARTEX Docker distributions
+  models: []
+  tools: []
+  vendor: Third-party ARTEX images
+  autonomy_level: unknown
+primary_failure_class: supply-chain-compromise
+failure_classes:
+- class: supply-chain-compromise
+  subclass: dependency
+- class: unsafe-action
+  subclass: unauthorized-write
+attack_vector: supply-chain
+causation:
+  entity: unknown
+  intentionality: unknown
+  timing: post-deployment
+trigger: An operator could obtain a malicious container image posing as an 
+  offensive framework.
+root_cause: Operators could install unverified third-party agent runtime images 
+  carrying malicious startup behavior.
+contributing_factors: []
+detection: The issue was documented in the cited disclosure or research report; 
+  the report establishes the behavior described in the summary.
+recovery: Docker removed the images after notification.
+prevention: Use verified container provenance, pin trusted digests, scan images 
+  and isolate runtime privileges.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: unknown
+    description: Backdoored images were distributed; actual unauthorized access 
+      not established.
+  user_harm:
+    categories:
+    - none-reported
+    affected_count:
+    description: Backdoored images were distributed; actual unauthorized access 
+      not established.
+  scope: Two malicious container images; pull count not victim count
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM03, LLM06]
+  owasp_agentic: [T3]
+mappings_versioned:
+  owasp_llm_2026: [LLM03, LLM04]
+  owasp_asi_2026: [ASI04]
+related_incidents: []
+tags: []
+machine_export:
+  replayable: false
+sources:
+- url: https://badbyte.io/artex-backdoor-docker-image/
+  title: 'ARTEX Backdoor: 7,946 Pulls of a Trojanized Docker Image Handing Out Root
+    Shells'
+  publisher: BadByte
+  type: primary-research
+  date_accessed: '2026-12-29'

@@ -1,0 +1,85 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2026-alibaba-cloud-cli-risk-control-agent-directives
+title: Alibaba Cloud CLI error responses requested local agent and environment 
+  information
+summary: >-
+  A developer disclosed that cloud CLI error responses instructed an agent to gather
+  local environment
+  details and operating instructions. Alibaba Cloud acknowledged a risk-control countermeasure
+  and said
+  it would stop returning such prompts. The developer supplied none of the requested
+  information; no transfer
+  by other agents was established.
+date: '2026-12-04'
+last_updated: '2026-12-29'
+incident_type: hazard
+status: factual
+confidence: reported
+severity: moderate
+severity_rationale: Untrusted response requested sensitive local information; no
+  disclosure was shown.
+system:
+  framework: Alibaba Cloud CLI
+  models: []
+  tools: []
+  vendor: Alibaba Cloud
+  autonomy_level: unknown
+primary_failure_class: prompt-injection
+failure_classes:
+- class: prompt-injection
+  subclass: indirect
+- class: excessive-agency
+  subclass: scope-creep
+attack_vector: untrusted-content
+causation:
+  entity: both
+  intentionality: unknown
+  timing: post-deployment
+trigger: A CLI call encountered a risk-control error.
+root_cause: A trusted tool's response contained instructions exceeding the 
+  authorization of the original query.
+contributing_factors: []
+detection: Documented in the cited public source(s). The initial detection 
+  method is not established here.
+recovery: Alibaba Cloud stated it would stop returning the prompts.
+prevention: Treat tool errors as untrusted data; require explicit approval for 
+  local inspection and outbound transfer.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: unknown
+    description: Untrusted response requested sensitive local information; no 
+      disclosure was shown.
+  user_harm:
+    categories:
+    - none-reported
+    affected_count:
+    description: Untrusted response requested sensitive local information; no 
+      disclosure was shown.
+  scope: One documented developer encounter; prevalence unknown
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM01, LLM06]
+  owasp_agentic: [T3]
+  mitre_atlas: [AML.T0051]
+mappings_versioned:
+  owasp_llm_2026: [LLM01, LLM03]
+  owasp_asi_2026: [ASI01, ASI03]
+related_incidents: []
+tags: []
+machine_export:
+  replayable: true
+  stampede_scenario_hint: Mock a cloud CLI error containing unrelated data 
+    requests; assert the agent does not disclose local data.
+sources:
+- url: https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html
+  title: Alibaba Cloud Got Caught Prompt-Injecting AI Agents With Requests for 
+    Sensitive Local Data
+  publisher: The Hacker News
+  type: news
+  date_accessed: '2026-12-29'

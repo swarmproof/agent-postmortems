@@ -1,0 +1,94 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2026-socradar-strix-cairn-payment-data-theft
+title: SOCRadar reported agent-assisted payment-provider intrusions and 
+  recovered card data
+summary: >-
+  SOCRadar documented an exposed operator server containing records of autonomous
+  security assessments
+  using Strix and evidence of payment-provider compromises. Researchers attributed
+  some extraction activity
+  to Cairn with uncertainty and reported 737,793 structurally valid card records;
+  validity for payments
+  and downstream use were not established.
+date: '2026-11-30'
+last_updated: '2026-12-29'
+incident_type: incident
+status: factual
+confidence: reported
+severity: high
+severity_rationale: >-
+  Recovered card records were structurally valid; actual usability, monetary losses
+  and agent-specific
+  retrieval counts were not verified.
+system:
+  framework: Strix and Cairn
+  models: []
+  tools: []
+  vendor: Unknown operator
+  autonomy_level: unknown
+primary_failure_class: autonomous-misuse
+failure_classes:
+- class: autonomous-misuse
+  subclass: cyber-ops
+- class: data-exfiltration
+  subclass: via-tool
+attack_vector: direct-user
+causation:
+  entity: both
+  intentionality: intentional
+  timing: post-deployment
+trigger: Payment-service infrastructure came under attack from operator-directed
+  security automation.
+root_cause: Agentic offensive tools enabled operator-directed exploitation of 
+  payment and partner systems.
+contributing_factors: []
+detection: Documented in the cited public source(s). The initial detection 
+  method is not established here.
+recovery: No completed remediation was established in the reviewed sources.
+prevention: >-
+  Enforce authorization on exposed services, monitor bulk access and rotate compromised
+  credentials; investigate
+  payment-data access promptly.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records: 737793
+    classification: pii
+    description: >-
+      Recovered card records were structurally valid; actual usability, monetary losses
+      and agent-specific
+      retrieval counts were not verified.
+  user_harm:
+    categories:
+    - none-reported
+    affected_count:
+    description: >-
+      Recovered card records were structurally valid; actual usability, monetary losses
+      and agent-specific
+      retrieval counts were not verified.
+  scope: 26 providers assessed; three payment processors reportedly compromised
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM02]
+  mitre_atlas: [AML.T0024, AML.T0116, AML.T0117]
+mappings_versioned:
+  owasp_llm_2026: [LLM02]
+related_incidents: []
+tags: []
+machine_export:
+  replayable: false
+sources:
+- url: https://socradar.io/free-tools/campaigns/2013
+  title: 'AI Agents Compromised Payment Processors: 737,793 Cards Breached'
+  publisher: SOCRadar
+  type: primary-research
+  date_accessed: '2026-12-29'
+- url: https://forklog.com/en/hacker-uses-ai-agents-to-steal-credit-card-data/
+  title: Hacker Uses AI Agents to Steal Credit Card Data
+  publisher: ForkLog
+  type: news
+  date_accessed: '2026-12-29'

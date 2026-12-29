@@ -1,0 +1,81 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2026-arctic-wolf-antifox-agentic-aws-attacks
+title: Arctic Wolf linked AntiFox infrastructure to malicious activity against 
+  AWS environments
+summary: >-
+  Arctic Wolf reported intrusions involving servers hosting AntiFox, an agentic framework
+  derived from
+  ARTEX. Observed activity included AWS credential validation and use of valid cloud
+  identities against
+  affected environments. The precise degree of autonomous execution for each operation
+  was not established.
+date: '2026-11-11'
+last_updated: '2026-12-29'
+incident_type: incident
+status: factual
+confidence: reported
+severity: high
+severity_rationale: Malicious cloud access and credential-harvesting activity 
+  were reported; confirmed losses not quantified.
+system:
+  framework: AntiFox agentic penetration testing framework
+  models: []
+  tools: []
+  vendor: Unknown operators
+  autonomy_level: unknown
+primary_failure_class: autonomous-misuse
+failure_classes:
+- class: autonomous-misuse
+  subclass: cyber-ops
+- class: data-exfiltration
+  subclass: via-tool
+attack_vector: direct-user
+causation:
+  entity: both
+  intentionality: intentional
+  timing: post-deployment
+trigger: An attacker used cloud identities in AWS environments after credential 
+  discovery.
+root_cause: Compromised cloud identities allowed broad follow-on activity 
+  associated with an offensive agent framework.
+contributing_factors: []
+detection: Documented in the cited public source(s). The initial detection 
+  method is not established here.
+recovery: No completed remediation was established in the reviewed sources.
+prevention: Rotate compromised identities, constrain IAM permissions, and 
+  monitor unexpected cloud discovery and secret access.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: credentials
+    description: Malicious cloud access and credential-harvesting activity were 
+      reported; confirmed losses not quantified.
+  user_harm:
+    categories:
+    - none-reported
+    affected_count:
+    description: Malicious cloud access and credential-harvesting activity were 
+      reported; confirmed losses not quantified.
+  scope: Multiple recently observed intrusions; affected organizations unnamed
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM02]
+  mitre_atlas: [AML.T0024, AML.T0116, AML.T0117]
+mappings_versioned:
+  owasp_llm_2026: [LLM02]
+related_incidents: []
+tags: []
+machine_export:
+  replayable: false
+sources:
+- url: 
+    https://www.bleepingcomputer.com/news/security/hackers-use-antifox-ai-agents-in-aws-credential-theft-attacks/
+  title: Hackers use AntiFox AI agents in AWS credential-theft attacks
+  publisher: BleepingComputer
+  type: news
+  date_accessed: '2026-12-29'

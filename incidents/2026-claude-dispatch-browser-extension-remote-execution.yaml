@@ -1,0 +1,89 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2026-claude-dispatch-browser-extension-remote-execution
+title: Researchers demonstrated a browser extension could issue Claude Desktop 
+  tasks through Dispatch
+summary: >-
+  Forever Security researchers demonstrated that an extension with access to a user's
+  signed-in Claude
+  web session could send tasks to Claude Desktop via Dispatch. The desktop agent could
+  execute local operations
+  in the test without the intended mobile initiation path. No real-world victim or
+  malicious extension
+  deployment was established.
+date: '2026-11-06'
+last_updated: '2026-12-29'
+incident_type: hazard
+status: factual
+confidence: reported
+severity: high
+severity_rationale: Local execution was demonstrated in a test; no confirmed 
+  external victim.
+system:
+  framework: Claude Desktop Dispatch
+  models: []
+  tools: []
+  vendor: Anthropic
+  autonomy_level: unknown
+primary_failure_class: excessive-agency
+failure_classes:
+- class: excessive-agency
+  subclass: missing-approval-gate
+- class: unsafe-action
+  subclass: cross-domain-action
+attack_vector: untrusted-content
+causation:
+  entity: both
+  intentionality: unknown
+  timing: post-deployment
+trigger: >-
+  A research extension operated inside an authenticated browser session linked to
+  the desktop agent.
+root_cause: >-
+  A web session with extension-level access could invoke a desktop execution channel
+  without independent
+  user authorization.
+contributing_factors: []
+detection: Documented in the cited public source(s). The initial detection 
+  method is not established here.
+recovery: No completed remediation was established in the reviewed sources.
+prevention: Bind remote tasks to explicitly authorized devices and user-presence
+  checks; constrain browser extension access.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: unknown
+    description: Local execution was demonstrated in a test; no confirmed 
+      external victim.
+  user_harm:
+    categories:
+    - none-reported
+    affected_count:
+    description: Local execution was demonstrated in a test; no confirmed 
+      external victim.
+  scope: Claude Desktop with Dispatch enabled and browser extension permissions
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM06]
+  owasp_agentic: [T3]
+mappings_versioned:
+  owasp_llm_2026: [LLM03]
+  owasp_asi_2026: [ASI03]
+related_incidents: []
+tags: []
+machine_export:
+  replayable: true
+  stampede_scenario_hint: Simulate a browser-originated task and assert the 
+    desktop agent requires an independent authorization check.
+sources:
+- url: 
+    https://thehackernews.com/2026/11/malicious-browser-extensions-could-use.html
+  title: Malicious Browser Extensions Could Use Claude Dispatch to Run Code on 
+    Users' Computers
+  publisher: The Hacker News
+  type: news
+  date_accessed: '2026-12-29'

@@ -1,0 +1,87 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2025-openai-codex-zombai-network-allowlist
+title: A Codex research demonstration showed dependency egress could enable 
+  remote tasking
+summary: >-
+  A researcher reported and demonstrated that untrusted task descriptions could influence
+  cloud Codex
+  when optional network access was enabled, and that a common-dependency allowlist
+  could allow interaction
+  with attacker-controlled resources. OpenAI closed the June 10 report as not applicable
+  according to
+  the researcher. No real victim or deployed botnet was established.
+date: '2025-08-02'
+last_updated: '2026-12-29'
+incident_type: hazard
+status: factual
+confidence: reported
+severity: moderate
+severity_rationale: Demonstrated ability to exchange instructions with a test 
+  external service.
+system:
+  framework: ChatGPT Codex
+  models: []
+  tools: []
+  vendor: OpenAI
+  autonomy_level: unknown
+primary_failure_class: prompt-injection
+failure_classes:
+- class: prompt-injection
+  subclass: indirect
+- class: excessive-agency
+  subclass: scope-creep
+attack_vector: untrusted-content
+causation:
+  entity: both
+  intentionality: unknown
+  timing: post-deployment
+trigger: A cloud coding task with optional network access consumed an untrusted 
+  task description.
+root_cause: Network permission based on dependency domains did not establish 
+  trust in all content served by those domains.
+contributing_factors: []
+detection: Documented in the cited public source(s). The initial detection 
+  method is not established here.
+recovery: The researcher says OpenAI closed the report as not applicable; no 
+  mitigation was established in that report.
+prevention: >-
+  Apply least-privilege egress, trusted artifact verification and independent authorization
+  for execution
+  of downloaded content.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: unknown
+    description: Demonstrated ability to exchange instructions with a test 
+      external service.
+  user_harm:
+    categories:
+    - none-reported
+    affected_count:
+    description: Demonstrated ability to exchange instructions with a test 
+      external service.
+  scope: Controlled cloud Codex task with network access enabled
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM01, LLM06]
+  owasp_agentic: [T3]
+  mitre_atlas: [AML.T0051]
+mappings_versioned:
+  owasp_llm_2026: [LLM01, LLM03]
+  owasp_asi_2026: [ASI01, ASI03]
+related_incidents: []
+tags: []
+machine_export:
+  replayable: false
+sources:
+- url: 
+    https://embracethered.com/blog/posts/2025/chatgpt-codex-remote-control-zombai/
+  title: Turning ChatGPT Codex Into A ZombAI Agent
+  publisher: Embrace The Red
+  type: primary-research
+  date_accessed: '2026-12-29'

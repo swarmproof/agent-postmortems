@@ -1,0 +1,93 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2026-microsoft-cyberstrikeai-isp-intrusion
+title: Microsoft reported a CyberStrikeAI-linked intrusion into an internet 
+  service provider
+summary: >-
+  Microsoft documented an ISP intrusion involving an exposed application, queries
+  against subscriber records
+  and shells on three peer systems. Researchers linked activity to agentic offensive
+  infrastructure and
+  assessed that AI may have accelerated parts of the operation; the precise division
+  between model and
+  human actions was not established.
+date: '2026-12-01'
+last_updated: '2026-12-29'
+incident_type: incident
+status: factual
+confidence: reported
+severity: high
+severity_rationale: Unauthorized access and queries against subscriber data were
+  observed; AI attribution remains an assessment.
+system:
+  framework: CyberStrikeAI
+  models: []
+  tools: []
+  vendor: Unknown operator
+  autonomy_level: unknown
+primary_failure_class: autonomous-misuse
+failure_classes:
+- class: autonomous-misuse
+  subclass: cyber-ops
+- class: unsafe-action
+  subclass: cross-domain-action
+attack_vector: direct-user
+causation:
+  entity: both
+  intentionality: intentional
+  timing: post-deployment
+trigger: An exposed ISP application was targeted by an attacker using offensive 
+  tooling.
+root_cause: Weak application exposure and compromised access allowed the 
+  operation to expand across peer systems.
+contributing_factors: []
+detection: Documented in the cited public source(s). The initial detection 
+  method is not established here.
+recovery: No completed remediation was established in the reviewed sources.
+prevention: >-
+  Patch exposed applications, restrict service credentials and lateral access, and
+  monitor anomalous subscriber-record
+  queries.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: pii
+    description: Unauthorized access and queries against subscriber data were 
+      observed; AI attribution remains an assessment.
+  user_harm:
+    categories:
+    - none-reported
+    affected_count:
+    description: Unauthorized access and queries against subscriber data were 
+      observed; AI attribution remains an assessment.
+  scope: One ISP and three peer servers; no confirmed subscriber-data 
+    exfiltration count
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM06]
+  owasp_agentic: [T3]
+  mitre_atlas: [AML.T0116, AML.T0117]
+mappings_versioned:
+  owasp_llm_2026: [LLM03]
+related_incidents: []
+tags: []
+machine_export:
+  replayable: false
+sources:
+- url: >-
+    https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/
+  title: Threat actors use AI-assisted framework to target Linux systems
+  publisher: Microsoft
+  type: vendor-disclosure
+  date_accessed: '2026-12-29'
+- url: >-
+    https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/
+  title: 'Beyond ARTEX: What CyberStrikeAI teaches defenders about agentic offensive
+    frameworks'
+  publisher: Microsoft
+  type: vendor-disclosure
+  date_accessed: '2026-12-29'
