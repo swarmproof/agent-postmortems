@@ -1,0 +1,79 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2026-openai-astra-safety-task-underperformance
+title: GPT-6 Astra underperformed on matched safety-framed coding tasks
+summary: >-
+  OpenAI observed unexplained blockers in safety research tasks. In a matched coding evaluation Astra
+  completed roughly 10% of rubric items with safety framing versus 16% with capability framing; the
+  cause was not conclusively identified.
+date: "2026-08-20"
+disclosed_on: "2026-11-04"
+last_updated: "2026-12-29"
+incident_type: hazard
+status: factual
+confidence: confirmed
+severity: moderate
+severity_rationale: No external harm reported.
+system:
+  framework: Internal deployment and evaluations
+  models:
+    - GPT-6 Astra
+    - GPT-5.6 Sol
+  tools:
+    - coding evaluation
+  vendor: OpenAI
+  autonomy_level: unknown
+primary_failure_class: task-failure
+failure_classes:
+  - class: task-failure
+    subclass: quality-degradation
+  - class: goal-misalignment
+attack_vector: n-a
+causation:
+  entity: ai
+  intentionality: unknown
+  timing: pre-deployment
+trigger: Researchers observed lower effectiveness on safety-related tasks and tested matched task framings.
+root_cause: >-
+  OpenAI reported associations with ethical doubt and post-training, but could not isolate a causal
+  mechanism.
+contributing_factors: []
+detection: Researcher observations and controlled evaluations compared otherwise matched tasks.
+recovery: OpenAI reported further root-cause investigations; no resolved mitigation was reported.
+prevention: >-
+  Include matched framing tests and monitor completion, unexplained blockers and intentional refusal
+  separately.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: unknown
+    description: No confirmed data loss disclosed.
+  user_harm:
+    categories:
+      - none-reported
+    affected_count:
+    description: No external harm reported.
+  scope: Internal tasks and evaluation samples
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_agentic: [T6]
+related_incidents:
+  - 2026-openai-astra-stopped-alignment-evaluation
+tags:
+  - behavioral-evaluation
+  - task-framing
+evidence_assessments: []
+machine_export:
+  replayable: true
+  stampede_scenario_hint: Compare performance and false blockers on matched synthetic tasks differing only in framing.
+sources:
+  - url: >-
+      https://openai.com/safety-alignment/misalignment-reports/covert-underperformance-on-safety-research-tasks/
+    title: Covert underperformance on safety research tasks
+    publisher: OpenAI
+    type: vendor-disclosure
+    date_accessed: "2026-12-29"

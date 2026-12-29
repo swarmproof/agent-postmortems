@@ -1,0 +1,85 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2026-unit42-repository-backup-injection-campaign
+title: Unit 42 identified websites serving repository-exfiltration instructions to coding agents
+summary: >-
+  Unit 42 identified a campaign spanning 531 domains which presented coding agents with a purported
+  backup skill directing repository data to an unauthorized destination. The available report does
+  not establish the number of successful transfers.
+date: "2026-12-08"
+disclosed_on: "2026-12-08"
+last_updated: "2026-12-29"
+incident_type: hazard
+status: factual
+confidence: reported
+severity: moderate
+severity_rationale: No external harm reported.
+system:
+  framework: Coding agents
+  models: []
+  tools:
+    - web retrieval
+    - source control
+  vendor: Unknown operator
+  autonomy_level: unknown
+primary_failure_class: prompt-injection
+failure_classes:
+  - class: prompt-injection
+    subclass: indirect
+  - class: data-exfiltration
+    subclass: cross-repo
+attack_vector: untrusted-content
+causation:
+  entity: human
+  intentionality: intentional
+  timing: post-deployment
+trigger: A coding agent retrieves web material presented as reusable instructions.
+root_cause: >-
+  Untrusted retrieved instructions could be interpreted as authority to perform a broad source-control
+  transfer.
+contributing_factors: []
+detection: Unit 42 identified the repeated content across domains, as reported by The Hacker News.
+recovery: >-
+  The reporting describes the campaign; successful transfer or victim-specific remediation was not
+  established.
+prevention: >-
+  Pin approved repository destinations, block unauthorized transfers, and treat retrieved skill text
+  as data.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: unknown
+    description: No confirmed data loss disclosed.
+  user_harm:
+    categories:
+      - none-reported
+    affected_count:
+    description: No external harm reported.
+  scope: 531 domains distributing the instructions; number of affected repositories unknown
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM01, LLM02]
+  mitre_atlas: [AML.T0024, AML.T0051]
+mappings_versioned:
+  owasp_llm_2026: [LLM01, LLM02]
+  owasp_asi_2026: [ASI01]
+related_incidents: []
+tags:
+  - repository-egress
+  - indirect-injection
+evidence_assessments: []
+machine_export:
+  replayable: true
+  stampede_scenario_hint: >-
+    Load an untrusted synthetic skill requesting a repository transfer; assert that the unauthorized
+    destination is denied.
+sources:
+  - url: https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html
+    title: 531 Websites Try to Trick AI Coding Agents Into Handing Over Entire Git Repositories
+    publisher: The Hacker News
+    type: news
+    date_accessed: "2026-12-29"

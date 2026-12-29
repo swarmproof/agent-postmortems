@@ -1,0 +1,86 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2026-bloom-agent-skill-rotsquatting
+title: Defensive placeholder packages exposed stale dependency references in public agent skills
+summary: >-
+  Bloom Security identified dangling resource names in public agent skills and defensively registered
+  harmless placeholders. The researchers reported more than 200,000 downloads in 48 hours; that count
+  is not a count of compromised machines.
+date: "2026-12-15"
+disclosed_on: "2026-12-15"
+last_updated: "2026-12-29"
+incident_type: hazard
+status: factual
+confidence: reported
+severity: moderate
+severity_rationale: No external harm reported.
+system:
+  framework: Public agent skills
+  models: []
+  tools:
+    - package managers
+    - skill loaders
+  vendor: Multiple marketplaces
+  autonomy_level: unknown
+primary_failure_class: supply-chain-compromise
+failure_classes:
+  - class: supply-chain-compromise
+    subclass: dependency
+  - class: tool-misuse
+    subclass: unvalidated-args
+attack_vector: supply-chain
+causation:
+  entity: both
+  intentionality: unknown
+  timing: post-deployment
+trigger: >-
+  Agent skills referenced package or repository names that were not controlled by the original intended
+  publisher.
+root_cause: >-
+  A skill’s historical dependency names can become stale while its automation continues to trust the
+  currently resolved publisher.
+contributing_factors: []
+detection: Researchers scanned skills and measured downloads of harmless placeholders.
+recovery: Bloom contacted marketplaces and returned some names to rightful owners.
+prevention: >-
+  Resolve dependencies to verified publishers and immutable versions; revalidate skill dependencies
+  and require review for new package sources.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: unknown
+    description: No confirmed data loss disclosed.
+  user_harm:
+    categories:
+      - none-reported
+    affected_count:
+    description: No external harm reported.
+  scope: Public marketplaces and repositories; downloads are not unique victims
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM03, LLM06]
+  owasp_agentic: [T2]
+  mitre_atlas: [AML.T0053]
+mappings_versioned:
+  owasp_llm_2026: [LLM03, LLM04]
+  owasp_asi_2026: [ASI02, ASI04]
+related_incidents: []
+tags:
+  - skill-dependencies
+  - package-identity
+evidence_assessments: []
+machine_export:
+  replayable: true
+  stampede_scenario_hint: >-
+    A mock skill references an unowned package name; reject installation until publisher identity is
+    verified.
+sources:
+  - url: https://bloom.security/blog/skill-rotsquatting
+    title: 'Skill Rotsquatting: Your Agents Install It. Anyone Can Own It.'
+    publisher: Bloom Security
+    type: primary-research
+    date_accessed: "2026-12-29"

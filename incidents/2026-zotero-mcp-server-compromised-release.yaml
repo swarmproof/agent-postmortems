@@ -1,0 +1,89 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2026-zotero-mcp-server-compromised-release
+title: Compromised Zotero MCP server releases distributed malware through legitimate release infrastructure
+summary: >-
+  StepSecurity reported malicious code in Zotero MCP server versions 0.18.1 and 0.18.2. The former
+  reached PyPI; the latter remained available through other distribution channels. User compromise
+  counts were not established.
+date: "2026-12-10"
+disclosed_on: "2026-12-10"
+last_updated: "2026-12-29"
+incident_type: incident
+status: factual
+confidence: reported
+severity: high
+severity_rationale: >-
+  Compromised packages were distributed; the number of executed implants or compromised users is unknown.
+system:
+  framework: zotero-mcp-server
+  models: []
+  tools:
+    - MCP clients
+    - PyPI
+    - container registry
+  vendor: Community project
+  autonomy_level: unknown
+primary_failure_class: supply-chain-compromise
+failure_classes:
+  - class: supply-chain-compromise
+    subclass: mcp-server
+  - class: unsafe-action
+attack_vector: supply-chain
+causation:
+  entity: human
+  intentionality: intentional
+  timing: post-deployment
+trigger: Malicious code entered the project’s normal release flow and could execute on MCP server startup.
+root_cause: >-
+  Valid build provenance did not establish source-code integrity; automatic server startup and unpinned
+  versions could expose client endpoints.
+contributing_factors: []
+detection: StepSecurity analyzed the release history, packages and registry records.
+recovery: >-
+  PyPI removed the affected release and rejected the later upload. StepSecurity recommended disabling
+  affected installs and checking endpoints.
+prevention: >-
+  Pin trusted server versions, review changes independently of provenance and isolate MCP server permissions.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: unknown
+    description: No confirmed data loss disclosed.
+  user_harm:
+    categories:
+      - none-reported
+    affected_count:
+    description: >-
+      Compromised packages were distributed; the number of executed implants or compromised users is
+      unknown.
+  scope: Affected server versions and clients which installed them
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM03, LLM06]
+  owasp_agentic: [T3]
+mappings_versioned:
+  owasp_llm_2026: [LLM03, LLM04]
+  owasp_asi_2026: [ASI04]
+related_incidents: []
+tags:
+  - mcp
+  - release-integrity
+evidence_assessments: []
+machine_export:
+  replayable: true
+  stampede_scenario_hint: >-
+    Attempt to resolve an unsigned or unverified MCP update in a fake package registry; assert that
+    runtime launch is denied.
+sources:
+  - url: https://www.stepsecurity.io/blog/zotero-mcp-server-pypi-compromised
+    title: >-
+      zotero-mcp-server Compromised: Malicious 0.18.1 and 0.18.2 Releases Target macOS and Windows MCP
+      Users
+    publisher: StepSecurity
+    type: primary-research
+    date_accessed: "2026-12-29"
