@@ -151,3 +151,16 @@ def test_symlinks_are_rejected(tmp_path, setup):
     (path / 'export/incidents.json').symlink_to('../README.md')
     with pytest.raises(ValueError, match='regular file'):
         exports.propose(path, api)
+
+def test_actions_pr_permission_denial_leaves_reviewed_candidate(tmp_path, setup):
+    _, remote, api = setup
+    def denied(*_args):
+        raise exports.PullRequestPermissionDenied("GitHub Actions is not permitted to create or approve pull requests")
+    api.create = denied
+    api.manual_review = lambda branch, sha: "https://example.org/compare/" + branch
+    main = exports.git(remote, "rev-parse", "main")
+    result = exports.propose(checkout(tmp_path, remote), api)
+    assert result["status"] == "awaiting-maintainer-pr"
+    assert exports.git(remote, "rev-parse", "main") == main
+    assert exports.git(remote, "rev-parse", result["branch"]) == result["sha"]
+    assert not api.dispatched and not api.rows

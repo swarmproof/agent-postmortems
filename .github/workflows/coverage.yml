@@ -26,11 +26,15 @@ jobs:
 
       - name: Compute coverage gaps
         run: |
-          uv run scripts/coverage_gaps.py --markdown --limit 60 > gaps.md
-          uv run scripts/coverage_gaps.py --json gaps.json --limit 60
+          uv run scripts/coverage_gaps.py --markdown --limit 1000 > gaps.md
+          uv run scripts/coverage_gaps.py --json gaps.json --limit 1000
           echo "count=$(python3 -c 'import json;print(len(json.load(open("gaps.json"))))')" >> "$GITHUB_OUTPUT"
         id: gaps
 
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: coverage-candidates
+          path: gaps.json
       - name: Open or update the coverage-gaps issue
         if: steps.gaps.outputs.count != '0'
         uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0

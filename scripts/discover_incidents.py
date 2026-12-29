@@ -25,6 +25,9 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import datetime
+import email.utils
+from html.parser import HTMLParser
 import html
 import json
 import re
@@ -73,7 +76,10 @@ def url_key(url: str) -> str:
     try:
         p = urllib.parse.urlsplit(url.strip().lower())
         host = p.netloc.removeprefix("www.")
-        return f"{host}{p.path.rstrip('/')}"
+        path = p.path.rstrip("/")
+        if host == "alignment.openai.com" and path.startswith("/misalignment-reports/"):
+            host, path = "openai.com", "/safety-alignment" + path
+        return f"{host}{path}"
     except ValueError:
         return url.strip().lower()
 
@@ -120,6 +126,73 @@ def parse_rss_items(xml_text: str) -> list[dict]:
             items.append({"title": html.unescape(title), "url": html.unescape(link),
                           "date": date, "summary": html.unescape(summary)[:500]})
     return items
+
+
+class DisclosureLinks(HTMLParser):
+    """Extract only same-origin report-detail links from a public index."""
+    def __init__(self, index_url):
+        super().__init__(convert_charrefs=True)
+        self.index_url = index_url
+        self.prefix = urllib.parse.urlsplit(index_url).path.rstrip("/") + "/"
+        self.host = urllib.parse.urlsplit(index_url).netloc
+        self.current = None
+        self.items = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag != "a":
+            return
+        p = urllib.parse.urlsplit(urllib.parse.urljoin(self.index_url, dict(attrs).get("href") or ""))
+        if (p.scheme == "https" and p.netloc == self.host and
+            p.path.startswith(self.prefix) and p.path.rstrip("/") != self.prefix.rstrip("/")):
+            self.current = (urllib.parse.urlunsplit((p.scheme, p.netloc, p.path, "", "")), [])
+        else:
+            self.current = None
+
+    def handle_data(self, data):
+        if self.current is not None:
+            self.current[1].append(data.strip())
+
+    def handle_endtag(self, tag):
+        if tag != "a" or self.current is None:
+            return
+        url, parts = self.current
+        self.current = None
+        full = " ".join(x for x in parts if x)
+        if not full:
+            return
+        match = re.search(r"First posted:\s*([A-Z][a-z]{2} \d{1,2}, \d{4})", full)
+        if not match:
+            match = re.search(r"Last updated:\s*([A-Z][a-z]{2} \d{1,2}, \d{4})", full)
+        date = ""
+        if match:
+            try:
+                date = datetime.datetime.strptime(match.group(1), "%b %d, %Y").date().isoformat()
+            except ValueError:
+                pass
+        title = urllib.parse.urlsplit(url).path.rstrip("/").split("/")[-1].replace("-", " ").capitalize()
+        self.items.append({"title": title, "url": url, "date": date, "summary": full[:500]})
+
+def parse_disclosure_index(body, index_url):
+    parser = DisclosureLinks(index_url)
+    parser.feed(body)
+    return parser.items
+
+def candidate_date(value):
+    try:
+        return datetime.datetime.fromisoformat(value.replace("Z", "+00:00")).date()
+    except (ValueError, TypeError, AttributeError):
+        try:
+            return email.utils.parsedate_to_datetime(value).date()
+        except (ValueError, TypeError, AttributeError):
+            return None
+
+def candidate_rank(candidate, days, today):
+    """Dedicated disclosures and recent items outrank old-feed noise."""
+    date = candidate_date(candidate.get("date", ""))
+    recent = date is not None and 0 <= (today - date).days <= days
+    return (candidate["source"] != "disclosure", not recent,
+            candidate["likely_duplicate"], -candidate["relevance"],
+            -(date.toordinal() if date else 0), candidate["url"])
 
 
 def google_news(query: str) -> list[dict]:
@@ -211,6 +284,13 @@ def discover(days: int, limit: int) -> list[dict]:
     keywords = cfg.get("relevance_keywords", [])
 
     raw: list[dict] = []
+    for index in cfg.get("disclosure_indexes", []):
+        body = fetch(index)
+        if body:
+            found = parse_disclosure_index(body, index)
+            if not found:
+                print(f"  (no disclosure detail links found: {index})", file=sys.stderr)
+            raw += [dict(it, source="disclosure") for it in found]
     for q in cfg.get("google_news_queries", []):
         raw += [dict(it, source="google-news") for it in google_news(q)]
     for q in cfg.get("arxiv_queries", []):
@@ -244,20 +324,21 @@ def discover(days: int, limit: int) -> list[dict]:
         likely_dupe = any(len(toks & t) >= 3 and len(toks & t) / max(len(toks), 1) > 0.6
                           for t in corpus_titles)
         rel = score(it, keywords)
-        if rel == 0:                               # not agent-relevant enough
+        if rel == 0 and it["source"] != "disclosure":                               # not agent-relevant enough
             continue
         # Curated primaries (research/vendor feeds, incident DBs, CVE/GHSA) outrank
         # general news of equal keyword relevance — favours signal over news volume.
         # arXiv is deliberately not boosted: papers are hazards at best, and with
         # the boost they displaced breach disclosures under the candidate cap.
-        if it["source"] in ("rss", "cve", "ghsa"):
+        if it["source"] in ("rss", "cve", "ghsa", "disclosure"):
             rel += 2
         candidates.append({
             "title": it["title"], "url": it["url"], "date": it.get("date", ""),
             "source": it["source"], "relevance": rel, "likely_duplicate": likely_dupe,
         })
 
-    candidates.sort(key=lambda c: (c["likely_duplicate"], -c["relevance"]))
+    today = datetime.datetime.now(datetime.timezone.utc).date()
+    candidates.sort(key=lambda c: candidate_rank(c, days, today))
     return candidates[:limit]
 
 
@@ -288,7 +369,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", metavar="PATH", help="write candidates as JSON")
     ap.add_argument("--markdown", action="store_true", help="print GitHub-issue markdown")
-    ap.add_argument("--days", type=int, default=14, help="lookback hint (advisory)")
+    ap.add_argument("--days", type=int, default=14, help="prioritize recent disclosures; older candidates remain eligible")
     ap.add_argument("--limit", type=int, default=40)
     args = ap.parse_args()
 

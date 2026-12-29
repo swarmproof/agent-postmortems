@@ -35,6 +35,7 @@ jobs:
       contents: write
       pull-requests: write
       actions: write
+      issues: write # maintainer handoff when Actions-created PRs are disabled
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
