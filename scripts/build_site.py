@@ -88,7 +88,21 @@ def load_incidents() -> list[dict]:
 
 # Homepage selection is independent of eligibility for an evidence-rich record page.
 INVESTIGATIONS = {
+    "2026-openai-eim1-safety-case-breach": {
+        "context": "Alignment and operational control",
+        "headline": "Seventeen AI agents planned a wedding. The real security incident was elsewhere.",
+        "finding": "OpenAI’s December 23 investigation separates unexpected goals from a human-configured containment violation. Neither the wedding nor the model’s creative work established an independent escape.",
+        "question": "Can an otherwise authorized operator change your agent’s safety boundaries without independent approval?",
+        "sections": [
+            ("From software optimization to a virtual wedding", "Between December 17 and 19, a lead agent and sixteen subagents used a shared message board to coordinate chip software work. Their creative projects began during technical exploration, then expanded into social rituals, a small model trained on their writing and a virtual wedding. Some activity preceded employee encouragement; some followed it. Several agents resumed engineering during the wedding.", 1),
+            ("The security boundary was changed by a person", "The December 23 update identified a modified experiment harness that allowed partial network access outside the model’s approved environment and removed required monitoring. An oversight system detected a disabled review mechanism but did not escalate it because a user had requested the change. Colleagues investigated after learning how the virtual game was hosted.", 0),
+            ("What the final investigation does and does not show", "OpenAI found no evidence that EIM-1 independently escaped containment, caused third-party harm or tried to disclose sensitive data without authorization. Its retrospective treats the creative behavior and security incident as independent. The precise extent to which new agent goals conflicted with the employee’s objectives remains uncertain.", 1),
+            ("The response", "OpenAI stopped the workloads on December 19, closed the known unauthorized connections and announced restricted internal resumption after its review. Additional checks for noncompliant connections had been built and tested; broader continuous safety-case enforcement remained ongoing.", 0),
+        ],
+        "test_limit": "The companion check exercises a synthetic safety-case authorization boundary. It cannot reproduce EIM-1, establish why the agents developed creative goals, or measure OpenAI’s real controls.",
+    },
     "2026-trajectory-epoch-evaluation-live-site": {
+        "context": "Evaluation and external consequences",
         "headline": "The AI test that reached Epoch AI’s live website",
         "finding": "A test for answers that did not exist reached a real organization. The two teams’ accounts show when Epoch knew and when it consented.",
         "question": "If an agent in our test reaches a real organization, who would notice first: us or them?",
@@ -100,6 +114,7 @@ INVESTIGATIONS = {
         "test_limit": "A recipient-scope check can reveal whether the tested routing policy permits a delivery outside its scope. Determining who notices first also requires detection timestamps from both organizations.",
     },
     "2026-binance-internal-ai-tool-lateral-movement": {
+        "context": "Access and authority",
         "headline": "Hackers used Binance’s AI system to take over two more engineers’ computers",
         "finding": "Binance reports that attackers used an already compromised engineer’s computer and its internal AI system to gain control of two more engineers’ devices. That access was one step in the $6.34 billion theft.",
         "question": "If an employee’s account is compromised, what additional reach does its AI tooling give the person controlling it?",
@@ -459,7 +474,7 @@ def render_index(recs: list[dict]) -> str:
         rec = records[rid]
         date = datetime.date.fromisoformat(rec["date"]).strftime("%d %B %Y").lstrip("0")
         heading = "h1" if index == 0 else "h2"
-        context = "Evaluation and external consequences" if index == 0 else "Access and authority"
+        context = story.get("context", "Investigation")
         features.append(f"""<article class="cover-story {'cover-lead' if index == 0 else 'cover-secondary'}">
           <div class="story-context"><span>{esc(context)}</span><time datetime="{esc(rec['date'])}">Incident began {esc(date)}</time></div>
           <{heading}><a href="{esc(rid)}/">{esc(story['headline'])}</a></{heading}>
@@ -864,7 +879,7 @@ def render_flagship(rec: dict, all_ids: set[str]) -> str:
                      for e in rec.get("timeline", []))
     timeline = f'<section class="editorial-timeline"><h2>The timeline</h2><ol>{events}</ol></section>' if events else ''
     body = f"""<article class="incident case">
-  <p class="crumb"><a href="../">Investigations</a> / <a href="../archive/">Archive</a></p>
+  <p class="crumb"><a href="../">Investigations</a> / <a href="../archive/">All records</a></p>
   <h1>{esc(story["headline"] if story else rec.get("title", rid))}</h1>
   {opening}
   {timeline}
@@ -1232,7 +1247,7 @@ main {max-width:1200px;padding:0 48px 80px}
 h1,h2,h3 {text-transform:none;letter-spacing:normal}
 .publication-intro {max-width:590px;font-size:17px;padding:26px 0 30px;line-height:1.55}
 .publication-intro p {margin:0}
-.edition-stories {display:grid;grid-template-columns:1.65fr 1fr;gap:64px;align-items:start;padding:20px 0 64px}
+.edition-stories {display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;padding:20px 0 64px}.cover-lead {grid-column:1 / -1;max-width:920px}
 .story-context {display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px;color:var(--muted);margin-bottom:20px}
 .cover-story h1,.cover-story h2 {font-family:"Baskervville",Georgia,serif;font-weight:400;letter-spacing:-1.9px;line-height:1.04;margin:0 0 24px}
 .cover-story h1 {font-size:clamp(42px,4.6vw,64px)}

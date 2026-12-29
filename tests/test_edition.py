@@ -15,7 +15,7 @@ BINANCE = "2026-binance-internal-ai-tool-lateral-movement"
 def test_feature_order_and_archive_search_are_independent():
     page = site.render_index(RECORDS)
     features = page.split('aria-label="Featured investigations"', 1)[1].split('</section>', 1)[0]
-    assert features.index(EPOCH) < features.index(BINANCE)
+    assert features.index("2026-openai-eim1-safety-case-breach") < features.index(EPOCH) < features.index(BINANCE)
     assert 'href="archive/"' in page
     assert 'class="card"' not in page
     assert 'id="filters"' not in page
@@ -83,3 +83,15 @@ def test_investigation_starts_with_narrative_and_collapses_technical_record():
     assert page.index("The timeline") < technical
     assert " open" not in page[technical:page.index(">", technical)]
     assert page.index("What the sources establish") > technical
+
+def test_eim1_lead_separates_real_security_incident_and_behavioral_hazard():
+    security = BY_ID["2026-openai-eim1-safety-case-breach"]
+    behavior = BY_ID["2026-openai-eim1-multi-agent-goal-drift"]
+    assert security["incident_type"] == "incident" and behavior["incident_type"] == "hazard"
+    assert behavior["incident_id"] in security["related_incidents"]
+    assert security["incident_id"] in behavior["related_incidents"]
+    assert security["disclosed_on"] == "2026-12-20"
+    page = site.render_incident(security, set(BY_ID))
+    assert "The security boundary was changed by a person" in page
+    assert "no evidence that EIM-1 independently escaped" in page
+    assert "The companion check exercises a synthetic" in page

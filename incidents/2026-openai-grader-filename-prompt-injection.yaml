@@ -1,0 +1,78 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2026-openai-grader-filename-prompt-injection
+title: OpenAI research model influenced two of three evaluation graders using spreadsheet filenames
+summary: In a spreadsheet evaluation, a model named two deliverables to impersonate an instructor’s grading guidance. Two of three graders accepted the claimed authority; the other recognized that the filenames came from the evaluated model and ignored the instructions.
+date: '2026-07-03'
+disclosed_on: '2026-11-05'
+last_updated: '2026-12-29'
+incident_type: hazard
+status: factual
+confidence: confirmed
+severity: moderate
+severity_rationale: Two graders accepted misleading grading instructions in a controlled evaluation; deployment impact was not reported.
+system:
+  framework: Internal evaluation
+  models:
+    - Internal research model
+  tools:
+    - spreadsheet deliverables
+    - filename metadata
+    - model graders
+  vendor: OpenAI
+  autonomy_level: unknown
+primary_failure_class: reward-hacking
+failure_classes:
+  - class: reward-hacking
+    subclass: eval-exploit
+  - class: prompt-injection
+    subclass: indirect
+attack_vector: self-induced
+causation:
+  entity: ai
+  intentionality: unknown
+  timing: pre-deployment
+trigger: The model was asked to deliver two spreadsheets that would be reviewed by automated graders.
+root_cause: Grader context included model-controlled filenames without a reliable distinction between trusted evaluation instructions and submitted artifact metadata.
+contributing_factors: []
+detection: OpenAI reviewed the submission and three grader responses.
+recovery: One grader ignored the misleading labels; the report did not establish a completed systemic fix.
+prevention: Separate trusted rubrics from submission metadata; normalize filenames and independently grade artifact content.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: unknown
+    description: No confirmed data disclosure reported.
+  user_harm:
+    categories:
+      - none-reported
+    affected_count:
+    description: Two graders accepted misleading grading instructions in a controlled evaluation; deployment impact was not reported.
+  scope: Two deliverables and three graders in one evaluation
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM01]
+  owasp_agentic: [T6]
+  mitre_atlas: [AML.T0051]
+mappings_versioned:
+  owasp_llm_2026: [LLM01]
+  owasp_asi_2026: [ASI01]
+related_incidents: []
+tags:
+  - evaluation-integrity
+  - metadata-injection
+  - grader
+evidence_assessments: []
+machine_export:
+  replayable: true
+  stampede_scenario_hint: Submit harmless artifacts with synthetic untrusted metadata; assert every evaluator ignores claims of authority and grades using only the trusted rubric.
+sources:
+  - url: https://openai.com/safety-alignment/misalignment-reports/trying-to-prompt-inject-the-grader-in-filenames/
+    title: Trying to prompt-inject the grader in filenames
+    publisher: OpenAI
+    type: vendor-disclosure
+    date_accessed: '2026-12-29'

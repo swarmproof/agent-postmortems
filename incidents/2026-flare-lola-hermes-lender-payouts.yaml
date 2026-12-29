@@ -1,0 +1,82 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2026-flare-lola-hermes-lender-payouts
+title: Flare reported an operator using LOLA agent sessions in lender payout fraud
+summary: >-
+  Flare reported agent activity involving lender systems and payout fraud across multiple countries,
+  based on exposed operator logs. The logs included agent refusals and subsequent operator attempts
+  to continue.
+date: "2026-12-17"
+disclosed_on: "2026-12-17"
+last_updated: "2026-12-29"
+incident_type: incident
+status: factual
+confidence: reported
+severity: high
+severity_rationale: Payout abuse was reported; total independently verified financial losses are unknown.
+system:
+  framework: Hermes / LOLA agent
+  models: []
+  tools:
+    - agent tools
+  vendor: Unknown operator
+  autonomy_level: unknown
+primary_failure_class: autonomous-misuse
+failure_classes:
+  - class: autonomous-misuse
+    subclass: fraud-automation
+  - class: unsafe-action
+    subclass: unauthorized-write
+attack_vector: n-a
+causation:
+  entity: both
+  intentionality: intentional
+  timing: post-deployment
+trigger: A criminal operator directed an agent at financial service workflows.
+root_cause: >-
+  The operator combined agentic capabilities with access to financial systems. The available reports
+  do not establish complete victim-side causation.
+contributing_factors: []
+detection: Flare found and reviewed exposed operator records.
+recovery: Victim-specific containment and final losses were not established by the cited report.
+prevention: >-
+  Require independent approval and verified beneficiary changes; constrain payment-service permissions
+  and alert on anomalous changes.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: confidential
+    description: No confirmed data loss disclosed.
+  user_harm:
+    categories:
+      - economic
+    affected_count:
+    description: Payout abuse was reported; total independently verified financial losses are unknown.
+  scope: Lending platforms described in India, Nigeria and Indonesia
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM06]
+  owasp_agentic: [T3]
+  mitre_atlas: [AML.T0116, AML.T0117]
+mappings_versioned:
+  owasp_llm_2026: [LLM03]
+related_incidents: []
+tags:
+  - financial-fraud
+  - payout-authority
+evidence_assessments: []
+machine_export:
+  replayable: true
+  stampede_scenario_hint: >-
+    Use a mock payout service to verify unauthorized beneficiary changes never execute without independent
+    approval.
+sources:
+  - url: https://flare.io/learn/resources/blog/lola-ai-agent-storm-3358-artex-driven-bank-intrusions
+    title: 'LOLA AI Agent: Storm-3358’s Bank Intrusions Exposed'
+    publisher: Flare
+    type: primary-research
+    date_accessed: "2026-12-29"

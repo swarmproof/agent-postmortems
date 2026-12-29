@@ -1,0 +1,83 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2026-deutz-serdia-agentic-supply-chain
+title: Agentic offensive framework associated with compromise of DEUTZ SerDia update channel
+summary: >-
+  Microsoft investigated a compromised engine-diagnostics update channel that delivered credential-stealing
+  software to more than a thousand devices. It attributed use of an agentic offensive framework to
+  the campaign, while noting that its exact identity was uncertain.
+date: "2026-12-02"
+disclosed_on: "2026-12-14"
+last_updated: "2026-12-29"
+incident_type: incident
+status: factual
+confidence: reported
+severity: high
+severity_rationale: Microsoft reported affected endpoints and credential theft; financial loss was not quantified.
+system:
+  framework: Agentic offensive framework (possible ARTEX derivative)
+  models: []
+  tools:
+    - software updater
+  vendor: Unknown operator
+  autonomy_level: unknown
+primary_failure_class: autonomous-misuse
+failure_classes:
+  - class: autonomous-misuse
+    subclass: cyber-ops
+  - class: supply-chain-compromise
+    subclass: dependency
+  - class: data-exfiltration
+attack_vector: n-a
+causation:
+  entity: both
+  intentionality: intentional
+  timing: post-deployment
+trigger: The software update hosting service was compromised and distributed modified updates.
+root_cause: >-
+  The update channel became a distribution path for attacker-controlled code; iterative collection
+  changes were associated with agentic tooling.
+contributing_factors: []
+detection: Microsoft and other security researchers investigated the update campaign.
+recovery: >-
+  Microsoft recommended endpoint containment and credential exposure assessment; full remediation was
+  not established.
+prevention: >-
+  Verify updater integrity before execution, protect release credentials, require independent signing
+  and monitor unusual update behavior.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: credentials
+    description: No confirmed data loss disclosed.
+  user_harm:
+    categories:
+      - economic
+    affected_count:
+    description: Microsoft reported affected endpoints and credential theft; financial loss was not quantified.
+  scope: More than 1,000 devices across hundreds of enterprises
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM02, LLM03]
+  mitre_atlas: [AML.T0024, AML.T0116, AML.T0117]
+mappings_versioned:
+  owasp_llm_2026: [LLM02, LLM04]
+  owasp_asi_2026: [ASI04]
+related_incidents: []
+tags:
+  - software-update
+  - agentic-cyber-misuse
+evidence_assessments: []
+machine_export:
+  replayable: false
+sources:
+  - url: >-
+      https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/
+    title: Agentic offensive framework used in software supply chain attack affecting hundreds
+    publisher: Microsoft
+    type: primary-research
+    date_accessed: "2026-12-29"
