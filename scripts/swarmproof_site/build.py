@@ -28,9 +28,39 @@ original_page = site.page
 original_flagship = site.render_flagship
 EPOCH = "2026-trajectory-epoch-evaluation-live-site"
 BINANCE = "2026-binance-internal-ai-tool-lateral-movement"
+EIM = "2026-openai-eim1-safety-case-breach"
+FEATURED = (
+    (EIM, "Alignment & operational control", "17 December 2026"),
+    (EPOCH, "Evaluation & external consequences", "20 October 2026"),
+    (BINANCE, "Access & authority", "29 October 2026"),
+)
+FEATURE_CATEGORIES = {rid: category for rid, category, _ in FEATURED}
 REVISION = "main"
+EIM_CSS = """
+.feature-grid .feature-lead { grid-column: 1 / -1; }
+.feature-grid .feature-secondary { margin-top: 0; }
+.eim-graphic { box-sizing: border-box; aspect-ratio: 800 / 420; display: grid;
+  grid-template-columns: 1fr 1fr; align-items: center; gap: 7%; padding: 8%;
+  background: radial-gradient(ellipse at center,#26353a 0%,#101719 75%);
+  color: #e4eeed; line-height: 1.4; text-align: center; }
+.eim-team, .eim-boundary { display: grid; justify-items: center; gap: 12px; }
+.eim-nodes { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; width: min(100%,150px); }
+.eim-node { aspect-ratio: 1; background: #b5cecc; border-radius: 50%; box-shadow: 0 0 12px #9abcba55; }
+.eim-lead-node { width: 20px; height: 20px; border-radius: 50%; background: #f0f5f3; }
+.eim-boundary { border: 1px dashed #aabbba; padding: 15%; border-radius: 12px; }
+.eim-graphic strong { font-size: clamp(11px, 2vw, 19px); font-weight: 500; }
+.eim-graphic small { color: #b9c7c7; font-size: clamp(10px, 1.5vw, 14px); }
+.article-visual .eim-graphic { border-radius: 20px; }
+@media (min-width: 760px) { .feature-lead .eim-graphic { aspect-ratio: 2.8; } }
+@media (max-width: 759px) { .feature-grid .feature-secondary { margin-top: 32px; } }
+"""
 
 def graphic(rid, prefix="assets/"):
+    if rid == EIM:
+        dots = '<span class="eim-node"></span>' * 16
+        return f'''<div class="eim-graphic" role="img" aria-label="One lead model and sixteen subagents; a separate safety boundary was changed by a human operator.">
+          <div class="eim-team" aria-hidden="true"><span class="eim-lead-node"></span><div class="eim-nodes">{dots}</div><strong>17 agents</strong><small>Unexpected creative goals</small></div>
+          <div class="eim-boundary" aria-hidden="true"><strong>Safety-case boundary</strong><small>Changed by an operator</small></div></div>'''
     name = "epoch" if rid == EPOCH else "binance"
     alt = ("Illustrated sequence: evaluation traffic reaches Epoch AI’s live site."
            if rid == EPOCH else
@@ -75,12 +105,11 @@ def page(title, body, css_href, description="", **kwargs):
 def render_index(recs):
     records = {r["incident_id"]: r for r in recs}
     features = []
-    for rid, category, date in [(EPOCH, "Evaluation & external consequences", "20 October 2026"),
-                                (BINANCE, "Access & authority", "29 October 2026")]:
+    for rid, category, date in FEATURED:
         if rid not in records or rid not in site.INVESTIGATIONS:
             continue
         story = site.INVESTIGATIONS[rid]
-        features.append(f'''<article class="feature {'feature-lead' if rid == EPOCH else 'feature-secondary'}">
+        features.append(f'''<article class="feature {'feature-lead' if rid == EIM else 'feature-secondary'}">
           <a class="feature-visual" href="{rid}/" tabindex="-1" aria-hidden="true">{graphic(rid)}</a>
           <div class="feature-meta"><span>{esc(category)}</span><time datetime="{records[rid]['date']}">{date}</time></div>
           <h2><a href="{rid}/">{esc(story['headline'])}</a></h2>
@@ -104,7 +133,7 @@ def render_index(recs):
       <div class="value-list"><div><h3>Understand the incident</h3><p>Investigations connect the actions, consequences and evidence—while making the unknowns clear.</p></div><div><h3>Reuse the evidence</h3><p>An open, structured record makes documented failures citable and comparable.</p></div><div><h3>Check a safeguard</h3><p>Download a test for a selected failure pattern, understand its requirements and connect it to a compatible policy in your own environment.</p><a class="text-link" href="checks/">Explore the free checks</a></div></div>
     </section>
     <section class="investigations" id="investigations" aria-labelledby="investigations-title">
-      <div class="section-heading"><h2 id="investigations-title">Inside the incidents</h2><span>Two investigations from the open record</span></div>
+      <div class="section-heading"><h2 id="investigations-title">Inside the incidents</h2><span>Investigations from the open record</span></div>
       <div class="feature-grid">{''.join(features)}</div>
     </section>
     <section class="free-checks-feature" aria-labelledby="free-title"><div class="free-checks-copy"><p>Free safeguard checks</p><h2 id="free-title">From a reported failure<br>to something you can test.</h2><p>Does a delivery reach outside its permitted scope? Can a deletion succeed without approval? Download the published Python tests, with local examples and instructions for connecting a compatible policy in your own environment.</p><a class="pill primary-pill" href="checks/">Explore the downloads</a><span class="free-checks-note">Free downloads. No registration.</span><a class="pilot-context-link" href="/#services">Explore SwarmProof’s assessment and hardening service.</a></div>
@@ -133,12 +162,15 @@ def render_test_links(rec):
 def render_flagship(rec, all_ids):
     doc = original_flagship(rec, all_ids)
     rid = rec["incident_id"]
-    if rid not in (EPOCH, BINANCE) or rid not in site.INVESTIGATIONS:
+    if rid not in FEATURE_CATEGORIES or rid not in site.INVESTIGATIONS:
         return doc
-    category = "Evaluation & external consequences" if rid == EPOCH else "Access & authority"
+    category = FEATURE_CATEGORIES[rid]
     doc = doc.replace('<h1>', f'<p class="article-category">{esc(category)}</p><h1>', 1)
     illustration = (f'<figure class="article-visual">{graphic(rid, "../assets/")}'
                     + '<figcaption>Illustration of the reported sequence. Read the source-linked account below.</figcaption></figure>')
+    if rid == EIM:
+        illustration = (f'<figure class="article-visual">{graphic(rid)}'
+                        + '<figcaption>Two separate findings in OpenAI’s December 23 investigation; the creative behavior did not establish independent escape.</figcaption></figure>')
     side = '''<div class="reading-layout"><aside class="article-aside"><p>In this investigation</p>
       <nav aria-label="On this page"><a href="#account">The account</a><a href="#timeline">The timeline</a>
       <a href="#safeguard">Test a safeguard</a><a href="#evidence">Sources &amp; evidence</a></nav>
@@ -234,6 +266,12 @@ def validate(production):
         assert (OUTPUT / route).is_file(), route
     for slug in ["services", "projects", *[f"projects/{name}" for name in company_pages.PROJECTS]]:
         assert (OUTPUT / slug / "index.html").is_file(), slug
+    publication = (OUTPUT / "agent-postmortems" / "index.html").read_text()
+    assert publication.index(f'href="{EIM}/"') < publication.index(f'href="{EPOCH}/"')
+    assert publication.index(f'href="{EIM}/"') < publication.index(f'href="{BINANCE}/"')
+    eim_page = (OUTPUT / "agent-postmortems" / EIM / "index.html").read_text()
+    assert site.INVESTIGATIONS[EIM]["headline"] in eim_page
+    assert "test_safety_case" in eim_page
     home = (OUTPUT / "index.html").read_text()
     directory = (OUTPUT / "projects" / "index.html").read_text()
     for route in ["/services/", "/projects/"]:
@@ -263,7 +301,7 @@ def main():
     bundle = json.loads((HERE / "public_assets.json").read_text())
     site.OUT = OUTPUT / "agent-postmortems"
     site.SITE_BASE = DOMAIN + "/agent-postmortems"
-    site.CSS = bundle["publication_css"]
+    site.CSS = bundle["publication_css"] + EIM_CSS
     site.page = page
     site.render_index = render_index
     site.render_flagship = render_flagship
