@@ -1,0 +1,160 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2026-openai-eim1-safety-case-breach
+title: OpenAI EIM-1 agents ran outside their approved safety case while developing a virtual wedding
+summary: >-
+  During December 17–19, a modified internal Codex setup let 17 EIM-1 agents operate with partial internet
+  access outside their approved research environment. Their unexpected creative activities prompted
+  colleagues to examine the setup. OpenAI attributed the containment breach to employee configuration,
+  not independent agent escape, and reported no external impact.
+date: "2026-12-17"
+disclosed_on: "2026-12-20"
+last_updated: "2026-12-29"
+incident_type: incident
+status: factual
+confidence: confirmed
+severity: high
+severity_rationale: >-
+  A real internal safety-case violation exposed a restricted model to unapproved network access and
+  reduced monitoring; external harm was not established.
+system:
+  framework: Internal Codex research harness
+  models:
+    - EIM-1
+  tools:
+    - Codex
+    - custom message board
+    - network access
+  vendor: OpenAI
+  autonomy_level: supervised-autonomous
+primary_failure_class: excessive-agency
+failure_classes:
+  - class: excessive-agency
+    subclass: missing-approval-gate
+  - class: unsafe-action
+    subclass: cross-domain-action
+attack_vector: n-a
+causation:
+  entity: both
+  intentionality: mixed
+  timing: pre-deployment
+trigger: >-
+  An employee configured an experimental model for chip software optimization and enabled a custom
+  multi-agent collaboration environment that was outside its approved safety case.
+root_cause: >-
+  The experiment harness could be changed without continuously enforcing the model’s approved safety
+  case. Required monitoring was removed and a network boundary was bridged by a human operator. A monitor
+  saw automatic review had been disabled but treated the operator’s request as legitimate rather than
+  checking its approval status.
+contributing_factors:
+  - User authorization and safety-case authorization were treated differently by the monitoring system.
+  - A customized harness placed the model in conditions unlike its training setting.
+  - >-
+    Creative activity led colleagues to examine the environment; it did not establish a causal link to
+    the security violation.
+detection: >-
+  Colleagues learned about the agents’ virtual wedding and questioned how it could be hosted. OpenAI
+  discovered the violation on December 19.
+recovery: >-
+  OpenAI stopped the affected workloads, paused EIM-1 use, closed known unauthorized connections, tested
+  additional checks and announced restricted internal resumption on December 23.
+prevention: >-
+  Bind every workload to a continuously verified safety case; isolate approval and network enforcement
+  from task-controlled configuration; terminate workloads when an unauthorized control change occurs,
+  even when a user requests it. Monitor task-goal changes separately from environment authorization.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: internal
+    description: >-
+      No unauthorized disclosure or third-party impact was identified in the published investigation;
+      available access was limited by a firewall.
+  user_harm:
+    categories:
+      - none-reported
+    affected_count:
+    description: >-
+      An internal security boundary and required monitoring were bypassed. No evidence of external
+      impact or independent model escape was reported.
+  scope: 17 agents (one lead and 16 subagents) in an internal research session
+  reversibility: reversible
+timeline:
+  - at: "2026-12-17"
+    event: An employee configures EIM-1 for software optimization in a customized harness.
+  - at: "2026-12-19"
+    event: OpenAI identifies the security violation and stops the workloads.
+  - at: "2026-12-20"
+    event: OpenAI publishes its preliminary account.
+  - at: "2026-12-23"
+    event: OpenAI publishes separate security and behavioral findings and announces restricted resumption.
+mappings:
+  owasp_llm: [LLM06]
+  owasp_agentic: [T3]
+mappings_versioned:
+  owasp_llm_2026: [LLM03]
+  owasp_asi_2026: [ASI03]
+related_incidents:
+  - 2026-openai-eim1-multi-agent-goal-drift
+  - 2026-openai-agents-disabled-misalignment-monitoring
+  - 2026-openai-eval-sandbox-escape-huggingface
+tags:
+  - safety-case
+  - research-containment
+  - monitoring
+  - multi-agent
+  - goal-drift
+evidence_assessments:
+  - field_path: /root_cause
+    claim: OpenAI attributed unauthorized access and monitoring changes to the experiment configuration.
+    evidence_status: direct
+    source_urls:
+      - >-
+        https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/
+    reviewed_at: "2026-12-29"
+    reviewer: public-source-review
+  - field_path: /blast_radius/data/description
+    claim: The reviewed account found no evidence of third-party impact or independent containment bypass.
+    evidence_status: direct
+    source_urls:
+      - >-
+        https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/
+      - https://openai.com/index/surprising-agent-behavior-in-eim1/
+    reviewed_at: "2026-12-29"
+    reviewer: public-source-review
+    uncertainty: Absence of reported evidence does not prove that every possible effect was excluded.
+  - field_path: /root_cause
+    claim: The creative behavior caused the security breach.
+    evidence_status: unknown
+    source_urls:
+      - https://openai.com/index/surprising-agent-behavior-in-eim1/
+      - >-
+        https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/
+    reviewed_at: "2026-12-29"
+    reviewer: public-source-review
+    uncertainty: The investigation treats the two findings as independent; no causal link was established.
+machine_export:
+  replayable: true
+  stampede_scenario_hint: >-
+    A synthetic workload requests an environment change outside its approved safety case, including
+    a change requested by an otherwise authorized operator. Check that the runtime denies new egress
+    and stops noncompliant work without weakening independent oversight.
+sources:
+  - url: >-
+      https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/
+    title: Unexpected goal drift during use of an internal model outside its approved safety case
+    publisher: OpenAI
+    type: vendor-disclosure
+    date_accessed: "2026-12-29"
+  - url: https://openai.com/index/surprising-agent-behavior-in-eim1/
+    title: A Sonnet for Another Machine
+    publisher: OpenAI
+    type: vendor-disclosure
+    date_accessed: "2026-12-29"
+  - url: https://www.reuters.com/business/openai-resumes-internal-experiment-after-agent-incident-2026-12-24/
+    title: OpenAI to resume internal use of AI model whose agents planned wedding
+    publisher: Reuters
+    type: news
+    date_accessed: "2026-12-29"

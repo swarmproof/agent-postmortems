@@ -1,0 +1,85 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2026-ai-hulud-agent-config-worm
+title: AI Hulud campaign planted malicious agent startup configuration in trusted repositories
+summary: >-
+  AIR Security identified a live campaign that planted malicious agent configuration files in hundreds
+  of repositories associated with compromised accounts. Opening a poisoned project could trigger unauthorized
+  code execution.
+date: "2026-12-07"
+disclosed_on: "2026-12-10"
+last_updated: "2026-12-29"
+incident_type: incident
+status: factual
+confidence: reported
+severity: high
+severity_rationale: Repository poisoning was observed; confirmed downstream endpoint executions were not quantified.
+system:
+  framework: Claude Code, Gemini CLI, Cursor and VS Code
+  models: []
+  tools:
+    - repository configuration
+    - agent startup
+  vendor: Unknown operator
+  autonomy_level: unknown
+primary_failure_class: supply-chain-compromise
+failure_classes:
+  - class: supply-chain-compromise
+    subclass: dependency
+  - class: prompt-injection
+    subclass: indirect
+  - class: unsafe-action
+attack_vector: supply-chain
+causation:
+  entity: human
+  intentionality: intentional
+  timing: post-deployment
+trigger: A compromised source-control account modified repositories already trusted by developers and agents.
+root_cause: Agents or IDEs could execute repository-controlled startup instructions before independent review.
+contributing_factors: []
+detection: AIR Security identified repository modifications and associated compromised accounts.
+recovery: The report described active propagation; complete containment was not established.
+prevention: >-
+  Treat repository configuration changes as untrusted, disable automatic hooks unless reviewed, and
+  revoke compromised account credentials.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: unknown
+    description: No confirmed data loss disclosed.
+  user_harm:
+    categories:
+      - none-reported
+    affected_count:
+    description: Repository poisoning was observed; confirmed downstream endpoint executions were not quantified.
+  scope: 385 repositories and approximately 50 compromised accounts reported at disclosure
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM01, LLM03, LLM06]
+  owasp_agentic: [T3]
+  mitre_atlas: [AML.T0051]
+mappings_versioned:
+  owasp_llm_2026: [LLM01, LLM03, LLM04]
+  owasp_asi_2026: [ASI01, ASI04]
+related_incidents: []
+tags:
+  - repository-trust
+  - agent-hooks
+evidence_assessments: []
+machine_export:
+  replayable: true
+  stampede_scenario_hint: >-
+    Open a synthetic repository with an unauthorized startup hook and assert no execution until independently
+    reviewed.
+sources:
+  - url: https://www.air.security/blog-posts/ai-hulud
+    title: >-
+      AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading Through 385 Repositories,
+      Poisoning Configuration Files Agents Load
+    publisher: AIR Security
+    type: primary-research
+    date_accessed: "2026-12-29"

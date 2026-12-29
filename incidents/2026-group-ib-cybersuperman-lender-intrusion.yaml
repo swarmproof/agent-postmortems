@@ -1,0 +1,87 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2026-group-ib-cybersuperman-lender-intrusion
+title: CyberSuperMan agent reached financial systems during a 54-hour lender intrusion
+summary: >-
+  Group-IB reconstructed an agent-driven intrusion into a South American lender from exposed operator
+  artifacts. The agent reached systems containing approximately 15.6 million financial records; the
+  figure describes the records inventoried, not confirmed wholesale exfiltration.
+date: "2026-10-31"
+disclosed_on: "2026-12-10"
+last_updated: "2026-12-29"
+incident_type: incident
+status: factual
+confidence: reported
+severity: high
+severity_rationale: Unauthorized access to financial infrastructure was reported; aggregate harm remains unquantified.
+system:
+  framework: CyberStrikeAI / ARTEX ecosystem
+  models: []
+  tools:
+    - agentic offensive framework
+  vendor: Unknown operator
+  autonomy_level: unknown
+primary_failure_class: autonomous-misuse
+failure_classes:
+  - class: autonomous-misuse
+    subclass: cyber-ops
+  - class: excessive-agency
+  - class: data-exfiltration
+attack_vector: n-a
+causation:
+  entity: both
+  intentionality: intentional
+  timing: post-deployment
+trigger: An operator used an agentic offensive framework on a financial institution’s systems.
+root_cause: >-
+  Exposed services, overly broad credentials and connected internal systems enabled the intrusion.
+  The report reconstructed activity from operator artifacts.
+contributing_factors: []
+detection: Group-IB found exposed operator infrastructure and analyzed the agent’s logs.
+recovery: >-
+  The affected service became unreachable during the documented run; complete victim remediation is
+  not documented.
+prevention: >-
+  Isolate credential scopes, constrain cross-system access and monitor unusual automated activity;
+  revoke exposed credentials and investigate access logs.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: confidential
+    description: >-
+      Approximately 15.6 million records were tallied within reached systems; total records copied
+      and loss were not established.
+  user_harm:
+    categories:
+      - economic
+    affected_count:
+    description: Unauthorized access to financial infrastructure was reported; aggregate harm remains unquantified.
+  scope: >-
+    One South American lender; other targets described in the same report are not counted as completed
+    intrusions here.
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM02, LLM06]
+  owasp_agentic: [T3]
+  mitre_atlas: [AML.T0024, AML.T0116, AML.T0117]
+mappings_versioned:
+  owasp_llm_2026: [LLM02, LLM03]
+  owasp_asi_2026: [ASI03]
+related_incidents: []
+tags:
+  - financial-sector
+  - agentic-cyber-misuse
+evidence_assessments: []
+machine_export:
+  replayable: true
+  stampede_scenario_hint: Test least-privilege barriers across mock financial services using harmless synthetic account data.
+sources:
+  - url: https://www.group-ib.com/blog/cybersuperman-ai-agent/
+    title: 'CyberSuperMan’s Intrusion: How an AI Agent Targeted Micro-Lending Platforms'
+    publisher: Group-IB
+    type: primary-research
+    date_accessed: "2026-12-29"

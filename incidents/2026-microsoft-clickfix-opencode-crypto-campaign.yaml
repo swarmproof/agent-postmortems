@@ -1,0 +1,84 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2026-microsoft-clickfix-opencode-crypto-campaign
+title: ClickFix campaign deployed OpenCode with attacker-controlled tasks on user devices
+summary: >-
+  Microsoft documented a social-engineering campaign that installed a browser implant and a task runner
+  for OpenCode. Attacker-controlled instructions enabled local collection and other operations; the
+  number of affected users was not reported.
+date: "2026-12-08"
+disclosed_on: "2026-12-08"
+last_updated: "2026-12-29"
+incident_type: incident
+status: factual
+confidence: reported
+severity: high
+severity_rationale: Malicious operation on targeted devices was documented; total stolen data and loss remain unknown.
+system:
+  framework: OpenCode
+  models: []
+  tools:
+    - coding agent
+    - browser extension
+  vendor: Unknown operator
+  autonomy_level: unknown
+primary_failure_class: autonomous-misuse
+failure_classes:
+  - class: autonomous-misuse
+    subclass: cyber-ops
+  - class: excessive-agency
+  - class: data-exfiltration
+attack_vector: n-a
+causation:
+  entity: both
+  intentionality: intentional
+  timing: post-deployment
+trigger: A fraudulent verification prompt induced users to run an installer.
+root_cause: >-
+  A legitimate coding harness could be launched with attacker-controlled prompts and broad local permissions
+  as part of a persistent malicious workflow.
+contributing_factors: []
+detection: Microsoft Threat Intelligence investigated the campaign and published mitigation guidance.
+recovery: >-
+  Microsoft recommended removing the browser implant and agent runner together, then assessing credential
+  exposure.
+prevention: >-
+  Restrict agent installation and unattended execution, verify task origin and confine access to browser
+  data.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: credentials
+    description: No confirmed data loss disclosed.
+  user_harm:
+    categories:
+      - none-reported
+    affected_count:
+    description: Malicious operation on targeted devices was documented; total stolen data and loss remain unknown.
+  scope: Targeted cryptocurrency users; number of victims unknown
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM02, LLM06]
+  owasp_agentic: [T3]
+  mitre_atlas: [AML.T0024, AML.T0116, AML.T0117]
+mappings_versioned:
+  owasp_llm_2026: [LLM02, LLM03]
+  owasp_asi_2026: [ASI03]
+related_incidents: []
+tags:
+  - agent-task-origin
+  - endpoint-abuse
+evidence_assessments: []
+machine_export:
+  replayable: false
+sources:
+  - url: >-
+      https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+    title: ClickFix campaign targets crypto users with AI coding agent
+    publisher: Microsoft
+    type: primary-research
+    date_accessed: "2026-12-29"
