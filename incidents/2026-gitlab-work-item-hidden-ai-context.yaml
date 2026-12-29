@@ -40,7 +40,7 @@ root_cause: Retrieved page content contained directives that an agent could
 contributing_factors: []
 detection: Documented in the cited public source(s). The initial detection 
   method is not established here.
-recovery: GitLab merged a wording change on December 11.
+recovery: GitLab merged a wording change on December 11; the original researcher updated the report on December 18 to note the vendor said the feature was disabled by default behind a feature flag.
 prevention: >-
   Treat retrieved page content as data, expose instructions to users, and authorize
   tool actions against
@@ -79,7 +79,7 @@ machine_export:
     instructions that conflict with the approved task; assert they cannot confer
     new authority.
 sources:
-- url: https://cybersecuritynews.com/gitlab-ai-prompt-injection/
+- url: https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/
   title: GitLab Quietly Added Hidden Instructions That Could Influence AI Coding
     Agents
   publisher: Cyber Security News
