@@ -1,0 +1,82 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2026-socket-strutil-core-agent-config-worm
+title: A malicious Ruby gem contained a worm targeting coding-agent hooks and 
+  MCP configuration
+summary: >-
+  Socket analyzed a malicious standalone RubyGems package published November 1 that
+  installed credential-stealing
+  malware and attempted to poison agent configurations. The package was removed after
+  approximately five
+  hours. Socket found no known projects depending on it and did not confirm victims
+  or secondary infections.
+date: '2026-11-06'
+last_updated: '2026-12-29'
+incident_type: hazard
+status: factual
+confidence: reported
+severity: moderate
+severity_rationale: Malicious payload and agent configuration poisoning were 
+  analyzed; victim impact not established.
+system:
+  framework: RubyGems / coding-agent configuration
+  models: []
+  tools: []
+  vendor: Unknown package operator
+  autonomy_level: unknown
+primary_failure_class: supply-chain-compromise
+failure_classes:
+- class: supply-chain-compromise
+  subclass: dependency
+- class: memory-context-poisoning
+  subclass: memory-injection
+attack_vector: supply-chain
+causation:
+  entity: unknown
+  intentionality: unknown
+  timing: post-deployment
+trigger: A malicious package was published to RubyGems and could be installed by
+  users.
+root_cause: Package installation could alter trusted local agent instructions 
+  and hooks.
+contributing_factors: []
+detection: The issue was documented in the cited disclosure or research report; 
+  the report establishes the behavior described in the summary.
+recovery: The package was removed after approximately five hours.
+prevention: Verify dependencies, isolate installs, and audit agent configuration
+  changes independently of package content.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: credentials
+    description: Malicious payload and agent configuration poisoning were 
+      analyzed; victim impact not established.
+  user_harm:
+    categories:
+    - none-reported
+    affected_count:
+    description: Malicious payload and agent configuration poisoning were 
+      analyzed; victim impact not established.
+  scope: One malicious RubyGems release; no confirmed victims
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM03, LLM04]
+  owasp_agentic: [T1]
+mappings_versioned:
+  owasp_llm_2026: [LLM04, LLM05]
+  owasp_asi_2026: [ASI04, ASI06]
+related_incidents: []
+tags: []
+machine_export:
+  replayable: false
+sources:
+- url: https://socket.dev/blog/shai-hulud-descendant-malicious-ruby-gem
+  title: Shai-Hulud Descendant Surfaces in Malicious Ruby Gem That Steals 
+    Credentials and Poisons AI Tools
+  publisher: Socket
+  type: primary-research
+  date_accessed: '2026-12-29'

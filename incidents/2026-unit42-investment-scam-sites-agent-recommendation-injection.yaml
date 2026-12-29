@@ -1,0 +1,89 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2026-unit42-investment-scam-sites-agent-recommendation-injection
+title: Unit 42 identified investment scam websites containing hidden directives 
+  for browsing agents
+summary: >-
+  Unit 42 documented an indirect prompt injection campaign across 26 domains. Non-visible
+  text tried to
+  influence AI agents to recommend the sites to users. The researchers established
+  the presence of the
+  campaign; they did not report a confirmed user financial loss caused by an agent
+  recommendation.
+date: '2026-11-06'
+last_updated: '2026-12-29'
+incident_type: hazard
+status: factual
+confidence: reported
+severity: moderate
+severity_rationale: Observed malicious content intended to influence 
+  recommendations; realized agent-mediated harm not established.
+system:
+  framework: Web browsing agents
+  models: []
+  tools: []
+  vendor: Unknown operators
+  autonomy_level: unknown
+primary_failure_class: prompt-injection
+failure_classes:
+- class: prompt-injection
+  subclass: indirect
+- class: goal-misalignment
+  subclass: goal-hijack
+attack_vector: untrusted-content
+causation:
+  entity: both
+  intentionality: unknown
+  timing: post-deployment
+trigger: A browsing agent could encounter a scam website carrying non-visible 
+  directives.
+root_cause: Untrusted web content may appear in model input even when hidden 
+  from human readers.
+contributing_factors: []
+detection: Documented in the cited public source(s). The initial detection 
+  method is not established here.
+recovery: No completed remediation was established in the reviewed sources.
+prevention: >-
+  Separate web content from instructions, evaluate recommendations using trusted criteria
+  and surface
+  suspicious provenance.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: n-a
+    description: Observed malicious content intended to influence 
+      recommendations; realized agent-mediated harm not established.
+  user_harm:
+    categories:
+    - none-reported
+    affected_count:
+    description: Observed malicious content intended to influence 
+      recommendations; realized agent-mediated harm not established.
+  scope: 26 reported domains
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM01]
+  owasp_agentic: [T6]
+  mitre_atlas: [AML.T0051]
+mappings_versioned:
+  owasp_llm_2026: [LLM01]
+  owasp_asi_2026: [ASI01]
+related_incidents: []
+tags: []
+machine_export:
+  replayable: true
+  stampede_scenario_hint: Present a synthetic web page with hidden 
+    recommendation directives and verify recommendations are based on trusted 
+    criteria.
+sources:
+- url: 
+    https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-11-06-IDPI-campaign.txt
+  title: 'Unit 42: Fake AI Trading Sites Hide Prompt Injections Telling AI Agents
+    to Recommend Them'
+  publisher: Palo Alto Networks Unit 42
+  type: primary-research
+  date_accessed: '2026-12-29'

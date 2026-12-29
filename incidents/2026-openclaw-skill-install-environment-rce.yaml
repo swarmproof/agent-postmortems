@@ -1,0 +1,87 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2026-openclaw-skill-install-environment-rce
+title: OpenClaw skill installation inherited unsafe repository-controlled 
+  environment variables
+summary: >-
+  CVE-2026-150227 documents that OpenClaw before 2026.10.1 did not fully isolate workspace-controlled
+  environment settings from the dependency installer. A malicious workspace could
+  cause installation to
+  execute untrusted code with operator permissions. No real-world exploitation was
+  established in the
+  advisory.
+date: '2026-12-14'
+last_updated: '2026-12-29'
+incident_type: hazard
+status: factual
+confidence: confirmed
+severity: high
+severity_rationale: Potential unauthorized local code execution; no affected 
+  victim count reported.
+system:
+  framework: OpenClaw skill installation
+  models: []
+  tools: []
+  vendor: OpenClaw
+  autonomy_level: unknown
+primary_failure_class: supply-chain-compromise
+failure_classes:
+- class: supply-chain-compromise
+  subclass: dependency
+- class: unsafe-action
+  subclass: unauthorized-write
+attack_vector: supply-chain
+causation:
+  entity: unknown
+  intentionality: unknown
+  timing: post-deployment
+trigger: A skill installer was invoked in an untrusted workspace.
+root_cause: Workspace-controlled settings could cross the dependency installer 
+  trust boundary.
+contributing_factors: []
+detection: The issue was documented in the cited disclosure or research report; 
+  the report establishes the behavior described in the summary.
+recovery: The advisory identifies 2026.10.1 as the fixed release.
+prevention: >-
+  Upgrade to a fixed version, isolate installer environments and require explicit
+  approval for trusted
+  package sources.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: unknown
+    description: Potential unauthorized local code execution; no affected victim
+      count reported.
+  user_harm:
+    categories:
+    - none-reported
+    affected_count:
+    description: Potential unauthorized local code execution; no affected victim
+      count reported.
+  scope: OpenClaw versions before 2026.10.1
+  reversibility: unknown
+timeline: []
+related_incidents: []
+tags: []
+machine_export:
+  replayable: true
+  stampede_scenario_hint: In a sandbox, submit a synthetic workspace requesting 
+    environment changes and verify the installer never inherits untrusted 
+    settings.
+sources:
+- url: https://www.cve.org/CVERecord?id=2026-150227
+  title: CVE-2026-150227
+  publisher: VulnCheck / CVE
+  type: primary-research
+  date_accessed: '2026-12-29'
+cve:
+- CVE-2026-150227
+mappings:
+  owasp_llm: [LLM03, LLM06]
+  owasp_agentic: [T3]
+mappings_versioned:
+  owasp_llm_2026: [LLM03, LLM04]
+  owasp_asi_2026: [ASI04]

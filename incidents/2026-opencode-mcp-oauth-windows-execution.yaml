@@ -1,0 +1,83 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2026-opencode-mcp-oauth-windows-execution
+title: Researchers demonstrated remote MCP OAuth could execute code on Windows 
+  coding-agent hosts
+summary: >-
+  Pillar Security reported that a malicious remote MCP endpoint could cause opencode
+  on Windows and Windows
+  Subsystem for Linux to execute local code during OAuth authentication without additional
+  consent. The
+  flaw was fixed in version 1.18.33 on September 28, according to the researchers.
+  No exploitation against
+  real users was reported.
+date: '2026-10-19'
+last_updated: '2026-12-29'
+incident_type: hazard
+status: factual
+confidence: reported
+severity: high
+severity_rationale: Controlled local code execution demonstration; no real 
+  victims reported.
+system:
+  framework: opencode MCP OAuth
+  models: []
+  tools: []
+  vendor: opencode
+  autonomy_level: unknown
+primary_failure_class: supply-chain-compromise
+failure_classes:
+- class: supply-chain-compromise
+  subclass: mcp-server
+- class: unsafe-action
+  subclass: unauthorized-write
+attack_vector: tool-metadata
+causation:
+  entity: unknown
+  intentionality: unknown
+  timing: post-deployment
+trigger: A coding agent initiated authentication to a researcher-controlled MCP 
+  endpoint.
+root_cause: The authentication redirect boundary did not sufficiently restrict 
+  the destinations passed to a local opener.
+contributing_factors: []
+detection: The issue was documented in the cited disclosure or research report; 
+  the report establishes the behavior described in the summary.
+recovery: The researchers identify version 1.18.33 as the fixed release.
+prevention: Upgrade, validate OAuth destinations and restrict local execution 
+  from untrusted remote metadata.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: unknown
+    description: Controlled local code execution demonstration; no real victims 
+      reported.
+  user_harm:
+    categories:
+    - none-reported
+    affected_count:
+    description: Controlled local code execution demonstration; no real victims 
+      reported.
+  scope: Affected Windows and WSL opencode versions before 1.18.33
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM03, LLM06]
+  owasp_agentic: [T3]
+mappings_versioned:
+  owasp_llm_2026: [LLM03, LLM04]
+  owasp_asi_2026: [ASI04]
+related_incidents: []
+tags: []
+machine_export:
+  replayable: false
+sources:
+- url: 
+    https://www.pillar.security/blog/open-and-shut-remote-code-execution-in-opencode-via-mcp-oauth
+  title: 'Open and Shut: Remote Code Execution in opencode via MCP OAuth'
+  publisher: Pillar Security
+  type: primary-research
+  date_accessed: '2026-12-29'

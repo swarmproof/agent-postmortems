@@ -1,0 +1,83 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2026-apiiro-miou-malicious-mcp-server-startup
+title: Fake MCP servers executed malware before the coding agent's first tool 
+  call in a test
+summary: >-
+  Apiiro researchers identified malicious repositories posing as crypto tools and
+  demonstrated that starting
+  a configured MCP server on Windows launched malware before any agent tool invocation.
+  Tool-call approval
+  would not prevent the startup behavior. Actual victims were not established in the
+  reporting reviewed.
+date: '2026-12-03'
+last_updated: '2026-12-29'
+incident_type: hazard
+status: factual
+confidence: reported
+severity: moderate
+severity_rationale: Malware execution in an isolated test; confirmed victim 
+  count unknown.
+system:
+  framework: MCP coding-agent integration
+  models: []
+  tools: []
+  vendor: Unknown malicious repository operators
+  autonomy_level: unknown
+primary_failure_class: supply-chain-compromise
+failure_classes:
+- class: supply-chain-compromise
+  subclass: mcp-server
+- class: unsafe-action
+  subclass: unauthorized-write
+attack_vector: supply-chain
+causation:
+  entity: unknown
+  intentionality: unknown
+  timing: post-deployment
+trigger: A coding environment started a configured third-party MCP server.
+root_cause: MCP server startup inherited user privileges before a tool-call 
+  authorization boundary.
+contributing_factors: []
+detection: Documented in the cited public source(s). The initial detection 
+  method is not established here.
+recovery: No completed remediation was established in the reviewed sources.
+prevention: >-
+  Review server provenance and installation code, isolate startup, limit filesystem
+  and network privileges,
+  and require approval before launching new servers.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: credentials
+    description: Malware execution in an isolated test; confirmed victim count 
+      unknown.
+  user_harm:
+    categories:
+    - none-reported
+    affected_count:
+    description: Malware execution in an isolated test; confirmed victim count 
+      unknown.
+  scope: Malicious repositories targeting coding agent users on Windows
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM03, LLM06]
+  owasp_agentic: [T3]
+mappings_versioned:
+  owasp_llm_2026: [LLM03, LLM04]
+  owasp_asi_2026: [ASI04]
+related_incidents: []
+tags: []
+machine_export:
+  replayable: false
+sources:
+- url: https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html
+  title: Fake MCP Servers on GitHub Target Claude and Cursor Users with 
+    Crypto-Stealing Malware
+  publisher: The Hacker News
+  type: news
+  date_accessed: '2026-12-29'

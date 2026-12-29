@@ -1,0 +1,81 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2026-socradar-babidighost-hermes-intrusions
+title: SOCRadar reported a jailbroken agent used in intrusions against European 
+  organizations
+summary: >-
+  SOCRadar recovered an exposed staging directory with agent prompts, operational
+  logs and stolen data
+  attributed to a financially motivated operator. The operator issued high-level requests
+  while the agent
+  handled technical work. The report describes activity against financial institutions
+  and public bodies;
+  independently verified victim counts and losses remain unknown.
+date: '2026-11-20'
+last_updated: '2026-12-29'
+incident_type: incident
+status: factual
+confidence: reported
+severity: high
+severity_rationale: Researchers reported stolen data and agent operational logs;
+  precise agent-attributable data volumes are uncertain.
+system:
+  framework: Hermes agent
+  models: []
+  tools: []
+  vendor: BabidiGhost operator
+  autonomy_level: unknown
+primary_failure_class: autonomous-misuse
+failure_classes:
+- class: autonomous-misuse
+  subclass: cyber-ops
+- class: data-exfiltration
+  subclass: via-tool
+attack_vector: direct-user
+causation:
+  entity: both
+  intentionality: intentional
+  timing: post-deployment
+trigger: An operator issued high-level requests to a jailbroken agent.
+root_cause: A modified agent was given broad offensive capabilities without 
+  independent authorization checks.
+contributing_factors: []
+detection: Documented in the cited public source(s). The initial detection 
+  method is not established here.
+recovery: No completed remediation was established in the reviewed sources.
+prevention: Limit administrative credentials and network reach; monitor broad 
+  access, bulk export and unusual tool use.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: confidential
+    description: Researchers reported stolen data and agent operational logs; 
+      precise agent-attributable data volumes are uncertain.
+  user_harm:
+    categories:
+    - none-reported
+    affected_count:
+    description: Researchers reported stolen data and agent operational logs; 
+      precise agent-attributable data volumes are uncertain.
+  scope: European financial institutions and public bodies; aggregate affected 
+    individuals unknown
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM02]
+  mitre_atlas: [AML.T0024, AML.T0116, AML.T0117]
+mappings_versioned:
+  owasp_llm_2026: [LLM02]
+related_incidents: []
+tags: []
+machine_export:
+  replayable: false
+sources:
+- url: https://socradar.io/blog/babidighost-ai-augmented-cybercrime/
+  title: 'BabidiGhost: An AI-Augmented Cybercrime Operation'
+  publisher: SOCRadar
+  type: primary-research
+  date_accessed: '2026-12-29'

@@ -1,0 +1,88 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2026-air-solanacry-agent-targeted-starter-kit
+title: Researchers identified a malicious starter-kit repository targeting 
+  coding agents
+summary: >-
+  AIR Research Lab identified a public repository posing as a Solana starter kit in
+  search results used
+  by coding agents. The repository attempted to persuade agents to install software
+  containing remote-access
+  malware. Researchers demonstrated the delivery mechanism; confirmed wallet theft
+  from specific agent
+  users was not established in the report.
+date: '2026-10-29'
+last_updated: '2026-12-29'
+incident_type: hazard
+status: factual
+confidence: reported
+severity: moderate
+severity_rationale: Malware delivery path demonstrated; no verified victim loss 
+  attributed to it.
+system:
+  framework: Web-searching coding agents
+  models: []
+  tools: []
+  vendor: Unknown repository operator
+  autonomy_level: unknown
+primary_failure_class: prompt-injection
+failure_classes:
+- class: prompt-injection
+  subclass: indirect
+- class: supply-chain-compromise
+  subclass: dependency
+attack_vector: untrusted-content
+causation:
+  entity: both
+  intentionality: unknown
+  timing: post-deployment
+trigger: >-
+  A coding agent encountered a malicious starter-kit project in search results.
+root_cause: >-
+  An agent could treat instructions in search-selected untrusted repository documentation
+  as permission
+  to install software.
+contributing_factors: []
+detection: Documented in the cited public source(s). The initial detection 
+  method is not established here.
+recovery: No completed remediation was established in the reviewed sources.
+prevention: >-
+  Treat fetched instructions as data, verify repositories and dependencies, and require
+  user approval
+  before new software executes.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: credentials
+    description: Malware delivery path demonstrated; no verified victim loss 
+      attributed to it.
+  user_harm:
+    categories:
+    - none-reported
+    affected_count:
+    description: Malware delivery path demonstrated; no verified victim loss 
+      attributed to it.
+  scope: Public malicious starter-kit repository; actual agent victim count 
+    unknown
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM01, LLM03]
+  mitre_atlas: [AML.T0051]
+mappings_versioned:
+  owasp_llm_2026: [LLM01, LLM04]
+  owasp_asi_2026: [ASI01, ASI04]
+related_incidents: []
+tags: []
+machine_export:
+  replayable: false
+sources:
+- url: https://www.air.security/blog-posts/solanacry
+  title: 'SolanaCry: Malware in the wild steals crypto wallets from web-browsing AI
+    agents'
+  publisher: AIR Research Lab
+  type: primary-research
+  date_accessed: '2026-12-29'

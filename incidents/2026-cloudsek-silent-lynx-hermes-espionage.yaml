@@ -1,0 +1,93 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2026-cloudsek-silent-lynx-hermes-espionage
+title: Silent Lynx used a Hermes agent during Central Asian espionage operations
+summary: >-
+  CloudSEK analyzed an exposed server with agent conversations and evidence of active
+  intrusions into
+  government and critical-infrastructure organizations. A self-hosted agent using
+  DeepSeek assisted reconnaissance,
+  document collection and cleanup. The operator's country nexus was assessed, not
+  established as a government
+  connection.
+date: '2026-11-11'
+last_updated: '2026-12-29'
+incident_type: incident
+status: factual
+confidence: reported
+severity: high
+severity_rationale: Stolen government documents and intrusion artifacts were 
+  observed; not all actions can be attributed to the agent.
+system:
+  framework: Hermes agent
+  models:
+  - DeepSeek
+  tools: []
+  vendor: Silent Lynx
+  autonomy_level: unknown
+primary_failure_class: autonomous-misuse
+failure_classes:
+- class: autonomous-misuse
+  subclass: cyber-ops
+- class: data-exfiltration
+  subclass: via-tool
+attack_vector: direct-user
+causation:
+  entity: both
+  intentionality: intentional
+  timing: post-deployment
+trigger: An exposed operator server revealed an agent supporting ongoing 
+  reconnaissance and collection.
+root_cause: A human-directed offensive agent had broad command permissions and 
+  could act using compromised access.
+contributing_factors: []
+detection: Documented in the cited public source(s). The initial detection 
+  method is not established here.
+recovery: No completed remediation was established in the reviewed sources.
+prevention: >-
+  Use least privilege, monitored administrative actions and network segmentation;
+  investigate abnormal
+  bulk access and cleanup activity.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: confidential
+    description: Stolen government documents and intrusion artifacts were 
+      observed; not all actions can be attributed to the agent.
+  user_harm:
+    categories:
+    - none-reported
+    affected_count:
+    description: Stolen government documents and intrusion artifacts were 
+      observed; not all actions can be attributed to the agent.
+  scope: >-
+    Central Asian government and critical-infrastructure organizations; precise agent-attributable
+    exposure
+    not established
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM02]
+  mitre_atlas: [AML.T0024, AML.T0116, AML.T0117]
+mappings_versioned:
+  owasp_llm_2026: [LLM02]
+related_incidents: []
+tags: []
+machine_export:
+  replayable: false
+sources:
+- url: 
+    https://www.cloudsek.com/blog/off-the-rails-inside-an-exposed-silent-lynx-server
+  title: 'Off the Rails: Inside an Exposed Silent Lynx Server'
+  publisher: CloudSEK
+  type: primary-research
+  date_accessed: '2026-12-29'
+- url: https://therecord.media/kazakhstan-hackers-central-asia
+  title: Kazakhstan-linked hackers used AI agent to spy on Central Asian 
+    governments
+  publisher: The Record
+  type: news
+  date_accessed: '2026-12-29'

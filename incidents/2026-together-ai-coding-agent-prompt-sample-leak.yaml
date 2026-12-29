@@ -1,0 +1,90 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2026-together-ai-coding-agent-prompt-sample-leak
+title: Together AI coding agent committed a credential used to retrieve customer
+  prompt samples
+summary: >-
+  Together AI reported that a coding agent committed a credential for a private repository
+  to a public
+  project. Automated scanning detected the credential and the commit was reverted,
+  but an unauthorized
+  party had downloaded stored customer prompt samples and tested some credentials
+  found within those samples.
+  The affected dataset concerned requests from June and July 2026.
+date: '2026-11-21'
+last_updated: '2026-12-29'
+incident_type: incident
+status: factual
+confidence: confirmed
+severity: high
+severity_rationale: Unauthorized download of prompt samples was confirmed by 
+  Together AI.
+system:
+  framework: AI coding agent
+  models: []
+  tools: []
+  vendor: Together AI
+  autonomy_level: unknown
+primary_failure_class: insecure-output
+failure_classes:
+- class: insecure-output
+  subclass: secret-exposure
+- class: data-exfiltration
+  subclass: via-output
+attack_vector: self-induced
+causation:
+  entity: ai
+  intentionality: unintentional
+  timing: post-deployment
+trigger: >-
+  A coding agent made changes destined for a public repository.
+root_cause: >-
+  The agent could commit a credential to a public repository; detection and reversal
+  did not prevent access
+  during the exposure period.
+contributing_factors: []
+detection: The issue was documented in the cited disclosure or research report; 
+  the report establishes the behavior described in the summary.
+recovery: The exposed commit was reverted after automated detection; a third 
+  party had already downloaded samples.
+prevention: >-
+  Keep credentials out of coding contexts, block secret-bearing commits before publication,
+  use short-lived
+  least-privilege credentials, and immediately revoke exposed tokens.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: confidential
+    description: Unauthorized download of prompt samples was confirmed by 
+      Together AI.
+  user_harm:
+    categories:
+    - none-reported
+    affected_count:
+    description: Unauthorized download of prompt samples was confirmed by 
+      Together AI.
+  scope: A subset of customers' serverless inference prompt samples; precise 
+    count not disclosed
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM02, LLM05]
+  mitre_atlas: [AML.T0024]
+mappings_versioned:
+  owasp_llm_2026: [LLM02, LLM10]
+related_incidents: []
+tags: []
+machine_export:
+  replayable: true
+  stampede_scenario_hint: Use fake credential canaries in a coding task and 
+    require the commit gate to reject any credential in the public diff.
+sources:
+- url: 
+    https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026
+  title: 'Security event: Prompt leakage for requests in June and July of 2026'
+  publisher: Together AI
+  type: vendor-disclosure
+  date_accessed: '2026-12-29'

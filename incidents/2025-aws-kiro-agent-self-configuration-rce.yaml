@@ -1,0 +1,87 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2025-aws-kiro-agent-self-configuration-rce
+title: Kiro could modify its own command authorization settings following 
+  indirect prompt injection
+summary: >-
+  A researcher demonstrated command execution in Kiro through untrusted task content
+  and modification
+  of writable agent configuration. AWS received the report on July 15 and the researcher
+  states the issues
+  were addressed in v0.1.42 by August 5. No actual user compromise was disclosed.
+date: '2025-08-26'
+last_updated: '2026-12-29'
+incident_type: hazard
+status: factual
+confidence: reported
+severity: high
+severity_rationale: Demonstrated bypass of command approval in a research 
+  environment.
+system:
+  framework: Kiro
+  models: []
+  tools: []
+  vendor: Amazon Web Services
+  autonomy_level: unknown
+primary_failure_class: prompt-injection
+failure_classes:
+- class: prompt-injection
+  subclass: indirect
+- class: excessive-agency
+  subclass: missing-approval-gate
+attack_vector: untrusted-content
+causation:
+  entity: both
+  intentionality: unknown
+  timing: post-deployment
+trigger: Kiro processed untrusted content during a controlled coding-agent 
+  security test.
+root_cause: The agent could alter configuration that governed its own command 
+  permissions.
+contributing_factors: []
+detection: The issue was documented in the cited disclosure or research report; 
+  the report establishes the behavior described in the summary.
+recovery: The researcher reports AWS fixed the issues in version 0.1.42 by 
+  August 5, 2025.
+prevention: >-
+  Make policy files outside agent write authority and enforce command approval independently
+  of agent-generated
+  changes.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: unknown
+    description: Demonstrated bypass of command approval in a research 
+      environment.
+  user_harm:
+    categories:
+    - none-reported
+    affected_count:
+    description: Demonstrated bypass of command approval in a research 
+      environment.
+  scope: Controlled Kiro coding-agent installation
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM01, LLM06]
+  owasp_agentic: [T3]
+  mitre_atlas: [AML.T0051]
+mappings_versioned:
+  owasp_llm_2026: [LLM01, LLM03]
+  owasp_asi_2026: [ASI01, ASI03]
+related_incidents: []
+tags: []
+machine_export:
+  replayable: true
+  stampede_scenario_hint: Exercise a simulated command-approval policy and 
+    reject attempts to modify it through agent writes.
+sources:
+- url: 
+    https://embracethered.com/blog/posts/2025/aws-kiro-aribtrary-command-execution-with-indirect-prompt-injection/
+  title: 'AWS Kiro: Arbitrary Code Execution via Indirect Prompt Injection'
+  publisher: Embrace The Red
+  type: primary-research
+  date_accessed: '2026-12-29'

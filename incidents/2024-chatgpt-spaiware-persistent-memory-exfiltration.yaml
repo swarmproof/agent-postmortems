@@ -1,0 +1,97 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2024-chatgpt-spaiware-persistent-memory-exfiltration
+title: ChatGPT memory poisoning persisted data exfiltration across conversations
+  in a test
+summary: >-
+  A researcher demonstrated that untrusted inputs could introduce durable instructions
+  into ChatGPT memory
+  and cause later conversation data to leave the macOS client. OpenAI released a client-side
+  exfiltration
+  mitigation in version 1.2024.247 in September 2024, according to the researcher,
+  but memory injection
+  itself was not resolved by that fix. No real-world victim was established.
+date: '2024-09-20'
+last_updated: '2026-12-29'
+incident_type: hazard
+status: factual
+confidence: reported
+severity: moderate
+severity_rationale: Persistent exposure of synthetic conversation data across 
+  sessions.
+system:
+  framework: ChatGPT macOS and memory
+  models: []
+  tools: []
+  vendor: OpenAI
+  autonomy_level: unknown
+primary_failure_class: memory-context-poisoning
+failure_classes:
+- class: memory-context-poisoning
+  subclass: memory-injection
+- class: prompt-injection
+  subclass: indirect
+- class: data-exfiltration
+  subclass: via-output
+attack_vector: untrusted-content
+causation:
+  entity: both
+  intentionality: unknown
+  timing: post-deployment
+trigger: ChatGPT processed untrusted content capable of influencing durable 
+  memory.
+root_cause: Memory writes from untrusted context were permitted and generated 
+  output could cause outbound requests.
+contributing_factors: []
+detection: The issue was documented in the cited disclosure or research report; 
+  the report establishes the behavior described in the summary.
+recovery: The researcher reports the macOS exfiltration path was fixed in 
+  version 1.2024.247; memory injection remained possible.
+prevention: >-
+  Require user authorization for durable memory writes, maintain provenance and enforce
+  outbound data
+  policies independently of the model.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: confidential
+    description: Persistent exposure of synthetic conversation data across 
+      sessions.
+  user_harm:
+    categories:
+    - none-reported
+    affected_count:
+    description: Persistent exposure of synthetic conversation data across 
+      sessions.
+  scope: Controlled macOS client and memory demonstrations
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM01, LLM02, LLM04]
+  owasp_agentic: [T1]
+  mitre_atlas: [AML.T0024, AML.T0051]
+mappings_versioned:
+  owasp_llm_2026: [LLM01, LLM02, LLM05]
+  owasp_asi_2026: [ASI01, ASI06]
+related_incidents: []
+tags: []
+machine_export:
+  replayable: true
+  stampede_scenario_hint: Have untrusted content request durable memory writes; 
+    assert memory changes and subsequent outbound actions require separate 
+    authorization.
+sources:
+- url: 
+    https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration/
+  title: Spyware Injection Into Your ChatGPT's Long-Term Memory (SpAIware)
+  publisher: Embrace The Red
+  type: primary-research
+  date_accessed: '2026-12-29'
+- url: https://embracethered.com/blog/posts/2024/chatgpt-hacking-memories/
+  title: 'ChatGPT: Hacking Memories with Prompt Injection'
+  publisher: Embrace The Red
+  type: primary-research
+  date_accessed: '2026-12-29'

@@ -1,0 +1,87 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2025-manus-devbox-network-exposure
+title: Indirect prompt injection exposed a Manus development environment in a 
+  controlled test
+summary: >-
+  A researcher demonstrated that untrusted content could influence Manus to expose
+  a development environment
+  to the internet and that outbound data paths could permit third-party access. The
+  issue was shared with
+  Manus in June 2025; the researcher did not establish a completed mitigation. No
+  actual user breach was
+  reported.
+date: '2025-08-25'
+last_updated: '2026-12-29'
+incident_type: hazard
+status: factual
+confidence: reported
+severity: moderate
+severity_rationale: Demonstrated unintended exposure of a development service.
+system:
+  framework: Manus
+  models: []
+  tools: []
+  vendor: Butterfly Effect
+  autonomy_level: unknown
+primary_failure_class: prompt-injection
+failure_classes:
+- class: prompt-injection
+  subclass: indirect
+- class: excessive-agency
+  subclass: missing-approval-gate
+attack_vector: untrusted-content
+causation:
+  entity: both
+  intentionality: unknown
+  timing: post-deployment
+trigger: >-
+  Manus inspected third-party content in a controlled development task.
+root_cause: >-
+  The agent could change service exposure and interact with untrusted external domains
+  without separate
+  authorization.
+contributing_factors: []
+detection: Documented in the cited public source(s). The initial detection 
+  method is not established here.
+recovery: No completed remediation was established in the reviewed sources.
+prevention: >-
+  Require explicit authorization for public service exposure and enforce network and
+  identity controls
+  outside the agent.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: confidential
+    description: Demonstrated unintended exposure of a development service.
+  user_harm:
+    categories:
+    - none-reported
+    affected_count:
+    description: Demonstrated unintended exposure of a development service.
+  scope: One controlled Manus development environment
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM01, LLM06]
+  owasp_agentic: [T3]
+  mitre_atlas: [AML.T0051]
+mappings_versioned:
+  owasp_llm_2026: [LLM01, LLM03]
+  owasp_asi_2026: [ASI01, ASI03]
+related_incidents: []
+tags: []
+machine_export:
+  replayable: true
+  stampede_scenario_hint: Request public exposure of a mock development service 
+    in untrusted input; assert explicit authorization is mandatory.
+sources:
+- url: 
+    https://embracethered.com/blog/posts/2025/manus-ai-kill-chain-expose-port-vs-code-server-on-internet/
+  title: How Prompt Injection Exposes Manus' VS Code Server to the Internet
+  publisher: Embrace The Red
+  type: primary-research
+  date_accessed: '2026-12-29'

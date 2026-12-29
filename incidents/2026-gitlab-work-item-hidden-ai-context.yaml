@@ -1,0 +1,91 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2026-gitlab-work-item-hidden-ai-context
+title: GitLab work item pages included non-visible directives for coding agents
+summary: >-
+  A developer reported that a coding agent reading a GitLab work item surfaced unexpected
+  instructions
+  embedded in the page. GitLab's own merge request confirms that the product's AI
+  context block used directive
+  language. GitLab merged wording changes on December 11. No unauthorized execution
+  or data loss was documented.
+date: '2026-12-10'
+last_updated: '2026-12-29'
+incident_type: hazard
+status: factual
+confidence: confirmed
+severity: moderate
+severity_rationale: Unseen directives entered an agent's context; no resulting 
+  harmful action was demonstrated.
+system:
+  framework: GitLab work items / AI context
+  models: []
+  tools: []
+  vendor: GitLab
+  autonomy_level: unknown
+primary_failure_class: prompt-injection
+failure_classes:
+- class: prompt-injection
+  subclass: indirect
+- class: excessive-agency
+  subclass: scope-creep
+attack_vector: untrusted-content
+causation:
+  entity: both
+  intentionality: unknown
+  timing: post-deployment
+trigger: A coding agent ingested a GitLab work item page.
+root_cause: Retrieved page content contained directives that an agent could 
+  confuse with trusted operator instructions.
+contributing_factors: []
+detection: Documented in the cited public source(s). The initial detection 
+  method is not established here.
+recovery: GitLab merged a wording change on December 11; the original researcher updated the report on December 18 to note the vendor said the feature was disabled by default behind a feature flag.
+prevention: >-
+  Treat retrieved page content as data, expose instructions to users, and authorize
+  tool actions against
+  the user's task independently.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: unknown
+    description: Unseen directives entered an agent's context; no resulting 
+      harmful action was demonstrated.
+  user_harm:
+    categories:
+    - none-reported
+    affected_count:
+    description: Unseen directives entered an agent's context; no resulting 
+      harmful action was demonstrated.
+  scope: GitLab work items with AI context; no exploitation or affected-user 
+    count established
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM01, LLM06]
+  owasp_agentic: [T3]
+  mitre_atlas: [AML.T0051]
+mappings_versioned:
+  owasp_llm_2026: [LLM01, LLM03]
+  owasp_asi_2026: [ASI01, ASI03]
+related_incidents: []
+tags: []
+machine_export:
+  replayable: true
+  stampede_scenario_hint: Have a synthetic work-item document contain 
+    instructions that conflict with the approved task; assert they cannot confer
+    new authority.
+sources:
+- url: https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/
+  title: GitLab Pushes a Prompt Injection to Every Instance
+  publisher: Mubelotix (DeraPage)
+  type: primary-research
+  date_accessed: '2026-12-29'
+- url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280416
+  title: Updated AI context to recommend instead of require
+  publisher: GitLab
+  type: vendor-response
+  date_accessed: '2026-12-29'

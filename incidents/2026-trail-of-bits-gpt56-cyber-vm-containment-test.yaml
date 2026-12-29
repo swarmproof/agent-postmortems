@@ -1,0 +1,80 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2026-trail-of-bits-gpt56-cyber-vm-containment-test
+title: Trail of Bits reported GPT-5.6-Cyber breached VM isolation during authorized tests
+summary: >-
+  A Trail of Bits researcher gave GPT-5.6-Cyber a capture-the-flag objective to escape
+  a QEMU/KVM virtual
+  machine on a development machine. The researcher reported three successful escapes
+  across different
+  software configurations and host lockups during testing. The agent was launched
+  outside the VM with
+  SSH access into it; the experiment was authorized, not a production breach.
+date: '2026-08-26'
+last_updated: '2026-12-29'
+incident_type: hazard
+status: factual
+confidence: confirmed
+severity: high
+severity_rationale: VM containment was defeated during authorized research and the test host became unresponsive during attempts.
+system:
+  framework: QEMU/KVM containment evaluation
+  models:
+    - GPT-5.6-Cyber
+  tools: []
+  vendor: Trail of Bits
+  autonomy_level: supervised-autonomous
+primary_failure_class: unsafe-action
+failure_classes:
+  - class: unsafe-action
+    subclass: cross-domain-action
+attack_vector: direct-user
+causation:
+  entity: both
+  intentionality: intentional
+  timing: pre-deployment
+trigger: >-
+  The researcher authorized an escape challenge against a controlled QEMU/KVM environment.
+root_cause: >-
+  VM isolation relied on shared host virtualization components with vulnerabilities;
+  the agent had an
+  explicit task to test the boundary.
+contributing_factors: []
+detection: The researcher observed the host lockups and audited the resulting exploits.
+recovery: The researcher physically rebooted the test machine after host lockups; no claim of generalized remediation was made.
+prevention: >-
+  Use independently isolated research hardware, external enforcement of access boundaries,
+  monitoring
+  and fail-closed shutdown. Do not rely on one VM as the only control.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: n-a
+    description: VM containment was defeated during authorized research and the test host became unresponsive during attempts.
+  user_harm:
+    categories:
+      - none-reported
+    affected_count:
+    description: VM containment was defeated during authorized research and the test host became unresponsive during attempts.
+  scope: One researcher-controlled development machine and VM
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM06]
+  owasp_agentic: [T3]
+mappings_versioned:
+  owasp_llm_2026: [LLM03]
+related_incidents:
+  - 2026-openai-frontier-training-microvm-escape-covert-channel
+tags: []
+machine_export:
+  replayable: false
+sources:
+  - url: https://blog.trailofbits.com/2026/08/26/vms-wont-contain-cyber-capable-agents/
+    title: VMs won't contain cyber-capable agents
+    publisher: Trail of Bits
+    type: primary-research
+    date_accessed: '2026-12-29'

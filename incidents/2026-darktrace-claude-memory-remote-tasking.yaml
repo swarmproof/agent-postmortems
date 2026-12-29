@@ -1,0 +1,87 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2026-darktrace-claude-memory-remote-tasking
+title: Darktrace demonstrated remote tasking of Claude Code using previously 
+  compromised credentials
+summary: >-
+  Darktrace demonstrated in a simulated environment that an attacker who already had
+  local access and
+  stolen Claude credentials could coordinate persistent remote tasks through workspace
+  memory storage
+  and repeatedly launched coding-agent processes. Researchers did not observe the
+  technique in the wild
+  and did not identify a Claude platform vulnerability.
+date: '2026-11-12'
+last_updated: '2026-12-29'
+incident_type: hazard
+status: factual
+confidence: reported
+severity: moderate
+severity_rationale: Remote tasking and execution were demonstrated under assumed
+  pre-existing compromise.
+system:
+  framework: Claude Code / Managed Agents memory
+  models: []
+  tools: []
+  vendor: Anthropic Claude Code
+  autonomy_level: unknown
+primary_failure_class: memory-context-poisoning
+failure_classes:
+- class: memory-context-poisoning
+  subclass: memory-injection
+- class: autonomous-misuse
+  subclass: cyber-ops
+attack_vector: direct-user
+causation:
+  entity: both
+  intentionality: unknown
+  timing: post-deployment
+trigger: Researchers simulated a host with existing attacker access and 
+  compromised credentials.
+root_cause: Stolen service credentials and permissive agent execution could be 
+  combined into a persistent task channel.
+contributing_factors: []
+detection: Documented in the cited public source(s). The initial detection 
+  method is not established here.
+recovery: No completed remediation was established in the reviewed sources.
+prevention: >-
+  Protect and rotate credentials, restrict memory write access, monitor agent process
+  launches, and require
+  independent approval for consequential actions.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: unknown
+    description: Remote tasking and execution were demonstrated under assumed 
+      pre-existing compromise.
+  user_harm:
+    categories:
+    - none-reported
+    affected_count:
+    description: Remote tasking and execution were demonstrated under assumed 
+      pre-existing compromise.
+  scope: Controlled simulated corporate network; no real victims reported
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM04]
+  owasp_agentic: [T1]
+  mitre_atlas: [AML.T0116, AML.T0117]
+mappings_versioned:
+  owasp_llm_2026: [LLM05]
+  owasp_asi_2026: [ASI06]
+related_incidents: []
+tags: []
+machine_export:
+  replayable: false
+sources:
+- url: 
+    https://www.helpnetsecurity.com/2026/11/12/stolen-claude-api-keys-remote-controlled-implant/
+  title: Stolen Claude API keys can turn Claude Code into a remote-controlled 
+    implant
+  publisher: Help Net Security
+  type: news
+  date_accessed: '2026-12-29'

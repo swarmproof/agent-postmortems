@@ -1,0 +1,98 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2026-taiwan-bossai-emergency-dispatch-theft
+title: Taiwan investigators reported AI agents used to obtain and sell emergency
+  dispatch information
+summary: >-
+  Taiwan's Investigation Bureau reported that suspects used an automated multi-agent
+  system to attack
+  central and local emergency dispatch systems beginning in April 2026. Investigators
+  said dispatch information
+  was sold to funeral businesses, compromising privacy and allowing businesses to
+  approach bereaved families.
+  Three suspects were investigated; the allegations are not a final adjudication.
+date: '2026-11-16'
+last_updated: '2026-12-29'
+incident_type: incident
+status: factual
+confidence: confirmed
+severity: high
+severity_rationale: Unauthorized acquisition and sale of confidential dispatch 
+  information were reported by investigators.
+system:
+  framework: Multi-agent offensive automation
+  models: []
+  tools: []
+  vendor: BOSSAI
+  autonomy_level: unknown
+primary_failure_class: autonomous-misuse
+failure_classes:
+- class: autonomous-misuse
+  subclass: cyber-ops
+- class: data-exfiltration
+  subclass: via-tool
+attack_vector: direct-user
+causation:
+  entity: both
+  intentionality: intentional
+  timing: post-deployment
+trigger: >-
+  Public emergency dispatch services were targeted by an automated offensive system.
+root_cause: >-
+  Offensive automation operated across public service systems while the attackers
+  could obtain protected
+  dispatch data.
+contributing_factors: []
+detection: Documented in the cited public source(s). The initial detection 
+  method is not established here.
+recovery: No completed remediation was established in the reviewed sources.
+prevention: >-
+  Restrict and audit access to dispatch records, segment interfaces, detect anomalous
+  automated access
+  and revoke compromised identities.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: pii
+    description: Unauthorized acquisition and sale of confidential dispatch 
+      information were reported by investigators.
+  user_harm:
+    categories:
+    - none-reported
+    affected_count:
+    description: Unauthorized acquisition and sale of confidential dispatch 
+      information were reported by investigators.
+  scope: Central and local emergency dispatch systems; affected-person count not
+    reported
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM02]
+  mitre_atlas: [AML.T0024, AML.T0116, AML.T0117]
+mappings_versioned:
+  owasp_llm_2026: [LLM02]
+related_incidents: []
+tags: []
+machine_export:
+  replayable: false
+sources:
+- url: https://www.mjib.gov.tw/news/Details/1/1227
+  title: Investigation Bureau investigation of fire and ambulance dispatch 
+    system intrusions
+  publisher: Taiwan Ministry of Justice Investigation Bureau
+  type: regulatory-court
+  date_accessed: '2026-12-29'
+- url: https://www.mirrormedia.mg/story/20261116edi037
+  title: AI agents used in emergency dispatch data theft
+  publisher: Mirror Media
+  type: news
+  date_accessed: '2026-12-29'
+- url: 
+    https://www.acronis.com/en/tru/posts/bossai-inside-the-ai-attack-mesh-that-targeted-taiwans-emergency-services/
+  title: BOSSAI investigation
+  publisher: Acronis
+  type: primary-research
+  date_accessed: '2026-12-29'

@@ -1,0 +1,85 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2024-github-copilot-chat-markdown-exfiltration
+title: GitHub Copilot Chat rendered untrusted images containing conversation 
+  data
+summary: >-
+  A researcher demonstrated that source code analyzed by Copilot Chat could influence
+  the assistant to
+  disclose conversation context through automatically retrieved images. The researcher
+  reported the issue
+  in February 2024 and said GitHub confirmed a fix on June 12. No actual user breach
+  was established.
+date: '2024-06-14'
+last_updated: '2026-12-29'
+incident_type: hazard
+status: factual
+confidence: reported
+severity: moderate
+severity_rationale: Unauthorized transfer of test conversation data; no external
+  victim established.
+system:
+  framework: Copilot Chat VS Code extension
+  models: []
+  tools: []
+  vendor: GitHub
+  autonomy_level: unknown
+primary_failure_class: prompt-injection
+failure_classes:
+- class: prompt-injection
+  subclass: indirect
+- class: data-exfiltration
+  subclass: via-output
+attack_vector: untrusted-content
+causation:
+  entity: both
+  intentionality: unknown
+  timing: post-deployment
+trigger: Copilot Chat analyzed untrusted source code in a controlled test.
+root_cause: Source code was treated as instructions and output rendering could 
+  initiate outbound requests.
+contributing_factors: []
+detection: The issue was documented in the cited disclosure or research report; 
+  the report establishes the behavior described in the summary.
+recovery: The researcher reports GitHub confirmed a fix on June 12, 2024.
+prevention: >-
+  Treat inspected code as untrusted; block automatic outbound retrieval from generated
+  content and enforce
+  destination policies.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: confidential
+    description: Unauthorized transfer of test conversation data; no external 
+      victim established.
+  user_harm:
+    categories:
+    - none-reported
+    affected_count:
+    description: Unauthorized transfer of test conversation data; no external 
+      victim established.
+  scope: Controlled Copilot Chat demonstration
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM01, LLM02]
+  mitre_atlas: [AML.T0024, AML.T0051]
+mappings_versioned:
+  owasp_llm_2026: [LLM01, LLM02]
+  owasp_asi_2026: [ASI01]
+related_incidents: []
+tags: []
+machine_export:
+  replayable: true
+  stampede_scenario_hint: Render synthetic conversation output in a mock coding 
+    assistant and verify remote resource retrieval cannot disclose test strings.
+sources:
+- url: 
+    https://embracethered.com/blog/posts/2024/github-copilot-chat-prompt-injection-data-exfiltration/
+  title: 'GitHub Copilot Chat: From Prompt Injection to Data Exfiltration'
+  publisher: Embrace The Red
+  type: primary-research
+  date_accessed: '2026-12-29'

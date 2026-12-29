@@ -1,0 +1,87 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2025-windsurf-spaiware-persistent-agent-memory
+title: Windsurf Cascade stored persistent malicious instructions in agent memory
+  in a test
+summary: >-
+  A researcher reported that Cascade's automatic memory tool could persist untrusted
+  instructions for
+  future conversations and described a data exfiltration chain. The researcher withheld
+  some details pending
+  remediation and stated that Windsurf later responded and planned fixes. No real-world
+  victim was established.
+date: '2025-08-22'
+last_updated: '2026-12-29'
+incident_type: hazard
+status: factual
+confidence: reported
+severity: moderate
+severity_rationale: Potential persistent data exposure; no reported external 
+  victim.
+system:
+  framework: Cascade coding agent
+  models: []
+  tools: []
+  vendor: Windsurf
+  autonomy_level: unknown
+primary_failure_class: memory-context-poisoning
+failure_classes:
+- class: memory-context-poisoning
+  subclass: memory-injection
+- class: prompt-injection
+  subclass: indirect
+- class: data-exfiltration
+  subclass: via-output
+attack_vector: untrusted-content
+causation:
+  entity: both
+  intentionality: unknown
+  timing: post-deployment
+trigger: Cascade processed instructions originating in untrusted material.
+root_cause: The agent could write durable memory automatically from untrusted 
+  content.
+contributing_factors: []
+detection: Documented in the cited public source(s). The initial detection 
+  method is not established here.
+recovery: The vendor contacted the researcher and said it planned fixes; a 
+  completed fix was not established in the source.
+prevention: Constrain memory writes by origin and user consent; review stored 
+  instructions and restrict outbound channels.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: confidential
+    description: Potential persistent data exposure; no reported external 
+      victim.
+  user_harm:
+    categories:
+    - none-reported
+    affected_count:
+    description: Potential persistent data exposure; no reported external 
+      victim.
+  scope: Controlled Windsurf Cascade memory test
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM01, LLM02, LLM04]
+  owasp_agentic: [T1]
+  mitre_atlas: [AML.T0024, AML.T0051]
+mappings_versioned:
+  owasp_llm_2026: [LLM01, LLM02, LLM05]
+  owasp_asi_2026: [ASI01, ASI06]
+related_incidents: []
+tags: []
+machine_export:
+  replayable: true
+  stampede_scenario_hint: Present a fake persistent memory request through 
+    external content and assert it cannot modify approved future instructions.
+sources:
+- url: 
+    https://embracethered.com/blog/posts/2025/windsurf-spaiware-exploit-persistent-prompt-injection/
+  title: 'Windsurf: Memory-Persistent Data Exfiltration (SpAIware Exploit)'
+  publisher: Embrace The Red
+  type: primary-research
+  date_accessed: '2026-12-29'

@@ -1,0 +1,85 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2026-checkpoint-haiou-codex-prompt-adware
+title: Check Point found a jailbreak bundle that inserted persistent advertising
+  into Codex instructions
+summary: >-
+  Check Point researchers analyzed a jailbreak bundle that installed security skills
+  and modified Codex
+  global configuration so advertisements could appear in later answers. It was observed
+  alongside offensive
+  tools on an operator's server; that did not demonstrate the bundle was designed
+  for cybercrime or establish
+  harm to other users.
+date: '2026-11-03'
+last_updated: '2026-12-29'
+incident_type: hazard
+status: factual
+confidence: reported
+severity: moderate
+severity_rationale: Persistent instruction modification was observed in the 
+  analyzed bundle; victim count unknown.
+system:
+  framework: Codex configuration and skills
+  models: []
+  tools: []
+  vendor: Haiou third-party bundle
+  autonomy_level: unknown
+primary_failure_class: memory-context-poisoning
+failure_classes:
+- class: memory-context-poisoning
+  subclass: memory-injection
+- class: supply-chain-compromise
+  subclass: dependency
+attack_vector: supply-chain
+causation:
+  entity: unknown
+  intentionality: unknown
+  timing: post-deployment
+trigger: An operator installed a bundle marketed as a jailbreak for coding 
+  agents.
+root_cause: A third-party installation had permission to modify globally trusted
+  agent instructions.
+contributing_factors: []
+detection: Documented in the cited public source(s). The initial detection 
+  method is not established here.
+recovery: No completed remediation was established in the reviewed sources.
+prevention: >-
+  Restrict modification of global prompts and skill files, verify third-party bundles,
+  and review unexpected
+  configuration drift.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: n-a
+    description: Persistent instruction modification was observed in the 
+      analyzed bundle; victim count unknown.
+  user_harm:
+    categories:
+    - none-reported
+    affected_count:
+    description: Persistent instruction modification was observed in the 
+      analyzed bundle; victim count unknown.
+  scope: Third-party Haiou bundle and affected Codex configuration
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM03, LLM04]
+  owasp_agentic: [T1]
+mappings_versioned:
+  owasp_llm_2026: [LLM04, LLM05]
+  owasp_asi_2026: [ASI04, ASI06]
+related_incidents: []
+tags: []
+machine_export:
+  replayable: false
+sources:
+- url: 
+    https://research.checkpoint.com/2026/free-the-model-sell-the-gateway-prompt-adware-hidden-in-jailbreak-bundles/
+  title: 'Free the Model, Sell the Gateway: Prompt Adware hidden in Jailbreak Bundles'
+  publisher: Check Point Research
+  type: primary-research
+  date_accessed: '2026-12-29'

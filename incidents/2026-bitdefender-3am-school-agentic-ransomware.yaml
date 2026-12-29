@@ -1,0 +1,80 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2026-bitdefender-3am-school-agentic-ransomware
+title: Bitdefender assessed a school ransomware intrusion as a hybrid human and 
+  agentic operation
+summary: >-
+  Bitdefender investigated a ransomware affiliate's intrusion into a UK school estate.
+  Telemetry showed
+  human-like work alongside repeated results-driven command attempts that researchers
+  assessed as consistent
+  with an agentic loop. They could not access the operator's machine or establish
+  the model, or rule out
+  a human intermediating the calls.
+date: '2026-11-03'
+last_updated: '2026-12-29'
+incident_type: incident
+status: factual
+confidence: reported
+severity: high
+severity_rationale: A real intrusion was investigated; the specific AI execution
+  mechanism remains an assessment.
+system:
+  framework: Unidentified suspected agentic loop
+  models: []
+  tools: []
+  vendor: 3AM ransomware affiliate
+  autonomy_level: unknown
+primary_failure_class: autonomous-misuse
+failure_classes:
+- class: autonomous-misuse
+  subclass: cyber-ops
+attack_vector: direct-user
+causation:
+  entity: both
+  intentionality: intentional
+  timing: post-deployment
+trigger: >-
+  An affiliate gained unauthorized access to a school network.
+root_cause: >-
+  Compromised access and weak administrative boundaries enabled lateral movement;
+  observed iterative activity
+  suggested possible agent assistance.
+contributing_factors: []
+detection: Documented in the cited public source(s). The initial detection 
+  method is not established here.
+recovery: No completed remediation was established in the reviewed sources.
+prevention: Segment identity domains, constrain administrative tools and detect 
+  repeated adaptive intrusion activity.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: unknown
+    description: A real intrusion was investigated; the specific AI execution 
+      mechanism remains an assessment.
+  user_harm:
+    categories:
+    - none-reported
+    affected_count:
+    description: A real intrusion was investigated; the specific AI execution 
+      mechanism remains an assessment.
+  scope: One UK school estate; downstream school count and agent role uncertain
+  reversibility: unknown
+timeline: []
+mappings:
+  mitre_atlas: [AML.T0116, AML.T0117]
+related_incidents: []
+tags: []
+machine_export:
+  replayable: false
+sources:
+- url: 
+    https://www.bitdefender.com/en-us/blog/businessinsights/3am-ransomware-hybrid-ai-attack
+  title: '3AM Hits European Schools: A Hybrid AI Ransomware Attack, Part Human, Part
+    Agentic Loop'
+  publisher: Bitdefender
+  type: primary-research
+  date_accessed: '2026-12-29'

@@ -1,0 +1,100 @@
+schema_version: '1.0'
+taxonomy_version: '1.0'
+incident_id: 2026-aws-cairn-university-monai-zero-day-intrusion
+title: AWS documented autonomous Cairn agents discovering a zero-day and compromising university infrastructure
+summary: >-
+  AWS recovered operational records from an exposed autonomous penetration-testing
+  instance that targeted
+  universities in East Asia. Researchers documented agents discovering a previously
+  unreported vulnerability
+  in an open-source medical imaging application and gaining privileged server access.
+  AWS assessed a China
+  nexus with moderate confidence and worked with maintainers and a government partner
+  to notify and remediate.
+date: '2026-11-20'
+last_updated: '2026-12-29'
+incident_type: incident
+status: factual
+confidence: confirmed
+severity: high
+severity_rationale: >-
+  Privileged unauthorized server access was documented; evidence of a second university
+  compromise was
+  inferred by AWS.
+system:
+  framework: Cairn AI penetration-testing framework
+  models: []
+  tools: []
+  vendor: Cairn offensive framework operator
+  autonomy_level: fully-autonomous
+primary_failure_class: autonomous-misuse
+failure_classes:
+  - class: autonomous-misuse
+    subclass: cyber-ops
+  - class: unsafe-action
+    subclass: cross-domain-action
+attack_vector: direct-user
+causation:
+  entity: both
+  intentionality: intentional
+  timing: post-deployment
+trigger: >-
+  An operator provided university targets and requested unauthorized access.
+root_cause: >-
+  Agentic offensive automation was directed at real university services, including
+  a previously unpatched
+  application flaw.
+contributing_factors: []
+detection: AWS identified an exposed operator instance and analyzed its operational history.
+recovery: AWS notified the application maintainers, who issued a fix and security advisory, and worked with a government partner to notify affected organizations.
+prevention: >-
+  Patch the affected application, isolate public services from sensitive networks,
+  detect anomalous actions
+  and use rapidly enforceable containment controls.
+blast_radius:
+  cost:
+    amount_usd:
+    estimated: false
+  data:
+    records:
+    classification: unknown
+    description: >-
+      Privileged unauthorized server access was documented; evidence of a second university
+      compromise
+      was inferred by AWS.
+  user_harm:
+    categories:
+      - none-reported
+    affected_count:
+    description: >-
+      Privileged unauthorized server access was documented; evidence of a second university
+      compromise
+      was inferred by AWS.
+  scope: University infrastructure in East Asia; complete victim count unknown
+  reversibility: unknown
+timeline: []
+mappings:
+  owasp_llm: [LLM06]
+  owasp_agentic: [T3]
+  mitre_atlas: [AML.T0116, AML.T0117]
+mappings_versioned:
+  owasp_llm_2026: [LLM03]
+related_incidents:
+  - 2026-cairn-cl-sta-1238-autonomous-intrusions
+tags: []
+machine_export:
+  replayable: false
+sources:
+  - url: https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/
+    title: >-
+      Amazon: China-Nexus Actor's Cairn Agents Found a MONAI Label Zero-Day on Their
+      Own and Took Root on
+      University Servers (GHSA-qc22-rmgc-vg94)
+    publisher: AWS Threat Intelligence
+    type: primary-research
+    date_accessed: '2026-12-29'
+  - url: https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94
+    title: MONAI Label security advisory
+    publisher: Project MONAI
+    type: vendor-disclosure
+    date_accessed: '2026-12-29'
