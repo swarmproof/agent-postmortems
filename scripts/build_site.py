@@ -879,7 +879,7 @@ def render_flagship(rec: dict, all_ids: set[str]) -> str:
                      for e in rec.get("timeline", []))
     timeline = f'<section class="editorial-timeline"><h2>The timeline</h2><ol>{events}</ol></section>' if events else ''
     body = f"""<article class="incident case">
-  <p class="crumb"><a href="../">Investigations</a> / <a href="../archive/">Archive</a></p>
+  <p class="crumb"><a href="../">Investigations</a> / <a href="../archive/">All records</a></p>
   <h1>{esc(story["headline"] if story else rec.get("title", rid))}</h1>
   {opening}
   {timeline}
