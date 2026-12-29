@@ -85,26 +85,23 @@ newest-first, and files them as a `coverage`-labelled issue. (AIID is deliberate
 used here — it is a broad "AI harms" database that floods the critic with non-agent noise;
 we cross-reference it per-incident via `external_ids` instead.)
 
+### Publication handoff when Actions cannot open PRs
+
+The daily publish job builds the exports and proposes changes on a generated branch.
+If repository policy explicitly denies Actions-created PRs, it leaves the verified
+candidate branch intact and creates or updates a bot-owned maintainer handoff issue
+with the comparison link. A maintainer opens the PR, reviews and merges it with
+the normal checks; the workflow never grants itself permissions or pushes to main.
+Other failures still fail the workflow. To restore unattended PR creation, a
+repository administrator must authorize it under Actions policy (if appropriate).
+
 ### Link rot and archives (always on)
 
-`.github/workflows/links.yml` runs `scripts/check_links.py --backfill` over the whole
-corpus every Friday. Links rot on their own schedule, and the on-merge backfill in
-`publish.yml` is throttled by the Wayback Machine, so some sources are left without an
-`archive_url` that nothing else revisits. The weekly job:
-
-- re-probes every `sources[].url` and, for each source still lacking an `archive_url`,
-  looks up or requests a Wayback snapshot and commits it to `main` as
-  `chore(links): backfill source archives [skip ci]`;
-- files every **dead** source — one whose primary answered gone and whose archive is
-  absent or dead, or one that never answered and has no archive on file — in a single
-  reused issue labelled `link-rot`, one line per `incident_id` and URL, and closes that
-  issue once every link is reachable or archived again;
-- **never removes or rewrites a record** for a dead link (ADR-0008). A maintainer
-  resolves each entry by adding an archive snapshot or a replacement source, or by
-  annotating the record.
-
-Bot-blocked responses (403, 429 and the like) are warnings, not rot, and do not appear in
-the issue. This layer needs no secrets — it uses the default `GITHUB_TOKEN`.
+The Friday link sentinel probes cited sources without modifying the corpus.
+It opens or updates a bot-owned dead-links issue, closing it once all URLs are
+reachable or archived. Bot blocking is a warning, not evidence of link rot.
+The daily publication job owns archive backfills; these are proposed through
+the same reviewed export PR as other generated changes, never pushed to main.
 
 ### External framework review (monthly)
 
@@ -114,6 +111,17 @@ a run summary and opens or updates a single bot-owned issue when a changed or un
 signal needs review. No source records, crosswalk or exports are changed by this job.
 The maintainer checks release notes and approves any mapping change through a normal
 PR; see [FRAMEWORK-MAPPINGS.md](./FRAMEWORK-MAPPINGS.md).
+
+## Dedicated disclosures and complete candidate retention
+
+The discovery job reads OpenAI’s public misalignment report index directly,
+normalizes its former Alignment-site URLs, and prioritizes report disclosures
+and recent results ahead of stale feed items. Anthropic alignment-oriented news
+queries are separate from generic incident queries. The index parser logs a
+warning when no detail links are found. Older candidates remain eligible.
+
+The coverage job retains its full bounded candidate set as a JSON workflow
+artifact, even when the GitHub issue body cannot display every row.
 
 ## Tuning the pipeline
 

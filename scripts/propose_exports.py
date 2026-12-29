@@ -20,6 +20,10 @@ def git(repo, *args):
     return subprocess.check_output(["git", "-C", str(repo), *args], text=True).strip()
 
 
+class PullRequestPermissionDenied(RuntimeError):
+    """GitHub explicitly disallowed Actions-created PRs."""
+
+
 class GitHub:
     def pending(self):
         rows = json.loads(subprocess.check_output([
@@ -27,7 +31,6 @@ class GitHub:
             "--json", "number,url,headRefName,headRefOid,author,headRepositoryOwner,isCrossRepository",
         ], text=True))
         return [row for row in rows if row["headRefName"].startswith(PREFIX)
-                and row["author"]["login"] in {"github-actions[bot]", "github-actions"}
                 and not row["isCrossRepository"]
                 and row["headRepositoryOwner"]["login"] == "swarmproof"]
 
@@ -39,10 +42,35 @@ class GitHub:
         return bool(rows)
 
     def create(self, branch, body_file):
-        return subprocess.check_output([
+        result = subprocess.run([
             "gh", "pr", "create", "--repo", REPOSITORY, "--base", "main", "--head", branch,
             "--title", "Refresh generated corpus exports and source archives", "--body-file", str(body_file),
-        ], text=True).strip()
+        ], text=True, capture_output=True)
+        if result.returncode:
+            if "GitHub Actions is not permitted to create or approve pull requests" in result.stderr:
+                raise PullRequestPermissionDenied(result.stderr.strip())
+            raise subprocess.CalledProcessError(result.returncode, result.args, result.stdout, result.stderr)
+        return result.stdout.strip()
+
+    def manual_review(self, branch, candidate):
+        # The prepared branch is immutable and has already been compared to
+        # trusted main. A human opens the PR; no permissions are escalated.
+        title = "Generated exports awaiting maintainer PR"
+        url = f"https://github.com/{REPOSITORY}/compare/main...{branch}?expand=1"
+        body = (f"Generated corpus outputs are ready at {candidate}. Actions are not permitted "
+                f"to create pull requests. [Open the reviewed export PR]({url}). "
+                "If main has advanced, use the newest prepared branch instead. "
+                "Normal validation and maintainer approval are still mandatory.")
+        rows = json.loads(subprocess.check_output([
+            "gh", "issue", "list", "--repo", REPOSITORY, "--state", "open",
+            "--search", f'"{title}" in:title', "--json", "number,title,author",
+        ], text=True))
+        owned = next((r for r in rows if r["title"] == title and
+                      r["author"]["login"] in {"github-actions[bot]", "github-actions"}), None)
+        command = (["gh", "issue", "edit", str(owned["number"])] if owned else
+                   ["gh", "issue", "create", "--title", title])
+        subprocess.run(command + ["--repo", REPOSITORY, "--body", body], check=True)
+        return url
 
     def validate(self, branch):
         subprocess.run(["gh", "workflow", "run", "validate.yml", "--repo", REPOSITORY, "--ref", branch], check=True)
@@ -122,7 +150,11 @@ def propose(repo, api):
     with tempfile.TemporaryDirectory() as directory:
         file = Path(directory) / "body.md"
         file.write_text(body)
-        url = api.create(branch, file)
+        try:
+            url = api.create(branch, file)
+        except PullRequestPermissionDenied:
+            url = api.manual_review(branch, candidate)
+            return {"status": "awaiting-maintainer-pr", "url": url, "branch": branch, "sha": candidate}
     api.validate(branch)
     return {"status": "proposed", "url": url, "branch": branch, "sha": candidate}
 
@@ -131,7 +163,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[1])
     args = parser.parse_args()
-    print(json.dumps(propose(args.repo, GitHub()), sort_keys=True))
+    result = propose(args.repo, GitHub())
+    print(json.dumps(result, sort_keys=True))
+    if result["status"] == "awaiting-maintainer-pr":
+        print(f'::warning::Export branch ready; maintainer must open the PR: {result["url"]}')
 
 
 if __name__ == "__main__":

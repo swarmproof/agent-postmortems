@@ -4,6 +4,9 @@
 # Google News RSS queries. Each becomes news.google.com/rss/search?q=<query>.
 # Keep queries agent-action-oriented (the engineering lens), not generic "AI news".
 google_news_queries:
+  - 'site:anthropic.com ("alignment risk" OR "unintended model actions" OR "agent incident")'
+  - 'site:openai.com ("misalignment" OR "goal drift" OR "safety case")'
+  - '"AI agent" ("goal drift" OR "misalignment" OR "unauthorized" OR "evaluation escape")'
   - '"AI agent" (deleted OR wiped OR leaked OR "prompt injection")'
   - '"AI chatbot" (lawsuit OR hallucinated OR "made up" OR rogue)'
   - '"MCP server" (vulnerability OR exfiltration OR "tool poisoning")'
@@ -21,6 +24,10 @@ arxiv_queries:
   - 'all:"prompt injection" AND (cat:cs.CR OR cat:cs.AI)'
   - 'all:"agent" AND all:"tool" AND cat:cs.CR'
   - 'all:"LLM agent" AND all:"security"'
+
+# Dedicated first-party report indexes, parsed separately from news feeds.
+disclosure_indexes:
+  - https://openai.com/safety-alignment/misalignment-reports/
 
 # Plain RSS/Atom feeds. Primary security-research sources and structured incident
 # databases — higher signal than general news, and boosted in ranking (see
